@@ -12,7 +12,7 @@ if ( $nd_options_customizer_footer_1_content == '' ) { $nd_options_customizer_fo
 
 ?>
 
-<div id="nd_options_footer_1" style="background-color: <?php echo $nd_options_customizer_footer_1_bg; ?>" class="nd_options_section nd_options_text_align_center">
+<div style="background-color: <?php echo $nd_options_customizer_footer_1_bg; ?>" class="nd_options_section nd_options_text_align_center">
     
     <!--start container-->
     <div class="nd_options_container nd_options_clearfix">

@@ -10,8 +10,6 @@ function nd_options_shortcode_services($atts, $content = null)
     'nd_options_layout' => '',
     'nd_options_class' => '',
     'nd_options_image' => '',
-    'nd_options_number' => '',
-    'nd_options_number_color' => '',
     'nd_options_title' => '',
     'nd_options_title_color' => '',
     'nd_options_description' => '',
@@ -34,8 +32,6 @@ function nd_options_shortcode_services($atts, $content = null)
   $nd_options_button_bg = $atts['nd_options_button_bg'];
   $nd_options_button_text_color = $atts['nd_options_button_text_color'];
   $nd_options_button_border_color = $atts['nd_options_button_border_color'];
-  $nd_options_number = $atts['nd_options_number'];
-  $nd_options_number_color = $atts['nd_options_number_color'];
 
   //nd_options_link 
   $nd_options_link = vc_build_link( $atts['nd_options_link'] );
@@ -43,13 +39,6 @@ function nd_options_shortcode_services($atts, $content = null)
   $nd_options_link_title = $nd_options_link['title'];
   $nd_options_link_target = $nd_options_link['target'];
   $nd_options_link_rel = $nd_options_link['rel'];
-
-  //target attr
-  if ( $nd_options_link_target == '' ) {
-    $nd_options_link_target_output = '';
-  }else{
-    $nd_options_link_target_output = 'target="'.$nd_options_link_target.'"';
-  }
 
   //nd_options_image
   $nd_options_image_src = wp_get_attachment_image_src($atts['nd_options_image'],'large');
@@ -109,7 +98,7 @@ function nd_options_services() {
       'show_settings_on_create' => true,
       "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/service.jpg",
       "class" => "",
-      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
+      "category" => __( "ND Shortcodes", "nd-shortcodes"),
       "params" => array(
    
 
@@ -124,24 +113,7 @@ function nd_options_services() {
             'type' => 'attach_image',
             'heading' => __( 'Image', 'nd-shortcodes' ),
             'param_name' => 'nd_options_image',
-            'description' => __( 'Select image from media library.', 'nd-shortcodes' ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-5','layout-6','layout-7' ) )
-         ),
-         array(
-            "type" => "textfield",
-            "class" => "",
-            "heading" => __( "Number", "nd-shortcodes" ),
-            "param_name" => "nd_options_number",
-            "description" => __( "Insert the number", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
-         ),
-         array(
-            "type" => "colorpicker",
-            "class" => "",
-            "heading" => __( "Number Color", "nd-shortcodes" ),
-            "param_name" => "nd_options_number_color",
-            "description" => __( "Insert the number color", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
+            'description' => __( 'Select image from media library.', 'nd-shortcodes' )
          ),
          array(
             "type" => "textfield",
@@ -157,16 +129,14 @@ function nd_options_services() {
             "heading" => __( "Title Color", "nd-shortcodes" ),
             "param_name" => "nd_options_title_color",
             "value" => '#727475',
-            "description" => __( "Choose title color", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-5','layout-6' ) )
+            "description" => __( "Choose title color", "nd-shortcodes" )
          ),
          array(
             "type" => "textarea",
             "class" => "",
             "heading" => __( "Description", "nd-shortcodes" ),
             "param_name" => "nd_options_description",
-            "description" => __( "Insert the description", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-6','layout-7' ) )
+            "description" => __( "Insert the description", "nd-shortcodes" )
          ),
          array(
             "type" => "colorpicker",
@@ -174,15 +144,13 @@ function nd_options_services() {
             "heading" => __( "Color Description", "nd-shortcodes" ),
             "param_name" => "nd_options_description_color",
             "value" => '#a3a3a3',
-            "description" => __( "Choose description color", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-6' ) )
+            "description" => __( "Choose description color", "nd-shortcodes" )
          ),
          array(
          'type' => 'vc_link',
           'heading' => "Link",
           'param_name' => 'nd_options_link',
-          'description' => __( "Insert service link", "nd-shortcodes" ),
-          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-6' ) )
+          'description' => __( "Insert service link", "nd-shortcodes" )
          ),
          array(
             "type" => "colorpicker",

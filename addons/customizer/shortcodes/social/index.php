@@ -27,7 +27,7 @@ function nd_options_social( $nd_options_atts ) {
     }
 
 
-   	$nd_options_str .= '<a target="_blank" href="'.$nd_options_social['link'].'"><img alt="" width="40" height="40" class="nd_options_margin_5" src="'.$nd_options_social_image.'"></a>';
+   	$nd_options_str .= '<a target="_blank" href="'.$nd_options_social['link'].'"><img alt="" width="40" class="nd_options_margin_5" src="'.$nd_options_social_image.'"></a>';
 
 
     return $nd_options_str;

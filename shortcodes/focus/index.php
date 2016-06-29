@@ -8,12 +8,7 @@ function nd_options_shortcode_focus($atts, $content = null)
   $atts = shortcode_atts(
   array(
     'nd_options_class' => '',
-    'nd_options_layout' => '',
-    'nd_options_color' => '',
-    'nd_options_text_color' => '',
-    'nd_options_bg_color' => '',
     'nd_options_image' => '',
-    'nd_options_icon' => '',
     'nd_options_title' => '',
     'nd_options_subtitle' => '',
     'nd_options_link' => '',
@@ -23,12 +18,8 @@ function nd_options_shortcode_focus($atts, $content = null)
 
   //get variables
   $nd_options_class = $atts['nd_options_class'];
-  $nd_options_layout = $atts['nd_options_layout'];
   $nd_options_title = $atts['nd_options_title'];
   $nd_options_subtitle = $atts['nd_options_subtitle'];
-  $nd_options_color = $atts['nd_options_color'];
-  $nd_options_text_color = $atts['nd_options_text_color'];
-  $nd_options_bg_color = $atts['nd_options_bg_color'];
 
   //nd_options_link 
   $nd_options_link = vc_build_link( $atts['nd_options_link'] );
@@ -37,23 +28,38 @@ function nd_options_shortcode_focus($atts, $content = null)
   $nd_options_link_target = $nd_options_link['target'];
   $nd_options_link_rel = $nd_options_link['rel'];
 
-
   //nd_options_image
   $nd_options_image_src = wp_get_attachment_image_src($atts['nd_options_image'],'large');
-  $nd_options_icon_src = wp_get_attachment_image_src($atts['nd_options_icon'],'large');
-
-
-  //default value for avoid error include
-  if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
-  if ($nd_options_link_target == '') { $nd_options_link_target = "_self"; }
-  if ($nd_options_color == '') { $nd_options_color = "#000"; }
-  if ($nd_options_text_color == '') { $nd_options_text_color = "#fff"; }
-  if ($nd_options_bg_color == '') { $nd_options_bg_color = "#000"; }
-
-  //include the layout selected
-  include 'layout/'.$nd_options_layout.'.php';
-
       
+  
+  $str .= '
+
+  <!--START FOCUS-->
+  <div class="nd_options_section nd_options_position_relative '.$nd_options_class.' ">
+                                            
+      <img alt="" class="nd_options_section" src="'.$nd_options_image_src[0].'">
+
+      <div class="nd_options_bg_greydark_alpha_6 nd_options_position_absolute nd_options_left_0 nd_options_height_100_percentage nd_options_width_100_percentage nd_options_padding_30 nd_options_box_sizing_border_box">
+          
+          <div class="nd_options_display_table nd_options_width_100_percentage nd_options_height_100_percentage nd_options_text_align_center">
+          
+              <div class="nd_options_display_table_cell nd_options_vertical_align_middle">
+              
+                      <a rel="'.$nd_options_link_rel.'" title="'.$nd_options_link_title.'" target="'.$nd_options_link_target.'" class="nd_options_color_white" href="'.$nd_options_link_url.'"><h2 class="nd_options_margin_0_important nd_options_color_white"><strong>'.$nd_options_title.'</strong></h2></a>
+                      <div class="nd_options_section nd_options_height_10"></div>
+                      <h5 class="nd_options_margin_0_important nd_options_text_transform_uppercase nd_options_color_white nd_options_second_font">'.$nd_options_subtitle.'</h5>
+
+              </div>
+
+          </div>
+
+      </div>
+
+  </div>
+  <!--END FOCUS-->
+
+   ';
+
    return apply_filters('uds_shortcode_out_filter', $str);
 }
 //END FOCUS
@@ -65,33 +71,6 @@ function nd_options_shortcode_focus($atts, $content = null)
 //vc
 add_action( 'vc_before_init', 'nd_options_focus' );
 function nd_options_focus() {
-
-
-  //START get all layout
-  $nd_options_layouts = array();
-
-  //php function to descover all name files in directory
-  $nd_options_directory = plugin_dir_path( __FILE__ ) .'layout/';
-  $nd_options_layouts = scandir($nd_options_directory);
-
-
-  //cicle for delete hidden file that not are php files
-  $i = 0;
-  foreach ($nd_options_layouts as $value) {
-    
-    //remove all files that aren't php
-    if ( strpos( $nd_options_layouts[$i] , ".php" ) != true ){
-      unset($nd_options_layouts[$i]);
-    }else{
-      $nd_options_layout_name = str_replace(".php","",$nd_options_layouts[$i]);
-      $nd_options_layouts[$i] = $nd_options_layout_name;
-    } 
-    $i++; 
-
-  }
-  //END get all layout
-
-
    vc_map( array(
       "name" => __( "Focus", "nd-shortcodes" ),
       "base" => "nd_options_focus",
@@ -102,25 +81,12 @@ function nd_options_focus() {
       "category" => __( "ND Shortcodes", "nd-shortcodes"),
       "params" => array(
 
-        array(
-           'type' => 'dropdown',
-            'heading' => __( 'Layout', 'nd-shortcodes' ),
-            'param_name' => 'nd_options_layout',
-            'value' => $nd_options_layouts,
-            'description' => __( "Choose the layout", "nd-shortcodes" )
-         ),
+
           array(
             'type' => 'attach_image',
             'heading' => __( 'Image', 'nd-shortcodes' ),
             'param_name' => 'nd_options_image',
             'description' => __( 'Select image from media library.', 'nd-shortcodes' )
-         ),
-           array(
-            'type' => 'attach_image',
-            'heading' => __( 'Icon', 'nd-shortcodes' ),
-            'param_name' => 'nd_options_icon',
-            'description' => __( 'Select icon from media library.', 'nd-shortcodes' ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
          ),
          array(
             "type" => "textfield",
@@ -135,39 +101,13 @@ function nd_options_focus() {
             "class" => "",
             "heading" => __( "Subtitle", "nd-shortcodes" ),
             "param_name" => "nd_options_subtitle",
-            "description" => __( "Insert the subtitle", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4' ) )
+            "description" => __( "Insert the subtitle", "nd-shortcodes" )
          ),
          array(
          'type' => 'vc_link',
           'heading' => "Link",
           'param_name' => 'nd_options_link',
-          'description' => __( "Insert title link", "nd-shortcodes" ),
-          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-5','layout-6' ) )
-         ),
-         array(
-            "type" => "colorpicker",
-            "class" => "",
-            "heading" => __( "Color", "nd-shortcodes" ),
-            "param_name" => "nd_options_color",
-            "description" => __( "Choose color for the elements", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-2','layout-5' ) )
-         ),
-         array(
-            "type" => "colorpicker",
-            "class" => "",
-            "heading" => __( "Text Color", "nd-shortcodes" ),
-            "param_name" => "nd_options_text_color",
-            "description" => __( "Choose color for text", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
-         ),
-         array(
-            "type" => "colorpicker",
-            "class" => "",
-            "heading" => __( "Bg Color", "nd-shortcodes" ),
-            "param_name" => "nd_options_bg_color",
-            "description" => __( "Choose color for the background", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
+          'description' => __( "Insert title link", "nd-shortcodes" )
          ),
          array(
             "type" => "textfield",

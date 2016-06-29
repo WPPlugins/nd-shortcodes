@@ -1,5 +1,8 @@
 <?php
 
+//add metabox for proper function of post grid shortcodes
+require_once dirname( __FILE__ ) . '/metabox.php';
+
 
 //START
 add_shortcode('nd_options_post_grid', 'nd_options_shortcode_post_grid');
@@ -11,13 +14,6 @@ function nd_options_shortcode_post_grid($atts, $content = null)
     'nd_options_class' => '',
     'nd_options_layout' => '',
     'nd_options_width' => '',
-    'nd_options_image_width' => '',
-    'nd_options_image_align' => '',
-    'nd_options_qnt' => '',
-    'nd_options_category_slug' => '',
-    'nd_options_id' => '',
-    'nd_options_order' => '',
-    'nd_options_orderby' => '',
   ), $atts);
 
   $str = '';
@@ -26,34 +22,17 @@ function nd_options_shortcode_post_grid($atts, $content = null)
   $nd_options_class = $atts['nd_options_class'];
   $nd_options_layout = $atts['nd_options_layout'];
   $nd_options_width = $atts['nd_options_width'];
-  $nd_options_image_width = $atts['nd_options_image_width'];
-  $nd_options_image_align = $atts['nd_options_image_align'];
-  $nd_options_qnt = $atts['nd_options_qnt'];
-  $nd_options_category_slug = $atts['nd_options_category_slug'];
-  $nd_options_id = $atts['nd_options_id'];
-  $nd_options_order = $atts['nd_options_order'];
-  $nd_options_orderby = $atts['nd_options_orderby'];
 
 
   //default value
   if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
   if ($nd_options_width == '') { $nd_options_width = "nd_options_width_100_percentage"; }
-  if ($nd_options_image_width == '') { $nd_options_image_width = "50"; }
-  if ($nd_options_image_align == '') { $nd_options_image_align = "left"; }
-  if ($nd_options_qnt == '') { $nd_options_qnt = -1; }
-  if ($nd_options_category_slug == '') { $nd_options_category_slug = ''; }
-  if ($nd_options_order == '') { $nd_options_order = 'DESC'; }
-  if ($nd_options_orderby == '') { $nd_options_orderby = 'date'; }
 
 
 
   $args = array(
     'post_type' => 'post',
-    'category_name' => $nd_options_category_slug,
-    'posts_per_page' => $nd_options_qnt,
-    'order' => $nd_options_order,
-    'orderby' => $nd_options_orderby,
-    'p' => $nd_options_id
+    'posts_per_page' => -1
   );
 
   $the_query = new WP_Query( $args );
@@ -111,7 +90,7 @@ function nd_options_post_grid() {
       'show_settings_on_create' => true,
       "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/post-grid.jpg",
       "class" => "",
-      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
+      "category" => __( "ND Shortcodes", "nd-shortcodes"),
       "params" => array(
    
 
@@ -127,59 +106,7 @@ function nd_options_post_grid() {
           "heading" => __( "Width", "nd-shortcodes" ),
           'param_name' => 'nd_options_width',
           'value' => array( __( 'Select Width', 'nd-shortcodes' ) => 'nd_options_width_100_percentage nd_options_float_left', __( '20 %', 'nd-shortcodes' ) => 'nd_options_width_20_percentage nd_options_float_left', __( '25 %', 'nd-shortcodes' ) => 'nd_options_width_25_percentage nd_options_float_left', __( '33 %', 'nd-shortcodes' ) => 'nd_options_width_33_percentage nd_options_float_left', __( '50 %', 'nd-shortcodes' ) => 'nd_options_width_50_percentage nd_options_float_left', __( '100 %', 'nd-shortcodes' ) => 'nd_options_width_100_percentage nd_options_float_left' ),
-          'description' => __( "Select the width for post preview grid", "nd-shortcodes" ),
-          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-6','layout-7','layout-8' ) )
-         ),
-          array(
-         'type' => 'dropdown',
-          "heading" => __( "Image Width", "nd-shortcodes" ),
-          'param_name' => 'nd_options_image_width',
-          'value' => array( __( 'Select Width', 'nd-shortcodes' ) => '50', __( '40 %', 'nd-shortcodes' ) => '40', __( '50 %', 'nd-shortcodes' ) => '50', __( '60 %', 'nd-shortcodes' ) => '60' ),
-          'description' => __( "Select the width for the image", "nd-shortcodes" ),
-          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-5' ) )
-         ),
-          array(
-         'type' => 'dropdown',
-          "heading" => __( "Image Align", "nd-shortcodes" ),
-          'param_name' => 'nd_options_image_align',
-          'value' => array( 'Select Align' => 'left', 'Align Left' => 'left' , 'Align Right' => 'right' ),
-          'description' => __( "Select the image align", "nd-shortcodes" ),
-          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-5' ) )
-         ),
-          array(
-            "type" => "textfield",
-            "class" => "",
-            "heading" => __( "Qnt Posts", "nd-shortcodes" ),
-            "param_name" => "nd_options_qnt",
-            "description" => __( "Insert the quantity of posts that you want display.", "nd-shortcodes" )
-         ),
-          array(
-         'type' => 'dropdown',
-          "heading" => __( "Order", "nd-shortcodes" ),
-          'param_name' => 'nd_options_order',
-          'value' => array('DESC','ASC'),
-          'description' => __( "Select the Order paramater, more info <a target='_blank' href='https://codex.wordpress.org/it:Riferimento_classi/WP_Query#Parametri_Order_.26_Orderby'>here</a>", "nd-shortcodes" )
-         ),
-          array(
-         'type' => 'dropdown',
-          "heading" => __( "Order By", "nd-shortcodes" ),
-          'param_name' => 'nd_options_orderby',
-          'value' => array('none','ID','author','title','name','date','modified','rand','comment_count'),
-          'description' => __( "Select the OrderBy paramater, more info <a target='_blank' href='https://codex.wordpress.org/it:Riferimento_classi/WP_Query#Parametri_Order_.26_Orderby'>here</a>", "nd-shortcodes" )
-         ),
-           array(
-            "type" => "textfield",
-            "class" => "",
-            "heading" => __( "ID Posts", "nd-shortcodes" ),
-            "param_name" => "nd_options_id",
-            "description" => __( "Insert the id of the post that you want display ( NB: only one post )", "nd-shortcodes" )
-         ),
-          array(
-            "type" => "textfield",
-            "class" => "",
-            "heading" => __( "Category/s Slug", "nd-shortcodes" ),
-            "param_name" => "nd_options_category_slug",
-            "description" => __( "Insert the slug of your category ( NB: you can use multiple slug divided by ',' eg: slug1,slug2,slug3 )", "nd-shortcodes" )
+          'description' => __( "Select the width for post preview grid", "nd-shortcodes" )
          ),
          array(
             "type" => "textfield",

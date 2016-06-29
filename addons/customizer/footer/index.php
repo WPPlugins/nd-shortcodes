@@ -7,17 +7,17 @@ function nd_options_customizer_footer( $wp_customize ) {
 
 	//ADD panel
 	$wp_customize->add_panel( 'nd_options_customizer_footer_panel', array(
-	  'title' => __('Footer','nd-shortcodes'),
+	  'title' => __( 'Footer' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __('Footer Settings','nd-shortcodes'), // Include html tags such as <p>.
+	  'description' => __( 'Footer Settings' ), // Include html tags such as <p>.
 	  'priority' => 140, // Mixed with top-level-section hierarchy.
 	) );
 
 
 	//ADD section 1
 	$wp_customize->add_section( 'nd_options_customizer_footer_layout_section' , array(
-	  'title' => __('Footer Layout','nd-shortcodes'),
+	  'title' => 'Footer Layout',
 	  'priority'    => 1,
 	  'panel' => 'nd_options_customizer_footer_panel',
 	) );
@@ -34,15 +34,13 @@ function nd_options_customizer_footer( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_footer_layout', array(
-	  'label' => __('Footer Layout','nd-shortcodes'),
+	  'label' => __( 'Footer Layout' ),
 	  'type' => 'select',
 	  'description' => __('Select Footer Layout and manage each layout on its panel.','nd-shortcodes'),
 	  'section' => 'nd_options_customizer_footer_layout_section',
 	  'choices' => array(
 	        'footer-1' => 'Footer 1',
 	        'footer-2' => 'Footer 2',
-	        'footer-3' => 'Footer 3',
-	        'footer-4' => 'Footer 4',
 	    ),
 	) );
 

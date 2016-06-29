@@ -8,24 +8,6 @@ if ( $nd_options_customizer_header_2_logo == '' ) {
     $nd_options_customizer_header_2_logo = wp_get_attachment_url($nd_options_customizer_header_2_logo);
 }
 
-//logo responsive
-$nd_options_customizer_header_2_logo_responsive = get_option( 'nd_options_customizer_header_2_logo_responsive' );
-if ( $nd_options_customizer_header_2_logo_responsive == '' ) { 
-    $nd_options_customizer_header_2_logo_responsive = plugins_url().'/nd-shortcodes/addons/customizer/header/img/logo.png';  
-}else{
-    $nd_options_customizer_header_2_logo_responsive = wp_get_attachment_url($nd_options_customizer_header_2_logo_responsive);
-}
-
-
-//icon menu responsive
-$nd_options_customizer_header_2_icon_responsive_menu = get_option( 'nd_options_customizer_header_2_icon_responsive_menu' );
-if ( $nd_options_customizer_header_2_icon_responsive_menu == '' ) { 
-    $nd_options_customizer_header_2_icon_responsive_menu = plugins_url().'/nd-shortcodes/addons/customizer/header/img/icon-menu.svg';  
-}else{
-    $nd_options_customizer_header_2_icon_responsive_menu = wp_get_attachment_url($nd_options_customizer_header_2_icon_responsive_menu);
-}
-
-
 $nd_options_customizer_header_2_logo_width = get_option( 'nd_options_customizer_header_2_logo_width' );
 if ( $nd_options_customizer_header_2_logo_width == '' ) { $nd_options_customizer_header_2_logo_width = '170';  }
 
@@ -39,12 +21,6 @@ if ( $nd_options_customizer_header_2_margin == '' ) { $nd_options_customizer_hea
 
 $nd_options_customizer_header_2_bg = get_option( 'nd_options_customizer_header_2_bg' );
 if ( $nd_options_customizer_header_2_bg == '' ) { $nd_options_customizer_header_2_bg = '#ffffff';  }
-
-$nd_options_customizer_header_2_bg_responsive = get_option( 'nd_options_customizer_header_2_bg_responsive' );
-if ( $nd_options_customizer_header_2_bg_responsive == '' ) { $nd_options_customizer_header_2_bg_responsive = '#000';  }
-
-$nd_options_customizer_header_2_bg_transparent = get_option( 'nd_options_customizer_header_2_bg_transparent' );
-if ( $nd_options_customizer_header_2_bg_transparent == '' ) { $nd_options_customizer_header_2_bg_transparent = 0;  }
 
 $nd_options_customizer_header_2_menu_color = get_option( 'nd_options_customizer_header_2_menu_color' );
 if ( $nd_options_customizer_header_2_menu_color == '' ) { $nd_options_customizer_header_2_menu_color = '#727475';  }
@@ -60,10 +36,10 @@ $nd_options_customizer_top_header_2_text_color = get_option( 'nd_options_customi
 if ( $nd_options_customizer_top_header_2_text_color == '' ) { $nd_options_customizer_top_header_2_text_color = '#a3a3a3';  }
 
 $nd_options_customizer_top_header_2_left_content = get_option( 'nd_options_customizer_top_header_2_left_content' );
-if ( $nd_options_customizer_top_header_2_left_content == '' ) { $nd_options_customizer_top_header_2_left_content = 'ADD SOME TEXT THROUGH CUSTOMIZER';  }
+if ( $nd_options_customizer_top_header_2_left_content == '' ) { $nd_options_customizer_top_header_2_left_content = 'ADD SOME TEXT THROUGHT CUSTOMIZER';  }
 
 $nd_options_customizer_top_header_2_right_content = get_option( 'nd_options_customizer_top_header_2_right_content' );
-if ( $nd_options_customizer_top_header_2_right_content == '' ) { $nd_options_customizer_top_header_2_right_content = 'ADD SOME TEXT THROUGH CUSTOMIZER';  }
+if ( $nd_options_customizer_top_header_2_right_content == '' ) { $nd_options_customizer_top_header_2_right_content = 'ADD SOME TEXT THROUGHT CUSTOMIZER';  }
 
 $nd_options_customizer_top_header_2_display = get_option( 'nd_options_customizer_top_header_2_display' );
 if ( $nd_options_customizer_top_header_2_display == '' ) { $nd_options_customizer_top_header_2_display = '0';  }
@@ -74,12 +50,51 @@ if ( $nd_options_customizer_top_header_2_display == '' ) { $nd_options_customize
 $nd_options_customizer_font_family_h = get_option( 'nd_options_customizer_font_family_h', 'Montserrat:400,700' );
 $nd_options_font_family_h_array = explode(":", $nd_options_customizer_font_family_h);
 $nd_options_font_family_h = str_replace("+"," ",$nd_options_font_family_h_array[0]);
-$nd_options_customizer_font_color_h = get_option( 'nd_options_customizer_font_color_h', '#727475' );
 
 
 ?>
 
-<div id="nd_options_site_filter"></div>
+
+<!--START css-->
+<style type="text/css">
+
+	.nd_options_navigation_2 div > ul { list-style: none; margin: 0px; padding: 0px; text-align: right; }
+	.nd_options_navigation_2 div > ul > li { display: inline-block; padding: 0px; }
+	.nd_options_navigation_2 div > ul > li:after { content: "|"; display: inline-block; margin: 0px 20px; color: <?php echo $nd_options_customizer_header_2_divider_color; ?>; }
+	.nd_options_navigation_2 div > ul > li:last-child:after { content: ""; margin: 0px; }
+	.nd_options_navigation_2 div li a { color: <?php echo $nd_options_customizer_header_2_menu_color; ?>; font-size: 16px; line-height: 16px; font-family: <?php echo $nd_options_font_family_h; ?>; }
+	.nd_options_navigation_2 div > ul li:hover > ul.sub-menu { display: block; }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu { z-index: 999; position: absolute; margin: 0px; padding: 0px; list-style: none; display: none; margin-left: -20px; padding-top: 20px; width: 170px; }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu > li { padding: 10px 20px; border-bottom: 1px solid #f1f1f1; text-align: left; background-color: #fff; position: relative; box-shadow: 0px 2px 5px #f1f1f1; }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu > li:hover { background-color: #f9f9f9;  }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu > li:last-child { border-bottom: 0px solid #000; }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu li a { font-size: 14px; }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu li > ul.sub-menu { margin-left: 150px; top: 0; padding-top: 0; padding-left: 20px; }
+	/*responsive*/
+	.nd_options_navigation_2_sidebar > ul { list-style: none; margin: 0px; padding: 0px; }
+	.nd_options_navigation_2_sidebar > ul > li { display: inline-block; }
+	.nd_options_navigation_2_sidebar li a { font-size: 16px; }
+	.nd_options_navigation_2_sidebar li > a { padding: 10px 0px; display: inline-block; font-size: 24px; text-transform: lowercase; }
+	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu { margin: 0px; padding: 0px; list-style: none; }
+	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu > li { padding: 10px 20px; text-align: left; }
+	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu li a { font-size: 14px; }
+	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu li > ul.nd_options_sub_menu {  }
+	/*top header*/
+	.nd_options_navigation_top_header_2 { font-size: 13px; line-height: 18px; }
+	.nd_options_navigation_top_header_2 > ul { list-style: none; margin: 0px; padding: 0px; }
+	.nd_options_navigation_top_header_2 > ul > li { display: inline-block; }
+	.nd_options_navigation_top_header_2> ul > li:after { content: "|"; display: inline-block; margin: 0px 15px; font-size: 13px; }
+	.nd_options_navigation_top_header_2 > ul > li:last-child:after { content: ""; margin: 0px; }
+	.nd_options_navigation_top_header_2 li a { font-size: 13px; }
+	.nd_options_navigation_top_header_2 > ul li:hover > ul.nd_options_sub_menu { display: block; }
+	.nd_options_navigation_top_header_2 > ul li > ul.nd_options_sub_menu { padding: 10px 0px 0px 15px; position: absolute; margin: 0px; list-style: none; display: none; z-index: 9; }
+	.nd_options_navigation_top_header_2 > ul li > ul.nd_options_sub_menu > li { padding: 7px 15px; font-size: 13px; border-bottom: 1px solid #595959; background-color: #444444; }
+	.nd_options_navigation_top_header_2 > ul li > ul.nd_options_sub_menu > li:last-child { border-bottom: 0px solid #000; }
+   
+</style>
+<!--END css-->
+
+
 
 <!--START js-->
 <script type="text/javascript">
@@ -87,7 +102,7 @@ $nd_options_customizer_font_color_h = get_option( 'nd_options_customizer_font_co
 
 jQuery(document).ready(function() {
 
-  //START
+  //START counter
   jQuery(function ($) {
     
     //OPEN sidebar content ( navigation 2 )
@@ -104,9 +119,8 @@ jQuery(document).ready(function() {
 	});
 	///////////
 
-
   });
-  //END
+  //END counter
 
 });
 
@@ -115,16 +129,10 @@ jQuery(document).ready(function() {
 <!--END js-->
 
 
-
-
-<?php do_action('nd_options_hook_start_navigation'); ?>
-
-
-
 <!--START menu responsive-->
-<div style="background-color: <?php echo $nd_options_customizer_header_2_bg_responsive; ?> ;" class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_999">
+<div class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_bg_green nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_9">
 
-    <img alt="" width="25" class="nd_options_close_navigation_2_sidebar_content nd_options_cursor_pointer nd_options_right_20 nd_options_top_20 nd_options_position_absolute" src="<?php echo plugins_url() ; ?>/nd-shortcodes/addons/customizer/header/header-2/img/icon-close-white.svg">
+    <img alt="" width="25" class="nd_options_close_navigation_2_sidebar_content nd_options_cursor_pointer nd_options_right_20 nd_options_top_20 nd_options_position_absolute" src="img/icons/icon-close-white.svg">
 
     <div class="nd_options_navigation_2_sidebar">
         <?php wp_nav_menu( array( 'theme_location' => 'main-menu' ) ); ?>
@@ -136,24 +144,26 @@ jQuery(document).ready(function() {
 
 
 
+
+
 <?php if ( $nd_options_customizer_top_header_2_display != 1 ) { ?>
 
 	<!--start TOP header-->
 	<div class="nd_options_section">
 
-	    <div id="nd_options_navigation_2_top_header" style="background-color: <?php echo $nd_options_customizer_top_header_2_bg; ?> ;" class="nd_options_section">
+	    <div style="background-color: <?php echo $nd_options_customizer_top_header_2_bg; ?> ;" class="nd_options_section">
 
 	        <!--start nd_options_container-->
 	        <div class="nd_options_container nd_options_clearfix">
 
-	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_padding_botttom_10 nd_options_padding_bottom_0_responsive nd_options_padding_top_10 nd_options_text_align_center_responsive">
-	            	<div id="nd_options_navigation_top_header_2_left" class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
+	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_padding_botttom_10 nd_options_padding_top_10 nd_options_text_align_center_responsive">
+	            	<div class="nd_options_navigation_top_header_2">
 	            		<?php echo do_shortcode($nd_options_customizer_top_header_2_left_content); ?>
 	            	</div>
 	            </div>
 
-	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_text_align_right nd_options_text_align_center_responsive nd_options_padding_top_0_responsive nd_options_padding_botttom_10 nd_options_padding_top_10">
-	           		<div id="nd_options_navigation_top_header_2_right" class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
+	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_text_align_right nd_options_text_align_center_responsive nd_options_padding_botttom_10 nd_options_padding_top_10">
+	           		<div class="nd_options_navigation_top_header_2">
 	           			<?php echo do_shortcode($nd_options_customizer_top_header_2_right_content); ?>  
 	           		</div>
 	            </div>
@@ -173,9 +183,9 @@ jQuery(document).ready(function() {
 
 
 <!--START navigation-->
-<div id="nd_options_navigation_2_container" class="nd_options_section nd_options_position_relative ">
+<div class="nd_options_section nd_options_position_relative ">
 
-    <div style="background-color: <?php echo $nd_options_customizer_header_2_bg; ?> ; border-bottom: 1px solid <?php echo $nd_options_customizer_header_2_divider_color; ?> ;" class="nd_options_section">
+    <div style="background-color: <?php echo $nd_options_customizer_header_2_bg; ?> ;" class="nd_options_section">
 
         <!--start nd_options_container-->
         <div class="nd_options_container nd_options_clearfix nd_options_position_relative">
@@ -187,22 +197,9 @@ jQuery(document).ready(function() {
                 <!--LOGO-->
                 <a href="<?php echo home_url(); ?>"><img style="top:<?php echo $nd_options_customizer_header_2_logo_margin_top; ?>px;" alt="" class="nd_options_position_absolute nd_options_left_15" width="<?php echo $nd_options_customizer_header_2_logo_width; ?>" src="<?php echo $nd_options_customizer_header_2_logo; ?>"></a>
               
-                <div class="nd_options_navigation_2 nd_options_navigation_type nd_options_text_align_right nd_options_float_right nd_options_display_none_all_responsive">
-                    
-                    <div class="nd_options_display_table">
-	                	<div class="nd_options_display_table_cell nd_options_vertical_align_middle">
-	                    	<?php wp_nav_menu( array( 'theme_location' => 'main-menu' ) ); ?>
-	                	</div>
-
-                    	<?php do_action('nd_options_hook_icons_navigation'); ?>
-
-                	</div>
-
+                <div class="nd_options_navigation_2 nd_options_text_align_right nd_options_float_right nd_options_display_none_all_responsive">
+                    <?php wp_nav_menu( array( 'theme_location' => 'main-menu' ) ); ?> 
                 </div> 
-
-
-                
-
 
                 <div style="height: <?php echo $nd_options_customizer_header_2_margin; ?>px;" class="nd_options_section"></div> 
                 
@@ -211,19 +208,20 @@ jQuery(document).ready(function() {
 
 
             <!--RESPONSIVE-->
-			<div class="nd_options_section nd_options_text_align_center nd_options_display_none nd_options_display_block_responsive">
+			<div class="nd_options_width_50_percentage nd_options_text_align_center_all_iphone nd_options_width_100_percentage_all_iphone nd_options_float_left nd_options_display_none nd_options_display_block_responsive">
+			    <div style="height: <?php echo $nd_options_customizer_header_2_margin; ?>px;" class="nd_options_section"></div>
+			    <a href="<?php echo home_url(); ?>"><img alt="" class="nd_options_float_left" width="<?php echo $nd_options_customizer_header_2_logo_width; ?>" src="<?php echo $nd_options_customizer_header_2_logo; ?>"></a> 
+				<div style="height: <?php echo $nd_options_customizer_header_2_margin; ?>px;" class="nd_options_section"></div>
+			</div>
+			<div class="nd_options_width_50_percentage nd_options_width_100_percentage_all_iphone nd_options_float_left nd_options_display_none nd_options_display_block_responsive">
 			    <div class="nd_options_section nd_options_height_20"></div>
-			    
-			    <a class="nd_options_display_inline_block" href="<?php echo home_url(); ?>"><img alt="" class="nd_options_float_left" width="<?php echo $nd_options_customizer_header_2_logo_width; ?>" src="<?php echo $nd_options_customizer_header_2_logo_responsive; ?>"></a> 
-				
-				<div class="nd_options_section nd_options_height_10"></div>
-
-				<div class="nd_options_section">
-			        <a class="nd_options_open_navigation_2_sidebar_content nd_options_open_navigation_2_sidebar_content" href="#">
-			            <img alt="" class="" width="25" src="<?php echo $nd_options_customizer_header_2_icon_responsive_menu; ?>">
+			    <div class="nd_options_float_right nd_options_width_100_percentage nd_options_text_align_right nd_options_text_align_center_all_iphone">
+			       
+			        <a class="nd_options_open_navigation_2_sidebar_content" href="#">
+			            <img alt="" class="nd_options_margin_right_20" width="25" src="<?php echo plugins_url().'/nd-shortcodes/addons/customizer/header/img/icon-menu.svg'; ?>">
 			        </a>
-			    </div>
 
+			    </div>
 			    <div class="nd_options_section nd_options_height_20"></div>
 			</div>
 			<!--RESPONSIVE-->

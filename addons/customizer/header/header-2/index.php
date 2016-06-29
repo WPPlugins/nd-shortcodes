@@ -8,8 +8,8 @@ function nd_options_customizer_header_2( $wp_customize ) {
 
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_header_2_section' , array(
-	  'title' => __( 'Header 2','nd-shortcodes' ),
-	  'priority'    => 50,
+	  'title' => 'Header 2',
+	  'priority'    => 4,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );
 
@@ -28,7 +28,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	$wp_customize->add_control( 'nd_options_customizer_header_2_margin', array(
 	  'type' => 'range',
 	  'section' => 'nd_options_customizer_header_2_section',
-	  'label' => __( 'Navigation Margin Top/Bottom','nd-shortcodes' ),
+	  'label' => __( 'Navigation Margin Top/Bottom' ),
 	  'input_attrs' => array(
 	    'min' => 0,
 	    'max' => 100,
@@ -53,31 +53,12 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_2_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Background Color','nd-shortcodes' ),
+	      'label' => __( 'Background Color' ),
 	      'description' => __('Select header Background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_2_section',
 	    )
 	  )
 	);
-
-
-
-
-	//Transparent Menu
-	$wp_customize->add_setting( 'nd_options_customizer_header_2_bg_transparent', array(
-	  'type' => 'option', // or 'option'
-	  'capability' => 'edit_theme_options',
-	  'theme_supports' => '', // Rarely needed.
-	  'default' => '',
-	  'transport' => 'refresh', // or postMessage
-	  'sanitize_callback' => '',
-	  'sanitize_js_callback' => '', // Basically to_json.
-	) );
-	$wp_customize->add_control( 'nd_options_customizer_header_2_bg_transparent', array(
-	  'label' => __( 'Enable Transparent Menu','nd-shortcodes' ),
-	  'type' => 'checkbox',
-	  'section' => 'nd_options_customizer_header_2_section',
-	) );
 
 
 
@@ -96,7 +77,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_2_menu_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Menu Color','nd-shortcodes' ),
+	      'label' => __( 'Menu Color' ),
 	      'description' => __('Select header Menu Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_2_section',
 	    )
@@ -119,7 +100,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_2_divider_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Divider Color','nd-shortcodes' ),
+	      'label' => __( 'Divider Color' ),
 	      'description' => __('Select header divider Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_2_section',
 	    )
@@ -142,7 +123,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_top_header_2_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Background Color Top Header','nd-shortcodes' ),
+	      'label' => __( 'Background Color Top Header' ),
 	      'description' => __('Select top header Background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_2_section',
 	    )
@@ -166,7 +147,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_top_header_2_text_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Color Text Top Header','nd-shortcodes' ),
+	      'label' => __( 'Color Text Top Header' ),
 	      'description' => __('Select top header text color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_2_section',
 	    )
@@ -185,8 +166,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_top_header_2_left_content', array(
-	  'label' => __( 'Top Header Left Content','nd-shortcodes' ),
-	  'description' => __('You can use this shortcodes for display icon and text <strong>[nd_icon_text icon="" text="" image="" link="" float=""]</strong>','nd-shortcodes'),
+	  'label' => __( 'Top Header Left Content' ),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_header_2_section',
 	) );
@@ -204,8 +184,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_top_header_2_right_content', array(
-	  'label' => __( 'Top Header Right Content','nd-shortcodes' ),
-	  'description' => __('You can use this shortcodes for display icon and text <strong>[nd_icon_text icon="" text="" image="" link="" float=""]</strong>','nd-shortcodes'),
+	  'label' => __( 'Top Header Right Content' ),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_header_2_section',
 	) );
@@ -223,59 +202,10 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_top_header_2_display', array(
-	  'label' => __( 'Disable Top Header','nd-shortcodes' ),
+	  'label' => __( 'Disable Top Header' ),
 	  'type' => 'checkbox',
 	  'section' => 'nd_options_customizer_header_2_section',
 	) );
-
-
-
-
-	//Icon Responsive
-	$wp_customize->add_setting( 'nd_options_customizer_header_2_icon_responsive_menu', array(
-	  'type' => 'option', // or 'option'
-	  'capability' => 'edit_theme_options',
-	  'theme_supports' => '', // Rarely needed.
-	  'default' => '',
-	  'transport' => 'refresh', // or postMessage
-	  'sanitize_callback' => '',
-	  'sanitize_js_callback' => '', // Basically to_json.
-	) );
-	$wp_customize->add_control( 
-		new WP_Customize_Media_Control( 
-			$wp_customize, 
-			'nd_options_customizer_header_2_icon_responsive_menu', 
-			array(
-			  'label' => __( 'Icon Open Menu Responsive', 'nd-shortcodes' ),
-			  'section' => 'nd_options_customizer_header_2_section',
-			  'mime_type' => 'image',
-			) 
-		) 
-	);
-
-
-
-	//Bg menu responsive
-	$wp_customize->add_setting( 'nd_options_customizer_header_2_bg_responsive', array(
-	  'type' => 'option', // or 'option'
-	  'capability' => 'edit_theme_options',
-	  'theme_supports' => '', // Rarely needed.
-	  'default' => '',
-	  'transport' => 'refresh', // or postMessage
-	  'sanitize_callback' => '',
-	  'sanitize_js_callback' => '', // Basically to_json.
-	) );
-	$wp_customize->add_control(
-	  new WP_Customize_Color_Control(
-	    $wp_customize, // WP_Customize_Manager
-	    'nd_options_customizer_header_2_bg_responsive', // Setting id
-	    array( // Args, including any custom ones.
-	      'label' => __( 'Menu Responsive Bg Color','nd-shortcodes' ),
-	      'description' => __('Select Background for menu responsive','nd-shortcodes'),
-	      'section' => 'nd_options_customizer_header_2_section',
-	    )
-	  )
-	);
 
 
 

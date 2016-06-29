@@ -14,7 +14,7 @@ $nd_options_customizer_footer_2_left_content = get_option( 'nd_options_customize
 if ( $nd_options_customizer_footer_2_left_content == '' ) { $nd_options_customizer_footer_2_left_content = '© Copyright 2016 CleanThemes.net';  }
 
 $nd_options_customizer_footer_2_right_content = get_option( 'nd_options_customizer_footer_2_right_content' );
-if ( $nd_options_customizer_footer_2_right_content == '' ) { $nd_options_customizer_footer_2_right_content = 'Wonderful NicDark WP Theme';  }
+if ( $nd_options_customizer_footer_2_right_content == '' ) { $nd_options_customizer_footer_2_right_content = 'Wonderful Education WP Theme';  }
 
 $nd_options_customizer_footer_2_logo = get_option( 'nd_options_customizer_footer_2_logo' );
 if ( $nd_options_customizer_footer_2_logo == '' ) { 
@@ -31,7 +31,7 @@ if ( $nd_options_customizer_footer_2_social_content == '' ) { $nd_options_custom
 
 
 <!--START footer-->
-<div id="nd_options_footer_2" style="background-color: <?php echo $nd_options_customizer_footer_2_bg; ?>" class="nd_options_section">
+<div style="background-color: <?php echo $nd_options_customizer_footer_2_bg; ?>" class="nd_options_section">
 
     <div class="nd_options_section nd_options_height_50"></div>
 
@@ -65,7 +65,7 @@ if ( $nd_options_customizer_footer_2_social_content == '' ) { $nd_options_custom
 
 
 <!--START copyright-->
-<div id="nd_options_footer_2_copyright" style="background-color: <?php echo $nd_options_customizer_footer_2_bg; ?>" class="nd_options_section">
+<div style="background-color: <?php echo $nd_options_customizer_footer_2_bg; ?>" class="nd_options_section">
 
     <!--start nd_options_container-->
         <div style="border-top: 1px solid <?php echo $nd_options_customizer_footer_2_border; ?> " class="nd_options_container nd_options_clearfix">
