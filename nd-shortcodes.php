@@ -55,10 +55,19 @@ if( function_exists('vc_map')){
 //END check if visual Composer is present
 
 
+
 //include all addons
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "addons/*/index.php" ) as $file ){
   include_once $file;
 }
 
+
+//enable svg media uploader
+function nd_options_enable_svg_media_upload( $nd_options_mimes = array() ) {
+  $nd_options_mimes['svg']  = 'image/svg+xml';
+  $nd_options_mimes['svgz'] = 'image/svg+xml';
+  return $nd_options_mimes;
+}
+add_filter( 'upload_mimes', 'nd_options_enable_svg_media_upload' );
 
 

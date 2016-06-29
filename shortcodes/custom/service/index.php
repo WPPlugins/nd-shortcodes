@@ -10,6 +10,8 @@ function nd_options_shortcode_services($atts, $content = null)
     'nd_options_layout' => '',
     'nd_options_class' => '',
     'nd_options_image' => '',
+    'nd_options_number' => '',
+    'nd_options_number_color' => '',
     'nd_options_title' => '',
     'nd_options_title_color' => '',
     'nd_options_description' => '',
@@ -32,6 +34,8 @@ function nd_options_shortcode_services($atts, $content = null)
   $nd_options_button_bg = $atts['nd_options_button_bg'];
   $nd_options_button_text_color = $atts['nd_options_button_text_color'];
   $nd_options_button_border_color = $atts['nd_options_button_border_color'];
+  $nd_options_number = $atts['nd_options_number'];
+  $nd_options_number_color = $atts['nd_options_number_color'];
 
   //nd_options_link 
   $nd_options_link = vc_build_link( $atts['nd_options_link'] );
@@ -113,7 +117,24 @@ function nd_options_services() {
             'type' => 'attach_image',
             'heading' => __( 'Image', 'nd-shortcodes' ),
             'param_name' => 'nd_options_image',
-            'description' => __( 'Select image from media library.', 'nd-shortcodes' )
+            'description' => __( 'Select image from media library.', 'nd-shortcodes' ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3' ) )
+         ),
+         array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Number", "nd-shortcodes" ),
+            "param_name" => "nd_options_number",
+            "description" => __( "Insert the number", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
+         ),
+         array(
+            "type" => "colorpicker",
+            "class" => "",
+            "heading" => __( "Number Color", "nd-shortcodes" ),
+            "param_name" => "nd_options_number_color",
+            "description" => __( "Insert the number color", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-4' ) )
          ),
          array(
             "type" => "textfield",
@@ -150,7 +171,8 @@ function nd_options_services() {
          'type' => 'vc_link',
           'heading' => "Link",
           'param_name' => 'nd_options_link',
-          'description' => __( "Insert service link", "nd-shortcodes" )
+          'description' => __( "Insert service link", "nd-shortcodes" ),
+          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3' ) )
          ),
          array(
             "type" => "colorpicker",
