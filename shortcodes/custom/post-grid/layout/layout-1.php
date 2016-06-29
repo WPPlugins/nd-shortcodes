@@ -1,6 +1,41 @@
 <?php
 
-$str .= '<div class="nd_options_section '.$nd_options_class.' ">';
+
+wp_enqueue_script('masonry');
+
+$str .= '
+
+
+	<script type="text/javascript">
+    //<![CDATA[
+    
+    jQuery(document).ready(function() {
+
+      //START masonry
+      jQuery(function ($) {
+        
+        //Masonry
+		var $nicdark_masonry_content = $(".nicdark_masonry_content").imagesLoaded( function() {
+		  // init Masonry after all images have loaded
+		  $nicdark_masonry_content.masonry({
+		    itemSelector: ".nicdark_masonry_item"
+		  });
+		});
+
+
+      });
+      //END masonry
+
+    });
+
+    //]]>
+  </script>
+
+
+';
+
+
+$str .= '<div class="nd_options_section nicdark_masonry_content '.$nd_options_class.' ">';
 
 while ( $the_query->have_posts() ) : $the_query->the_post();
 
@@ -17,7 +52,7 @@ if ( $nd_options_meta_box_page_color == '' ) { $nd_options_meta_box_page_color =
 $str .= '
 
 
-    <div style="background-color: '.$nd_options_meta_box_page_color.';" class=" '.$nd_options_width.' nd_options_float_left nd_options_padding_30 nd_options_box_sizing_border_box">
+    <div style="background-color: '.$nd_options_meta_box_page_color.';" class=" '.$nd_options_width.' nd_options_float_left nd_options_padding_30 nd_options_box_sizing_border_box nicdark_masonry_item nd_options_width_100_percentage_responsive">
 	    <h3 class="nd_options_color_white nd_options_margin_0_important nd_options_padding_0"><strong>'.$nd_options_title.'</strong></h3>
 	    <div class="nd_options_section nd_options_height_20"></div>
 	    <p class="nd_options_color_white nd_options_margin_0_important nd_options_padding_0">'.$nd_options_excerpt.'</p>

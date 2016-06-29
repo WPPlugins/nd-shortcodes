@@ -14,6 +14,10 @@ function nd_options_shortcode_post_grid($atts, $content = null)
     'nd_options_class' => '',
     'nd_options_layout' => '',
     'nd_options_width' => '',
+    'nd_options_qnt' => '',
+    'nd_options_id' => '',
+    'nd_options_order' => '',
+    'nd_options_orderby' => '',
   ), $atts);
 
   $str = '';
@@ -22,17 +26,27 @@ function nd_options_shortcode_post_grid($atts, $content = null)
   $nd_options_class = $atts['nd_options_class'];
   $nd_options_layout = $atts['nd_options_layout'];
   $nd_options_width = $atts['nd_options_width'];
+  $nd_options_qnt = $atts['nd_options_qnt'];
+  $nd_options_id = $atts['nd_options_id'];
+  $nd_options_order = $atts['nd_options_order'];
+  $nd_options_orderby = $atts['nd_options_orderby'];
 
 
   //default value
   if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
   if ($nd_options_width == '') { $nd_options_width = "nd_options_width_100_percentage"; }
+  if ($nd_options_qnt == '') { $nd_options_qnt = -1; }
+  if ($nd_options_order == '') { $nd_options_order = 'DESC'; }
+  if ($nd_options_orderby == '') { $nd_options_orderby = 'date'; }
 
 
 
   $args = array(
     'post_type' => 'post',
-    'posts_per_page' => -1
+    'posts_per_page' => $nd_options_qnt,
+    'order' => $nd_options_order,
+    'orderby' => $nd_options_orderby,
+    'p' => $nd_options_id
   );
 
   $the_query = new WP_Query( $args );
@@ -107,6 +121,34 @@ function nd_options_post_grid() {
           'param_name' => 'nd_options_width',
           'value' => array( __( 'Select Width', 'nd-shortcodes' ) => 'nd_options_width_100_percentage nd_options_float_left', __( '20 %', 'nd-shortcodes' ) => 'nd_options_width_20_percentage nd_options_float_left', __( '25 %', 'nd-shortcodes' ) => 'nd_options_width_25_percentage nd_options_float_left', __( '33 %', 'nd-shortcodes' ) => 'nd_options_width_33_percentage nd_options_float_left', __( '50 %', 'nd-shortcodes' ) => 'nd_options_width_50_percentage nd_options_float_left', __( '100 %', 'nd-shortcodes' ) => 'nd_options_width_100_percentage nd_options_float_left' ),
           'description' => __( "Select the width for post preview grid", "nd-shortcodes" )
+         ),
+          array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Qnt Posts", "nd-shortcodes" ),
+            "param_name" => "nd_options_qnt",
+            "description" => __( "Insert the quantity of posts that you want display.", "nd-shortcodes" )
+         ),
+          array(
+         'type' => 'dropdown',
+          "heading" => __( "Order", "nd-shortcodes" ),
+          'param_name' => 'nd_options_order',
+          'value' => array('DESC','ASC'),
+          'description' => __( "Select the Order paramater, more info <a target='_blank' href='https://codex.wordpress.org/it:Riferimento_classi/WP_Query#Parametri_Order_.26_Orderby'>here</a>", "nd-shortcodes" )
+         ),
+          array(
+         'type' => 'dropdown',
+          "heading" => __( "Order By", "nd-shortcodes" ),
+          'param_name' => 'nd_options_orderby',
+          'value' => array('none','ID','author','title','name','date','modified','rand','comment_count'),
+          'description' => __( "Select the OrderBy paramater, more info <a target='_blank' href='https://codex.wordpress.org/it:Riferimento_classi/WP_Query#Parametri_Order_.26_Orderby'>here</a>", "nd-shortcodes" )
+         ),
+           array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "ID Posts", "nd-shortcodes" ),
+            "param_name" => "nd_options_id",
+            "description" => __( "Insert the id of the post that you want display ( NB: only one post )", "nd-shortcodes" )
          ),
          array(
             "type" => "textfield",

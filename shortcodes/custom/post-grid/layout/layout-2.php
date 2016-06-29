@@ -50,7 +50,7 @@ $nd_options_permalink = get_permalink( $nd_options_id );
 $nd_options_image_id = get_post_thumbnail_id( $nd_options_id );
 $nd_options_image_attributes = wp_get_attachment_image_src( $nd_options_image_id, 'large' );
 if ( $nd_options_image_attributes[0] == '' ) { $nd_options_output_image = ''; }else{
-  $nd_options_output_image = '<img alt="" src="'.$nd_options_image_attributes[0].'">';
+  $nd_options_output_image = '<img class="nd_options_section" alt="" src="'.$nd_options_image_attributes[0].'">';
 }
 
 //metabox
@@ -60,7 +60,7 @@ if ( $nd_options_meta_box_page_color == '' ) { $nd_options_meta_box_page_color =
 $str .= '
 
 
-    <div class=" '.$nd_options_width.' nd_options_padding_10 nd_options_box_sizing_border_box nicdark_masonry_item">
+    <div class=" '.$nd_options_width.' nd_options_padding_10 nd_options_box_sizing_border_box nicdark_masonry_item nd_options_width_100_percentage_responsive">
 	    <div class="nd_options_section nd_options_border_1_solid_grey">
 
 	        <div class="nd_options_section nd_options_position_relative">

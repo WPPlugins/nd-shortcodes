@@ -15,6 +15,7 @@ function nd_options_shortcode_text($atts, $content = null)
     'nd_options_text_font_size' => '',
     'nd_options_text_line_height' => '',
     'nd_options_text_family' => '',
+    'nd_options_text_align' => '',
   ), $atts);
 
   $str = '';
@@ -28,10 +29,11 @@ function nd_options_shortcode_text($atts, $content = null)
   $nd_options_text_font_size = $atts['nd_options_text_font_size'];
   $nd_options_text_line_height = $atts['nd_options_text_line_height'];
   $nd_options_text_family = $atts['nd_options_text_family'];
+  $nd_options_text_align = $atts['nd_options_text_align'];
 
 
 
-  $str .= ' <'.$nd_options_text_tag.' style="color:'.$nd_options_text_color.'; font-size:'.$nd_options_text_font_size.'px; line-height:'.$nd_options_text_line_height.'px; font-weight:'.$nd_options_text_weight.';" class="'.$nd_options_class.' '.$nd_options_text_family.' ">'.$nd_options_text.'</'.$nd_options_text_tag.'> ';
+  $str .= ' <'.$nd_options_text_tag.' style="color:'.$nd_options_text_color.'; text-align:'.$nd_options_text_align.'; font-size:'.$nd_options_text_font_size.'px; line-height:'.$nd_options_text_line_height.'px; font-weight:'.$nd_options_text_weight.';" class="'.$nd_options_class.' '.$nd_options_text_family.' ">'.$nd_options_text.'</'.$nd_options_text_tag.'> ';
 
    return apply_filters('uds_shortcode_out_filter', $str);
 }
@@ -104,6 +106,13 @@ function nd_options_text() {
             "heading" => __( "Line Height", "nd-shortcodes" ),
             "param_name" => "nd_options_text_line_height",
             "description" => __( "Insert line height in px ( only number )", "nd-shortcodes" )
+         ),
+          array(
+         'type' => 'dropdown',
+          "heading" => __( "Text Align", "nd-shortcodes" ),
+          'param_name' => 'nd_options_text_align',
+          'value' => array( 'Select Align' => 'left', 'Align Left' => 'left' , 'Align Right' => 'right', 'Align Center' => 'center' ),
+          'description' => __( "Select the text align", "nd-shortcodes" )
          ),
          array(
             "type" => "textfield",
