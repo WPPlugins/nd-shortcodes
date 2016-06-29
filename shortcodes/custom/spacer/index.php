@@ -1,0 +1,70 @@
+<?php
+
+//START
+add_shortcode('nd_options_spacer', 'nd_options_shortcode_spacer');
+function nd_options_shortcode_spacer($atts, $content = null)
+{  
+
+  $atts = shortcode_atts(
+  array(
+    'nd_options_class' => '',
+    'nd_options_height' => '',
+  ), $atts);
+
+  $str = '';
+
+  //get variables
+  $nd_options_class = $atts['nd_options_class'];
+  $nd_options_height = $atts['nd_options_height'];
+
+  
+  $str .= '
+
+    <div style="height: '.$nd_options_height.'px;" class="nicdark_section"></div>
+
+  ';
+
+   return apply_filters('uds_shortcode_out_filter', $str);
+}
+//END
+
+
+
+
+
+//vc
+add_action( 'vc_before_init', 'nd_options_spacer' );
+function nd_options_spacer() {
+
+   vc_map( array(
+      "name" => __( "Spacer", "nd-shortcodes" ),
+      "base" => "nd_options_spacer",
+      'description' => __( 'Add Spacer', 'nd-shortcodes' ),
+      'show_settings_on_create' => true,
+      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/spacer.jpg",
+      "class" => "",
+      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "params" => array(
+          
+
+         array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Spacer Height", "nd-shortcodes" ),
+            "param_name" => "nd_options_height",
+            'admin_label' => true,
+            "description" => __( "Insert the height in px ( only numbers )", "nd-shortcodes" )
+         ), 
+         array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Custom class", "nd-shortcodes" ),
+            "param_name" => "nd_options_class",
+            "description" => __( "Insert custom class", "nd-shortcodes" )
+         )
+
+        
+      )
+   ) );
+}
+//end shortcode
