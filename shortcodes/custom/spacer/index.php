@@ -9,6 +9,7 @@ function nd_options_shortcode_spacer($atts, $content = null)
   array(
     'nd_options_class' => '',
     'nd_options_height' => '',
+    'nd_options_bg' => '',
   ), $atts);
 
   $str = '';
@@ -16,13 +17,10 @@ function nd_options_shortcode_spacer($atts, $content = null)
   //get variables
   $nd_options_class = $atts['nd_options_class'];
   $nd_options_height = $atts['nd_options_height'];
+  $nd_options_bg = $atts['nd_options_bg'];
 
   
-  $str .= '
-
-    <div style="height: '.$nd_options_height.'px;" class="nicdark_section"></div>
-
-  ';
+  $str .= '<div style="background-color:'.$nd_options_bg.'; height: '.$nd_options_height.'px;" class="nicdark_section"></div>';
 
    return apply_filters('uds_shortcode_out_filter', $str);
 }
@@ -55,6 +53,13 @@ function nd_options_spacer() {
             'admin_label' => true,
             "description" => __( "Insert the height in px ( only numbers )", "nd-shortcodes" )
          ), 
+         array(
+            "type" => "colorpicker",
+            "class" => "",
+            "heading" => __( "Spacer Bg", "nd-shortcodes" ),
+            "param_name" => "nd_options_bg",
+            "description" => __( "Choose spacer color", "nd-shortcodes" )
+         ),
          array(
             "type" => "textfield",
             "class" => "",
