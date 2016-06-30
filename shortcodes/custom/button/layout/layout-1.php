@@ -1,0 +1,4 @@
+<?php
+
+  
+$str .= '<a style="border-radius:'.$nd_options_border_radius.'px; line-height:'.$nd_options_font_size.'px; font-size:'.$nd_options_font_size.'px; background-color:'.$nd_options_bg_color.'; padding:'.$nd_options_padding.'; color:'.$nd_options_text_color.';" rel="'.$nd_options_link_rel.'" target="'.$nd_options_link_target.'" href="'.$nd_options_link_url.'" class="nicdark_display_inline_block '.$nd_options_font_family.' '.$nd_options_class.' ">'.$nd_options_link_title.'</a>';
