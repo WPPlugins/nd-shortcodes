@@ -63,7 +63,7 @@ function nd_options_shortcode_counter($atts, $content = null)
   $str .= '
 
 
-    <h1 style="color:'.$nd_options_number_color.'; font-size:'.$nd_options_number_font_size.'px; " href="#" class="nd_options_counter '.$nd_options_class.' " data-to="'.$nd_options_number.'" data-speed="1000">'.$nd_options_number.'</h1>
+    <h1 style="color:'.$nd_options_number_color.'; font-size:'.$nd_options_number_font_size.'px; " href="#" class="nd_options_counter '.$nd_options_class.' " data-to="'.$nd_options_number.'" data-speed="1000"><strong>'.$nd_options_number.'</strong></h1>
 
 
   ';

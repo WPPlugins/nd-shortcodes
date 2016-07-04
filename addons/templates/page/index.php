@@ -5,6 +5,41 @@
 add_action('nicdark_page_nd','nicdark_page');
 function nicdark_page() { ?>
 
+<?php 
+	
+$nd_options_meta_box_page_header_img = get_post_meta( get_the_ID(), 'nd_options_meta_box_page_header_img', true );
+$nd_options_meta_box_page_header_img_title = get_post_meta( get_the_ID(), 'nd_options_meta_box_page_header_img_title', true );
+
+if ( $nd_options_meta_box_page_header_img != '' ) { ?>	
+
+
+	<div class="nd_options_section nd_options_background_size_cover nd_options_background_position_center_bottom" style="background-image:url(<?php echo $nd_options_meta_box_page_header_img; ?>);">
+
+        <div class="nd_options_section nd_options_bg_greydark_alpha_gradient_2">
+
+            <!--start nd_options_container-->
+            <div class="nd_options_container nd_options_clearfix">
+
+
+                <div class="nd_options_section nd_options_height_200"></div>
+
+                <div class="grid grid_12">
+
+                    <strong class="nd_options_color_white nd_options_font_size_60 nd_options_first_font"><?php echo $nd_options_meta_box_page_header_img_title; ?></strong>
+                    <div class="nd_options_section nd_options_height_20"></div>
+
+                </div>
+
+            </div>
+            <!--end container-->
+
+        </div>
+
+    </div>
+
+<?php } ?>
+
+
 
 	<!--page margin-->
 	<?php if ( get_post_meta( get_the_ID(), 'nd_options_meta_box_page_margin', true ) != 1 ) { echo '<div class="nd_options_section nd_options_height_50"></div>'; } ?>

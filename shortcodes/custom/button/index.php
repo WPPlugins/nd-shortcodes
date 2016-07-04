@@ -10,12 +10,17 @@ function nd_options_shortcode_button($atts, $content = null)
     'nd_options_class' => '',
     'nd_options_layout' => '',
     'nd_options_link' => '',
+    'nd_options_image' => '',
+    'nd_options_image_width' => '',
     'nd_options_text_color' => '',
     'nd_options_bg_color' => '',
     'nd_options_padding' => '',
+    'nd_options_margin' => '',
     'nd_options_font_family' => '',
     'nd_options_font_size' => '',
     'nd_options_border_radius' => '',
+    'nd_options_border_color' => '',
+    'nd_options_border_width' => '',
   ), $atts);
 
   $str = '';
@@ -23,12 +28,19 @@ function nd_options_shortcode_button($atts, $content = null)
   //get variables
   $nd_options_class = $atts['nd_options_class'];
   $nd_options_layout = $atts['nd_options_layout'];
+  $nd_options_border_color = $atts['nd_options_border_color'];
+  $nd_options_border_width = $atts['nd_options_border_width'];
   $nd_options_text_color = $atts['nd_options_text_color'];
   $nd_options_bg_color = $atts['nd_options_bg_color'];
   $nd_options_padding = $atts['nd_options_padding'];
+  $nd_options_margin = $atts['nd_options_margin'];
   $nd_options_font_family = $atts['nd_options_font_family'];
   $nd_options_font_size = $atts['nd_options_font_size'];
   $nd_options_border_radius = $atts['nd_options_border_radius'];
+  $nd_options_image_width = $atts['nd_options_image_width'];
+
+  //nd_options_image
+  $nd_options_image_src = wp_get_attachment_image_src($atts['nd_options_image'],'large');
 
 
   //nd_options_link 
@@ -101,6 +113,21 @@ function nd_options_button() {
             'description' => __( "Choose the layout", "nd-shortcodes" )
          ),
         array(
+            'type' => 'attach_image',
+            'heading' => __( 'Image', 'nd-shortcodes' ),
+            'param_name' => 'nd_options_image',
+            'description' => __( 'Select image from media library.', 'nd-shortcodes' ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-2' ) )
+         ),
+        array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Image Width", "nd-shortcodes" ),
+            "param_name" => "nd_options_image_width",
+            "description" => __( "Insert the image width in px ( only numbers )", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-2' ) )
+         ),
+        array(
          'type' => 'vc_link',
           'heading' => "Link",
           'param_name' => 'nd_options_link',
@@ -118,7 +145,8 @@ function nd_options_button() {
             "class" => "",
             "heading" => __( "Text Color", "nd-shortcodes" ),
             "param_name" => "nd_options_text_color",
-            "description" => __( "Choose text color", "nd-shortcodes" )
+            "description" => __( "Choose text color", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1' ) )
          ),
         array(
          'type' => 'dropdown',
@@ -129,17 +157,26 @@ function nd_options_button() {
          ),
         array(
          'type' => 'dropdown',
+          "heading" => __( "Button Margin", "nd-shortcodes" ),
+          'param_name' => 'nd_options_margin',
+          'value' => array('select'=>'','Margin 5px'=>'5px','Margin 10px'=>'10px','Margin 20px'=>'20px','Margin Right 20px'=>'0px 20px 0px 0px'),
+          'description' => __( "Select margin for button 'TOP RIGHT BOTTOM LEFT'", "nd-shortcodes" )
+         ),
+        array(
+         'type' => 'dropdown',
           "heading" => __( "Button Font", "nd-shortcodes" ),
           'param_name' => 'nd_options_font_family',
           'value' => array('select'=>'','First Font'=>'nd_options_first_font','Second Font'=>'nd_options_second_font'),
-          'description' => __( "Select Font for button", "nd-shortcodes" )
+          'description' => __( "Select Font for button", "nd-shortcodes" ),
+          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1' ) )
          ),
         array(
             "type" => "textfield",
             "class" => "",
             "heading" => __( "Font Size", "nd-shortcodes" ),
             "param_name" => "nd_options_font_size",
-            "description" => __( "Insert the font size in px ( only numbers )", "nd-shortcodes" )
+            "description" => __( "Insert the font size in px ( only numbers )", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1' ) )
          ),
         array(
             "type" => "textfield",
@@ -147,6 +184,20 @@ function nd_options_button() {
             "heading" => __( "Border Radius", "nd-shortcodes" ),
             "param_name" => "nd_options_border_radius",
             "description" => __( "Insert the border radius in px ( only numbers )", "nd-shortcodes" )
+         ),
+        array(
+            "type" => "colorpicker",
+            "class" => "",
+            "heading" => __( "Border Color", "nd-shortcodes" ),
+            "param_name" => "nd_options_border_color",
+            "description" => __( "Choose border color", "nd-shortcodes" )
+         ),
+        array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Border Width", "nd-shortcodes" ),
+            "param_name" => "nd_options_border_width",
+            "description" => __( "Insert the border width in px ( only numbers )", "nd-shortcodes" )
          ),
          array(
             "type" => "textfield",

@@ -22,7 +22,7 @@ function nd_options_shortcode_prices($atts, $content = null)
   $nd_options_class = $atts['nd_options_class'];
   $nd_options_title = $atts['nd_options_title'];
   $nd_options_price = $atts['nd_options_price'];
-  $nd_options_description = $atts['nd_options_description'];
+  $nd_options_description =  htmlentities( rawurldecode( base64_decode( strip_tags( $atts['nd_options_description'] ) ) ), ENT_COMPAT, 'UTF-8' );
   $nd_options_color = $atts['nd_options_color'];
 
   //nd_options_link 
@@ -69,9 +69,9 @@ function nd_options_shortcode_prices($atts, $content = null)
 
     <!--START content--> 
     <div class="nd_options_section nd_options_border_1_solid_grey">
-        <div class="nd_options_section nd_options_padding_20 nd_options_box_sizing_border_box">
+        <div class="nd_options_section nd_options_padding_20 nd_options_text_align_center nd_options_box_sizing_border_box">
             
-            '.$nd_options_description.'
+            '.do_shortcode($nd_options_description).'
 
             <div class="nd_options_section nd_options_height_20"></div>
 
@@ -137,11 +137,11 @@ function nd_options_prices() {
             "description" => __( "Insert the price", "nd-shortcodes" )
          ),
          array(
-            "type" => "textarea_html",
+            "type" => "textarea_raw_html",
             "class" => "",
             "heading" => __( "Description", "nd-shortcodes" ),
             "param_name" => "nd_options_description",
-            "description" => __( "Insert the description", "nd-shortcodes" )
+            "description" => __( "Use this shortcode for price rows [nd_price_row image='yes' text='Your text']", "nd-shortcodes" )
          ),
          array(
          'type' => 'vc_link',
@@ -171,3 +171,58 @@ function nd_options_prices() {
    ) );
 }
 //end shortcode
+
+
+
+
+//shortcode nd_price_row
+function nd_options_price_row( $nd_options_atts ) {
+    
+    $nd_options_price_row = shortcode_atts( 
+      array(
+          'image' => '',
+          'text' => '',
+          'imagesize' => '',
+      ), 
+    $nd_options_atts );
+
+    //start
+    $nd_options_str = '';
+
+    if ( $nd_options_price_row['imagesize'] == '') { 
+      $nd_options_price_row_image_size = 13; 
+    }else{
+      $nd_options_price_row_image_size = $nd_options_price_row['imagesize']; 
+    }
+
+    
+    //image
+    if ( $nd_options_price_row['image'] == 'yes' OR $nd_options_price_row['image'] == 'not' ) { 
+
+      $nd_options_str .= '
+
+      <div class=" nicdark_border_bottom_2_solid_grey nd_options_padding_5 nd_options_section nd_options_box_sizing_border_box">
+        <img alt="" class="nd_options_display_inline_block nd_options_margin_right_10" width="'.$nd_options_price_row_image_size.'" src="'.plugins_url().'/nd-shortcodes/shortcodes/custom/price/img/'.$nd_options_price_row['image'].'.svg">
+        <p class="nd_options_display_inline_block">'.$nd_options_price_row['text'].'</p>
+      </div>'; 
+
+    }else {
+
+      $nd_options_str .= '
+
+        <div class=" nicdark_border_bottom_2_solid_grey nd_options_padding_5 nd_options_section nd_options_box_sizing_border_box">
+        <img alt="" class="nd_options_display_inline_block nd_options_margin_right_10" width="'.$nd_options_price_row_image_size.'" src="'.$nd_options_price_row['image'].'">
+        <p class="nd_options_display_inline_block">'.$nd_options_price_row['text'].'</p>
+      </div>
+
+      ';
+
+    }
+
+
+    return $nd_options_str;
+}
+add_shortcode( 'nd_price_row', 'nd_options_price_row' );
+
+
+

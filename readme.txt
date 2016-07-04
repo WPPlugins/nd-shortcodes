@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 1.7
+Stable tag: 1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,16 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 1.8 =
+* Added style.css for adding some rules for adding filter overlay on visual composer parallax row.
+* Edit font-size to 40px for countdown components
+* Added strong tag for counter components
+* Fixed alignment bug on badge components
+* Added shortcode price_row for adding rows on components custom/price
+* Edit components button
+* Added post addons
+* Added header image metabox for pages and posts
 
 = 1.7 =
 * Added bg parameter on spacer component

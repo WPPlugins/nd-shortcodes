@@ -41,11 +41,11 @@ function nd_options_shortcode_badge($atts, $content = null)
   $str .= '
 
 
-  <div class="nd_options_section '.$nd_options_class.'">
-    <div class="nd_options_width_50_percentage nd_options_float_left nd_options_text_align_left nd_options_padding_10 nd_options_box_sizing_border_box">
+  <div class="nd_options_section '.$nd_options_class.' nd_options_display_table ">
+    <div class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_width_50_percentage nd_options_text_align_left nd_options_padding_10 nd_options_box_sizing_border_box">
       <'.$nd_options_left_text_tag.' class=" '.$nd_options_left_text_font.' nd_options_margin_0 nd_options_padding_0" style="color:'.$nd_options_left_text_color.';">'.$nd_options_left_text.'</'.$nd_options_left_text_tag.'>
     </div>
-    <div class="nd_options_width_50_percentage nd_options_float_left nd_options_text_align_right nd_options_padding_10 nd_options_box_sizing_border_box">
+    <div class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_width_50_percentage nd_options_text_align_right nd_options_padding_10 nd_options_box_sizing_border_box">
       <'.$nd_options_right_text_tag.' class=" '.$nd_options_right_text_font.' nd_options_margin_0 nd_options_padding_0" style="color:'.$nd_options_right_text_color.';">'.$nd_options_right_text.'</'.$nd_options_right_text_tag.'>
     </div>
   </div>
