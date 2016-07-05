@@ -1,8 +1,5 @@
 <?php
 
-//add metabox for proper function of post grid shortcodes
-require_once dirname( __FILE__ ) . '/metabox.php';
-
 
 //START
 add_shortcode('nd_options_post_grid', 'nd_options_shortcode_post_grid');

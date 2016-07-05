@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 1.8
+Stable tag: 1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,9 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 1.9 =
+* Removed metabox.php from custom/post grid components
 
 = 1.8 =
 * Added style.css for adding some rules for adding filter overlay on visual composer parallax row.
