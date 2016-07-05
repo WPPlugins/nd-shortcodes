@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,10 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 2.1 =
+* Added forms fields management ( cf7 compatibility )
+* Edit custom/post-grid components padding 
 
 = 2.0 =
 * Fixed warning error on metabox.php file missing on custom/post-grid/index.php
