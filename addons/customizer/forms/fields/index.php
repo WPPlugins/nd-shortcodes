@@ -210,6 +210,7 @@ function nd_options_add_forms_style_rules() {
     	.nd_options_customizer_forms input[type="number"],
     	.nd_options_customizer_forms input[type="date"],
     	.nd_options_customizer_forms input[type="file"],
+    	.nd_options_customizer_forms input[type="password"],
     	.nd_options_customizer_forms select,
     	.nd_options_customizer_forms textarea
 
@@ -239,6 +240,7 @@ function nd_options_add_forms_style_rules() {
     	.nd_options_customizer_forms input[type="email"]::-webkit-input-placeholder,
     	.nd_options_customizer_forms input[type="url"]::-webkit-input-placeholder, 
     	.nd_options_customizer_forms input[type="tel"]::-webkit-input-placeholder ,
+    	.nd_options_customizer_forms input[type="password"]::-webkit-input-placeholder ,
     	.nd_options_customizer_forms input[type="number"]::-webkit-input-placeholder,
     	.nd_options_customizer_forms textarea::-webkit-input-placeholder  {
     		color: <?php echo $nd_options_customizer_forms_text_color; ?>;	
