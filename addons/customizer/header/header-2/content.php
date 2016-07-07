@@ -102,7 +102,7 @@ $nd_options_font_family_h = str_replace("+"," ",$nd_options_font_family_h_array[
 
 jQuery(document).ready(function() {
 
-  //START counter
+  //START
   jQuery(function ($) {
     
     //OPEN sidebar content ( navigation 2 )
@@ -119,8 +119,9 @@ jQuery(document).ready(function() {
 	});
 	///////////
 
+
   });
-  //END counter
+  //END
 
 });
 
@@ -129,10 +130,16 @@ jQuery(document).ready(function() {
 <!--END js-->
 
 
+
+
+<?php do_action('nd_options_hook_start_navigation'); ?>
+
+
+
 <!--START menu responsive-->
 <div class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_bg_green nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_9">
 
-    <img alt="" width="25" class="nd_options_close_navigation_2_sidebar_content nd_options_cursor_pointer nd_options_right_20 nd_options_top_20 nd_options_position_absolute" src="img/icons/icon-close-white.svg">
+    <img alt="" width="25" class="nd_options_close_navigation_2_sidebar_content nd_options_cursor_pointer nd_options_right_20 nd_options_top_20 nd_options_position_absolute" src="<?php echo plugins_url() ; ?>/nd-shortcodes/addons/customizer/header/header-2/img/icon-close-white.svg">
 
     <div class="nd_options_navigation_2_sidebar">
         <?php wp_nav_menu( array( 'theme_location' => 'main-menu' ) ); ?>
@@ -140,8 +147,6 @@ jQuery(document).ready(function() {
 
 </div>
 <!--END menu responsive-->
-
-
 
 
 
@@ -185,7 +190,7 @@ jQuery(document).ready(function() {
 <!--START navigation-->
 <div class="nd_options_section nd_options_position_relative ">
 
-    <div style="background-color: <?php echo $nd_options_customizer_header_2_bg; ?> ;" class="nd_options_section">
+    <div style="background-color: <?php echo $nd_options_customizer_header_2_bg; ?> ; border-bottom: 1px solid <?php echo $nd_options_customizer_header_2_divider_color; ?> ;" class="nd_options_section">
 
         <!--start nd_options_container-->
         <div class="nd_options_container nd_options_clearfix nd_options_position_relative">
@@ -198,8 +203,21 @@ jQuery(document).ready(function() {
                 <a href="<?php echo home_url(); ?>"><img style="top:<?php echo $nd_options_customizer_header_2_logo_margin_top; ?>px;" alt="" class="nd_options_position_absolute nd_options_left_15" width="<?php echo $nd_options_customizer_header_2_logo_width; ?>" src="<?php echo $nd_options_customizer_header_2_logo; ?>"></a>
               
                 <div class="nd_options_navigation_2 nd_options_text_align_right nd_options_float_right nd_options_display_none_all_responsive">
-                    <?php wp_nav_menu( array( 'theme_location' => 'main-menu' ) ); ?> 
+                    
+                    <div class="nd_options_display_table">
+	                	<div class="nd_options_display_table_cell nd_options_vertical_align_middle">
+	                    	<?php wp_nav_menu( array( 'theme_location' => 'main-menu' ) ); ?>
+	                	</div>
+
+                    	<?php do_action('nd_options_hook_icons_navigation'); ?>
+
+                	</div>
+
                 </div> 
+
+
+                
+
 
                 <div style="height: <?php echo $nd_options_customizer_header_2_margin; ?>px;" class="nd_options_section"></div> 
                 

@@ -219,6 +219,9 @@ function nd_options_add_forms_errors_style_rules() {
     		padding: <?php echo $nd_options_customizer_forms_errors_padding; ?>;
     		color: <?php echo $nd_options_customizer_forms_errors_text_color; ?>;
     		margin: 0px;
+    		margin-top: 10px;
+    		font-size: 13px;
+    		line-height: 20px;
     	}
     	.nd_options_customizer_forms .wpcf7-response-output.wpcf7-mail-sent-ok
     	{ 
@@ -230,6 +233,9 @@ function nd_options_add_forms_errors_style_rules() {
     		padding: <?php echo $nd_options_customizer_forms_errors_padding; ?>;
     		color: <?php echo $nd_options_customizer_forms_errors_text_color; ?>;
     		margin: 0px;
+    		margin-top: 10px;
+    		font-size: 13px;
+    		line-height: 20px;
     	}
 
 

@@ -17,6 +17,9 @@ function nd_options_shortcode_typewriter($atts, $content = null)
     'nd_options_text_underline_color' => '',
   ), $atts);
 
+
+  $nd_options_id_component = rand(0, 100);
+  
   $str = '';
 
   //get variables
@@ -44,8 +47,8 @@ function nd_options_shortcode_typewriter($atts, $content = null)
     jQuery(document).ready(function() {
 
       //typed
-      jQuery(".nd_options_typed").typed({
-          stringsElement: jQuery(".nd_options_typed_strings"),
+      jQuery(".nd_options_typed_'.$nd_options_id_component.'").typed({
+          stringsElement: jQuery(".nd_options_typed_strings_'.$nd_options_id_component.'"),
           typeSpeed: 100,
           backDelay: 500,
           loop: true,
@@ -63,7 +66,7 @@ function nd_options_shortcode_typewriter($atts, $content = null)
 
   <style type="text/css">
 
-    .typed-cursor{ 
+    .nd_options_typewriter_'.$nd_options_id_component.' .typed-cursor{ 
 
       font-size: '.$nd_options_text_font_size.'px;
       color: '.$nd_options_text_color.';
@@ -81,12 +84,12 @@ function nd_options_shortcode_typewriter($atts, $content = null)
 
 
       <!--START typed words-->
-      <div class="nd_options_section '.$nd_options_class.'">
+      <div class="nd_options_section '.$nd_options_class.' nd_options_typewriter_'.$nd_options_id_component.' ">
           
 
           <strong style="color:'.$nd_options_text_color.'; font-size:'.$nd_options_text_font_size.'px; " class="nd_options_first_font">'.$nd_options_text_fixed.' </strong>
 
-          <div class="nd_options_typed_strings">
+          <div class="nd_options_typed_strings_'.$nd_options_id_component.'">
 
               <p><strong style="color:'.$nd_options_text_color.'; font-size:'.$nd_options_text_font_size.'px;" class="nd_options_first_font"> '.$nd_options_text_typed_1.'</strong></p>
               <p><strong style="color:'.$nd_options_text_color.'; font-size:'.$nd_options_text_font_size.'px;" class="nd_options_first_font"> '.$nd_options_text_typed_2.'</strong></p>
@@ -94,7 +97,7 @@ function nd_options_shortcode_typewriter($atts, $content = null)
 
           </div>
 
-          <span class="nd_options_typed nd_options_padding_botttom_5" style="white-space:pre; border-bottom: 5px solid '.$nd_options_text_underline_color.'; "></span>
+          <span class="nd_options_typed_'.$nd_options_id_component.' nd_options_padding_botttom_5" style="white-space:pre; border-bottom: 5px solid '.$nd_options_text_underline_color.'; "></span>
       
       </div>
       <!--END typed words-->

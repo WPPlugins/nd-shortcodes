@@ -9,7 +9,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_header_2_section' , array(
 	  'title' => 'Header 2',
-	  'priority'    => 4,
+	  'priority'    => 50,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );
 
@@ -167,6 +167,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_top_header_2_left_content', array(
 	  'label' => __( 'Top Header Left Content' ),
+	  'description' => __('You can use this shortcodes for display icon and text <strong>[nd_icon_text icon="" text="" image="" link="" float=""]</strong>','nd-shortcodes'),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_header_2_section',
 	) );
@@ -185,6 +186,7 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_top_header_2_right_content', array(
 	  'label' => __( 'Top Header Right Content' ),
+	  'description' => __('You can use this shortcodes for display icon and text <strong>[nd_icon_text icon="" text="" image="" link="" float=""]</strong>','nd-shortcodes'),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_header_2_section',
 	) );

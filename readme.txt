@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 2.2
+Stable tag: 2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,14 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 2.3 =
+* Added Image Header settings on archives page and search
+* Edit submit and errors form ( cf7 compatibility )
+* Edit customizer Header
+* Edit metabox on pages and posts
+* Edit templates folder
+* Edit cf7 counter, post grid, price, typewriter components
 
 = 2.2 =
 * Added forms fields management for password type fields

@@ -112,15 +112,30 @@ function nd_options_metabox_post_header_img()
      
     $nd_options_meta_box_post_header_img = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_header_img', true );
     $nd_options_meta_box_post_header_img_title = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_header_img_title', true );
+    $nd_options_meta_box_post_header_img_position = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_header_img_position', true );
 
 
     ?>
 
 
+    <!--******************************IMAGE******************************-->
     <p><strong>Header Image</strong></p>
     <p><input class="regular-text" type="text" name="nd_options_meta_box_post_header_img" id="nd_options_meta_box_post_header_img" value="<?php echo $nd_options_meta_box_post_header_img; ?>" /></p>
     <p>
       <input class="button nd_options_meta_box_post_header_img_button" type="button" name="nd_options_meta_box_post_header_img_button" id="nd_options_meta_box_post_header_img_button" value="Upload" />
+    </p>
+
+
+    <!--******************************POSITION******************************-->
+    <p><strong>Image Position</strong></p>
+    <p>
+      <select name="nd_options_meta_box_post_header_img_position" id="nd_options_meta_box_post_header_img_position">
+        
+        <option <?php if( $nd_options_meta_box_post_header_img_position == 'nd_options_background_position_center_top' ) { echo 'selected="selected"'; } ?> value="nd_options_background_position_center_top">Position Top</option>
+        <option <?php if( $nd_options_meta_box_post_header_img_position == 'nd_options_background_position_center_bottom' ) { echo 'selected="selected"'; } ?> value="nd_options_background_position_center_bottom">Position Bottom</option>
+        <option <?php if( $nd_options_meta_box_post_header_img_position == 'nd_options_background_position_center' ) { echo 'selected="selected"'; } ?> value="nd_options_background_position_center">Position Center</option>
+         
+      </select>
     </p>
 
 
@@ -202,6 +217,9 @@ function nd_options_meta_box_post_header_img_save( $post_id )
 
       if( isset( $_POST['nd_options_meta_box_post_header_img_title'] ) )
         update_post_meta( $post_id, 'nd_options_meta_box_post_header_img_title', wp_kses( $_POST['nd_options_meta_box_post_header_img_title'], $allowed ) );
+
+    if( isset( $_POST['nd_options_meta_box_post_header_img_position'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_header_img_position', wp_kses( $_POST['nd_options_meta_box_post_header_img_position'], $allowed ) );
          
 }
 

@@ -18,7 +18,7 @@ function nd_options_customizer_header( $wp_customize ) {
 	//ADD section 1
 	$wp_customize->add_section( 'nd_options_customizer_header_layout_section' , array(
 	  'title' => 'Header Layout',
-	  'priority'    => 2,
+	  'priority'    => 30,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );
 

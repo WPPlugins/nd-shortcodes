@@ -13,11 +13,12 @@ function nicdark_single() { ?>
     
 $nd_options_meta_box_post_header_img = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_header_img', true );
 $nd_options_meta_box_post_header_img_title = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_header_img_title', true );
+$nd_options_meta_box_post_header_img_position = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_header_img_position', true );
 
 if ( $nd_options_meta_box_post_header_img != '' ) { ?>  
 
 
-    <div class="nd_options_section nd_options_background_size_cover nd_options_background_position_center_bottom" style="background-image:url(<?php echo $nd_options_meta_box_post_header_img; ?>);">
+    <div class="nd_options_section nd_options_background_size_cover <?php echo $nd_options_meta_box_post_header_img_position ?>" style="background-image:url(<?php echo $nd_options_meta_box_post_header_img; ?>);">
 
         <div class="nd_options_section nd_options_bg_greydark_alpha_gradient_2">
 

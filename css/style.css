@@ -74,6 +74,10 @@ body{ margin:0px; padding:0px; }
 .nd_options_font_size_40_important { font-size: 40px !important; line-height: 45px !important; }
 
 
+.nd_options_font_weight_bolder { font-weight: bolder; }
+.nd_options_font_weight_normal { font-weight: normal; }
+
+
 /* 7.5 height */
 .nd_options_height_1000{ height: 1000px; }
 .nd_options_height_600{ height: 600px; }

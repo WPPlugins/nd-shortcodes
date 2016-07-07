@@ -179,6 +179,12 @@ function nd_options_add_forms_submit_style_rules() {
 	$nd_options_customizer_forms_submit_border_radius = get_option( 'nd_options_customizer_forms_submit_border_radius', '3px' );
 	$nd_options_customizer_forms_submit_padding = get_option( 'nd_options_customizer_forms_submit_padding', '10px 20px' );
 
+
+	//get font family H
+	$nd_options_customizer_font_family_h = get_option( 'nd_options_customizer_font_family_h', 'Montserrat:400,700' );
+	$nd_options_font_family_h_array = explode(":", $nd_options_customizer_font_family_h);
+	$nd_options_font_family_h = str_replace("+"," ",$nd_options_font_family_h_array[0]);
+
 	?>
 
     <style type="text/css">
@@ -195,6 +201,8 @@ function nd_options_add_forms_submit_style_rules() {
     		-webkit-appearance: none;
     		color: <?php echo $nd_options_customizer_forms_submit_text_color; ?>;
     		cursor: pointer;
+    		font-family: '<?php echo $nd_options_font_family_h; ?>', sans-serif;
+
     	}
 
        
