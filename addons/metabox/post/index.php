@@ -32,7 +32,7 @@ function nd_options_metabox_post()
 
     <!--******************************COLOR******************************-->
     <p><strong>Color</strong></p>
-    <p><input id="nd_options_colorpicker" type="text" name="nd_options_meta_box_post_color" id="nd_options_meta_box_post_color" value="<?php echo $nd_options_meta_box_post_color; ?>" /></p>
+    <p><input id="nd_options_colorpicker" type="text" name="nd_options_meta_box_post_color" value="<?php echo $nd_options_meta_box_post_color; ?>" /></p>
     <p class="description">This color will be used as the background of the button "read more" in the archive page.</p>
 
     <script type="text/javascript">
@@ -141,7 +141,7 @@ function nd_options_metabox_post_header_img()
 
     <!--******************************TITLE******************************-->
     <p><strong>Title</strong></p>
-    <p><input id="nd_options_meta_box_post_header_img_title" type="text" name="nd_options_meta_box_post_header_img_title" id="nd_options_meta_box_post_header_img_title" value="<?php echo $nd_options_meta_box_post_header_img_title; ?>" /></p>
+    <p><input type="text" name="nd_options_meta_box_post_header_img_title" id="nd_options_meta_box_post_header_img_title" value="<?php echo $nd_options_meta_box_post_header_img_title; ?>" /></p>
     <p class="description">Insert the title/slogan over the image</p>
 
 
@@ -222,4 +222,165 @@ function nd_options_meta_box_post_header_img_save( $post_id )
         update_post_meta( $post_id, 'nd_options_meta_box_post_header_img_position', wp_kses( $_POST['nd_options_meta_box_post_header_img_position'], $allowed ) );
          
 }
+
+
+
+
+/*******************************POST FORMAT QUOTE******************************/
+
+
+//START create metabox function
+add_action( 'add_meta_boxes', 'nd_options_metabox_posts_quote' );
+function nd_options_metabox_posts_quote() {
+    add_meta_box( 'nd-options-meta-box-post-quote-id', 'Post Format QUOTE', 'nd_options_metabox_post_quote', 'post', 'normal', 'high' );
+}
+//END create metabox function
+
+
+//START adding all metabox
+function nd_options_metabox_post_quote()
+{
+
+    global $post;
+    $nd_options_values = get_post_custom( $post->ID );
+
+    $nd_options_meta_box_post_quote = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_quote', true ); 
+    $nd_options_meta_box_post_quote_author = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_quote_author', true ); 
+
+    ?>
+
+    <p><strong>Quote Text</strong></p>
+    <p><input type="text" name="nd_options_meta_box_post_quote" id="nd_options_meta_box_post_quote" value="<?php echo $nd_options_meta_box_post_quote; ?>" /></p>
+    <p class="description">Insert the text quote, you can see it in the preview of your post.</p>
+
+    <p><strong>Quote Author</strong></p>
+    <p><input type="text" name="nd_options_meta_box_post_quote_author" id="nd_options_meta_box_post_quote_author" value="<?php echo $nd_options_meta_box_post_quote_author; ?>" /></p>
+    <p class="description">Insert the quote author.</p>
+
+    <?php   
+}
+//END adding all metabox
+
+
+
+//START create save metabox
+add_action( 'save_post', 'nd_options_meta_box_post_quote_save' );
+function nd_options_meta_box_post_quote_save( $post_id )
+{
+
+     if( isset( $_POST['nd_options_meta_box_post_quote'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_quote', wp_kses( $_POST['nd_options_meta_box_post_quote'], $allowed ) );
+
+     if( isset( $_POST['nd_options_meta_box_post_quote_author'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_quote_author', wp_kses( $_POST['nd_options_meta_box_post_quote_author'], $allowed ) );
+
+         
+}
+//END create save metabox
+
+
+
+
+/*******************************POST FORMAT LINK******************************/
+
+
+//START create metabox function
+add_action( 'add_meta_boxes', 'nd_options_metabox_posts_link' );
+function nd_options_metabox_posts_link() {
+    add_meta_box( 'nd-options-meta-box-post-link-id', 'Post Format LINK', 'nd_options_metabox_post_link', 'post', 'normal', 'high' );
+}
+//END create metabox function
+
+
+//START adding all metabox
+function nd_options_metabox_post_link()
+{
+
+    global $post;
+    $nd_options_values = get_post_custom( $post->ID );
+
+    $nd_options_meta_box_post_link_title = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_link_title', true ); 
+    $nd_options_meta_box_post_link_url = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_link_url', true ); 
+
+    ?>
+
+    <p><strong>Title Link</strong></p>
+    <p><input type="text" name="nd_options_meta_box_post_link_title" id="nd_options_meta_box_post_link_title" value="<?php echo $nd_options_meta_box_post_link_title; ?>" /></p>
+    <p class="description">Insert the title link, you can see it in the preview of your post.</p>
+
+    <p><strong>Link Url</strong></p>
+    <p><input type="text" name="nd_options_meta_box_post_link_url" id="nd_options_meta_box_post_link_url" value="<?php echo $nd_options_meta_box_post_link_url; ?>" /></p>
+    <p class="description">Insert the link url ( http://www.cleanthemes.net ).</p>
+
+    <?php   
+}
+//END adding all metabox
+
+
+
+//START create save metabox
+add_action( 'save_post', 'nd_options_meta_box_post_link_save' );
+function nd_options_meta_box_post_link_save( $post_id )
+{
+
+     if( isset( $_POST['nd_options_meta_box_post_link_title'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_link_title', wp_kses( $_POST['nd_options_meta_box_post_link_title'], $allowed ) );
+
+     if( isset( $_POST['nd_options_meta_box_post_link_url'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_link_url', wp_kses( $_POST['nd_options_meta_box_post_link_url'], $allowed ) );
+
+         
+}
+//END create save metabox
+
+
+
+
+
+/*******************************POST FORMAT MEDIA******************************/
+
+
+//START create metabox function
+add_action( 'add_meta_boxes', 'nd_options_metabox_posts_media' );
+function nd_options_metabox_posts_media() {
+    add_meta_box( 'nd-options-meta-box-post-media-id', 'Post Format VIDEO, GALLERY, AUDIO', 'nd_options_metabox_post_media', 'post', 'normal', 'high' );
+}
+//END create metabox function
+
+
+//START adding all metabox
+function nd_options_metabox_post_media()
+{
+
+    global $post;
+    $nd_options_values = get_post_custom( $post->ID );
+
+    $nd_options_meta_box_post_media_code = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_media_code', true ); 
+
+    ?>
+
+    <p><strong>Iframe / Shortcode</strong></p>
+    <p><textarea rows="4" cols="50" name="nd_options_meta_box_post_media_code" id="nd_options_meta_box_post_media_code" /><?php echo $nd_options_meta_box_post_media_code; ?></textarea></p>
+    <p class="description">Insert the iframe/shortcode , you can see it in the preview of your post.</p>
+
+    <?php   
+}
+//END adding all metabox
+
+
+
+//START create save metabox
+add_action( 'save_post', 'nd_options_meta_box_post_media_save' );
+function nd_options_meta_box_post_media_save( $post_id )
+{
+
+     if( isset( $_POST['nd_options_meta_box_post_media_code'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_media_code', $_POST['nd_options_meta_box_post_media_code'] );
+         
+}
+//END create save metabox
+
+
+
+
 
