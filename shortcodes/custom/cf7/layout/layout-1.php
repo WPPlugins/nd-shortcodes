@@ -26,6 +26,18 @@
 
     }
 
+
+    .nd_options_customizer_forms span.wpcf7-not-valid-tip,
+    .nd_options_customizer_forms .wpcf7-response-output.wpcf7-validation-errors,
+    .nd_options_customizer_forms .wpcf7-response-output.wpcf7-mail-sent-ok
+    {
+
+      float: left;
+      width: 100%;
+      box-sizing: border-box;
+
+    }
+
     </style>
 
   ';

@@ -159,3 +159,14 @@ function nd_options_cf7() {
    ) );
 }
 //end shortcode
+
+
+
+//enable shortcode on cf7
+add_filter( 'wpcf7_form_elements', 'nd_options_wpcf7_form_elements' );
+
+function nd_options_wpcf7_form_elements( $nd_options_form ) {
+    $nd_options_form = do_shortcode( $nd_options_form );
+
+    return $nd_options_form;
+}

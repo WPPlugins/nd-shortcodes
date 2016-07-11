@@ -16,13 +16,24 @@
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' input[type="date"],
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' input[type="checkbox"],
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' input[type="file"],
-    #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' input[type="submit"],
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' textarea,
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' label,
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' select
     {
 
       width: 100%;
+
+    }
+
+
+    .nd_options_customizer_forms span.wpcf7-not-valid-tip,
+    .nd_options_customizer_forms .wpcf7-response-output.wpcf7-validation-errors,
+    .nd_options_customizer_forms .wpcf7-response-output.wpcf7-mail-sent-ok
+    {
+
+      float: left;
+      width: 100%;
+      box-sizing: border-box;
 
     }
 

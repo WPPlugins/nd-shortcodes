@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 2.4
+Stable tag: 2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,10 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 2.5 =
+* Added Sidebar Management on post
+* Edit custom/cf7 components
 
 = 2.4 =
 * Added Post Formats compatibility for post grid components layout 3

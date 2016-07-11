@@ -2,7 +2,7 @@
 /*
 Plugin Name:       ND Shortcodes
 Description:       The plugin adds some useful components to the Visual Composer Plugin that can be integrated very easily with your own theme.
-Version:           2.4
+Version:           2.5
 Plugin URI:        http://www.cleanthemes.net/
 Author:            Nicdark
 Author URI:        http://www.cleanthemes.net/

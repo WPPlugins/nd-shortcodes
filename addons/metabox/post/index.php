@@ -91,6 +91,57 @@ function nd_options_meta_box_post_save( $post_id )
 
 
 
+/*******************************POST SIDEBAR******************************/
+
+
+//START create metabox function
+add_action( 'add_meta_boxes', 'nd_options_metabox_posts_sidebar' );
+function nd_options_metabox_posts_sidebar() {
+    add_meta_box( 'nd-options-meta-box-post-sidebar-id', 'ND Options Sidebar', 'nd_options_metabox_post_sidebar', 'post', 'normal', 'high' );
+}
+//END create metabox function
+
+
+//START adding all metabox
+function nd_options_metabox_post_sidebar()
+{
+
+    global $post;
+    $nd_options_values = get_post_custom( $post->ID );
+
+    $nd_options_meta_box_post_sidebar_position = get_post_meta( get_the_ID(), 'nd_options_meta_box_post_sidebar_position', true );  
+
+    ?>
+
+    <p><strong>Sidebar Position</strong></p>
+    <p>
+      <select name="nd_options_meta_box_post_sidebar_position" id="nd_options_meta_box_post_sidebar_position">
+        
+        <option <?php if( $nd_options_meta_box_post_sidebar_position == 'nd_options_full_width' ) { echo 'selected="selected"'; } ?> value="nd_options_full_width">Page Full Width</option>
+        <option <?php if( $nd_options_meta_box_post_sidebar_position == 'nd_options_left_sidebar' ) { echo 'selected="selected"'; } ?> value="nd_options_left_sidebar">Left Sidebar</option>
+        <option <?php if( $nd_options_meta_box_post_sidebar_position == 'nd_options_right_sidebar' ) { echo 'selected="selected"'; } ?> value="nd_options_right_sidebar">Right Sidebar</option>
+         
+      </select>
+    </p>
+
+
+    <?php   
+}
+//END adding all metabox
+
+
+
+//START create save metabox
+add_action( 'save_post', 'nd_options_meta_box_post_sidebar_save' );
+function nd_options_meta_box_post_sidebar_save( $post_id )
+{
+
+     if( isset( $_POST['nd_options_meta_box_post_sidebar_position'] ) )
+        update_post_meta( $post_id, 'nd_options_meta_box_post_sidebar_position', wp_kses( $_POST['nd_options_meta_box_post_sidebar_position'], $allowed ) );
+         
+}
+//END create save metabox
+
 
 
 
