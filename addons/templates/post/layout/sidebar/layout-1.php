@@ -57,7 +57,7 @@ $nd_options_customizer_forms_submit_bg = get_option( 'nd_options_customizer_form
     .nd_options_sidebar .widget div ul.sub-menu:last-child { padding-bottom: 0px; }
 
     /*tag*/
-    .nd_options_sidebar .widget.widget_tag_cloud a { padding: 5px 10px; border: 1px solid #f1f1f1; border-radius: 3px; display: inline-block; margin: 5px; margin-left: 0px; }
+    .nd_options_sidebar .widget.widget_tag_cloud a { padding: 5px 10px; border: 1px solid #f1f1f1; border-radius: 3px; display: inline-block; margin: 5px; margin-left: 0px; font-size: 13px !important; line-height: 20px; }
 
 </style>
 <!--END css for post-->

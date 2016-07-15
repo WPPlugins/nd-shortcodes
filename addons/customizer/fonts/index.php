@@ -217,6 +217,16 @@ function nd_options_add_google_fonts_rules() {
     	.nd_options_customizer_fonts label,
     	.nd_options_customizer_fonts input
     	{ color: <?php echo $nd_options_customizer_font_color_p;  ?>; }
+
+
+    	/*compatibility with plugin Learning*/
+    	#nd_learning_calendar_single_course .ui-datepicker-title {
+    		font-family: '<?php echo $nd_options_font_family_h; ?>', sans-serif;
+    		color: <?php echo $nd_options_customizer_font_color_h;  ?>;	
+    	}
+    	#nd_learning_calendar_single_course .ui-datepicker-calendar th {
+    		color: <?php echo $nd_options_customizer_font_color_h;  ?>;	
+    	}
        
     </style>
     

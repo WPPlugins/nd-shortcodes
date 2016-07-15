@@ -24,7 +24,7 @@ if ( $nd_options_meta_box_page_header_img != '' ) { ?>
 
                 <div class="nd_options_section nd_options_height_200"></div>
 
-                <div class="grid grid_12">
+                <div class="nd_options_section nd_options_padding_15 nd_options_box_sizing_border_box">
 
                     <strong class="nd_options_color_white nd_options_font_size_60 nd_options_first_font"><?php echo $nd_options_meta_box_page_header_img_title; ?></strong>
                     <div class="nd_options_section nd_options_height_20"></div>

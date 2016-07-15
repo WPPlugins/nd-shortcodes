@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 2.5
+Stable tag: 2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,12 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 2.6 =
+* Added compatibility with plugin Learning Courses ( section calendar )
+* Added new icons
+* Enable shortcodes on text widget
+* Edit single post template ( header img )
 
 = 2.5 =
 * Added Sidebar Management on post

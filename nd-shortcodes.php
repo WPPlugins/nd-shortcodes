@@ -2,7 +2,7 @@
 /*
 Plugin Name:       ND Shortcodes
 Description:       The plugin adds some useful components to the Visual Composer Plugin that can be integrated very easily with your own theme.
-Version:           2.5
+Version:           2.6
 Plugin URI:        http://www.cleanthemes.net/
 Author:            Nicdark
 Author URI:        http://www.cleanthemes.net/
@@ -69,5 +69,9 @@ function nd_options_enable_svg_media_upload( $nd_options_mimes = array() ) {
   return $nd_options_mimes;
 }
 add_filter( 'upload_mimes', 'nd_options_enable_svg_media_upload' );
+
+
+//enable shortcode in the widget text
+add_filter('widget_text', 'do_shortcode');
 
 
