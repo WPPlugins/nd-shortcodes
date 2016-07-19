@@ -62,6 +62,25 @@ function nd_options_customizer_header_2( $wp_customize ) {
 
 
 
+
+	//Transparent Menu
+	$wp_customize->add_setting( 'nd_options_customizer_header_2_bg_transparent', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control( 'nd_options_customizer_header_2_bg_transparent', array(
+	  'label' => __( 'Enable Transparent Menu' ),
+	  'type' => 'checkbox',
+	  'section' => 'nd_options_customizer_header_2_section',
+	) );
+
+
+
 	//menu color
 	$wp_customize->add_setting( 'nd_options_customizer_header_2_menu_color', array(
 	  'type' => 'option', // or 'option'

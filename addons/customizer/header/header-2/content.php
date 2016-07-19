@@ -22,6 +22,9 @@ if ( $nd_options_customizer_header_2_margin == '' ) { $nd_options_customizer_hea
 $nd_options_customizer_header_2_bg = get_option( 'nd_options_customizer_header_2_bg' );
 if ( $nd_options_customizer_header_2_bg == '' ) { $nd_options_customizer_header_2_bg = '#ffffff';  }
 
+$nd_options_customizer_header_2_bg_transparent = get_option( 'nd_options_customizer_header_2_bg_transparent' );
+if ( $nd_options_customizer_header_2_bg_transparent == '' ) { $nd_options_customizer_header_2_bg_transparent = 0;  }
+
 $nd_options_customizer_header_2_menu_color = get_option( 'nd_options_customizer_header_2_menu_color' );
 if ( $nd_options_customizer_header_2_menu_color == '' ) { $nd_options_customizer_header_2_menu_color = '#727475';  }
 
@@ -50,9 +53,23 @@ if ( $nd_options_customizer_top_header_2_display == '' ) { $nd_options_customize
 $nd_options_customizer_font_family_h = get_option( 'nd_options_customizer_font_family_h', 'Montserrat:400,700' );
 $nd_options_font_family_h_array = explode(":", $nd_options_customizer_font_family_h);
 $nd_options_font_family_h = str_replace("+"," ",$nd_options_font_family_h_array[0]);
+$nd_options_customizer_font_color_h = get_option( 'nd_options_customizer_font_color_h', '#727475' );
 
 
 ?>
+
+
+<?php if ( $nd_options_customizer_header_2_bg_transparent != 0 ) { ?>
+	
+	<!--START css header transparent-->
+	<style type="text/css">
+
+		#nd_options_navigation_2_container > div { background: none !important; position: absolute; border-bottom-width: 0px !important; }
+	   
+	</style>
+	<!--END css header transparent-->
+
+<?php } ?>
 
 
 <!--START css-->
@@ -68,7 +85,7 @@ $nd_options_font_family_h = str_replace("+"," ",$nd_options_font_family_h_array[
 	.nd_options_navigation_2 div > ul li > ul.sub-menu > li { padding: 10px 20px; border-bottom: 1px solid #f1f1f1; text-align: left; background-color: #fff; position: relative; box-shadow: 0px 2px 5px #f1f1f1; }
 	.nd_options_navigation_2 div > ul li > ul.sub-menu > li:hover { background-color: #f9f9f9;  }
 	.nd_options_navigation_2 div > ul li > ul.sub-menu > li:last-child { border-bottom: 0px solid #000; }
-	.nd_options_navigation_2 div > ul li > ul.sub-menu li a { font-size: 14px; }
+	.nd_options_navigation_2 div > ul li > ul.sub-menu li a { font-size: 14px; color: <?php echo $nd_options_customizer_font_color_h; ?>;  }
 	.nd_options_navigation_2 div > ul li > ul.sub-menu li > ul.sub-menu { margin-left: 150px; top: 0; padding-top: 0; padding-left: 20px; }
 	/*responsive*/
 	.nd_options_navigation_2_sidebar > ul { list-style: none; margin: 0px; padding: 0px; }
@@ -188,7 +205,7 @@ jQuery(document).ready(function() {
 
 
 <!--START navigation-->
-<div class="nd_options_section nd_options_position_relative ">
+<div id="nd_options_navigation_2_container" class="nd_options_section nd_options_position_relative ">
 
     <div style="background-color: <?php echo $nd_options_customizer_header_2_bg; ?> ; border-bottom: 1px solid <?php echo $nd_options_customizer_header_2_divider_color; ?> ;" class="nd_options_section">
 

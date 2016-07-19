@@ -107,6 +107,10 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
         <?php endwhile; ?>
     <?php endif; ?>
 
+
+    <?php do_action('nd_options_end_header_img_post_hook'); ?>
+
+
 <?php } ?>
 
 

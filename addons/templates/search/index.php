@@ -111,6 +111,9 @@ if ( $nd_options_customizer_archives_search_image_display != 1 ) { ?>
     </div>
 
 
+    <?php do_action('nd_options_end_header_img_search_hook'); ?>
+
+
 <?php } ?>
 
 

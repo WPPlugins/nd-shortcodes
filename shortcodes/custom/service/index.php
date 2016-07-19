@@ -118,7 +118,7 @@ function nd_options_services() {
             'heading' => __( 'Image', 'nd-shortcodes' ),
             'param_name' => 'nd_options_image',
             'description' => __( 'Select image from media library.', 'nd-shortcodes' ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3' ) )
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-5' ) )
          ),
          array(
             "type" => "textfield",
@@ -157,7 +157,8 @@ function nd_options_services() {
             "class" => "",
             "heading" => __( "Description", "nd-shortcodes" ),
             "param_name" => "nd_options_description",
-            "description" => __( "Insert the description", "nd-shortcodes" )
+            "description" => __( "Insert the description", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4' ) )
          ),
          array(
             "type" => "colorpicker",
@@ -165,7 +166,8 @@ function nd_options_services() {
             "heading" => __( "Color Description", "nd-shortcodes" ),
             "param_name" => "nd_options_description_color",
             "value" => '#a3a3a3',
-            "description" => __( "Choose description color", "nd-shortcodes" )
+            "description" => __( "Choose description color", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4' ) )
          ),
          array(
          'type' => 'vc_link',

@@ -3,7 +3,7 @@ Contributors: nicdark
 Tags: visual composer, components, shortcodes
 Requires at least: 3.6
 Tested up to: 4.5
-Stable tag: 2.6
+Stable tag: 2.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,11 @@ The plugin adds some useful components to the Visual Composer Plugin that can be
 
 
 == Changelog ==
+
+= 2.7 =
+* Added breadcrumbs
+* Added layout 5 for service
+* Edit price and post grid ( layout-1 ) components
 
 = 2.6 =
 * Added compatibility with plugin Learning Courses ( section calendar )

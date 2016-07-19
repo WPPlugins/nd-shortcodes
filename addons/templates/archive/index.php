@@ -111,6 +111,9 @@ if ( $nd_options_customizer_archives_archive_image_display != 1 ) { ?>
     </div>
 
 
+    <?php do_action('nd_options_end_header_img_archive_hook'); ?>
+
+
 <?php } ?>
 
 

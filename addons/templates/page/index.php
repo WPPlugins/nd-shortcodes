@@ -38,6 +38,10 @@ if ( $nd_options_meta_box_page_header_img != '' ) { ?>
 
     </div>
 
+
+    <?php do_action('nd_options_end_header_img_page_hook'); ?>
+
+
 <?php } ?>
 
 
