@@ -2,6 +2,10 @@
 
 //nd learning plugin compatibility
 add_action('nd_learning_end_header_img_single_course_hook','nd_options_create_breadcrumbs');
+add_action('nd_learning_end_header_img_archive_courses_hook','nd_options_create_breadcrumbs');
+add_action('nd_learning_end_header_img_single_teacher_hook','nd_options_create_breadcrumbs');
+add_action('nd_learning_end_header_img_archive_teachers_hook','nd_options_create_breadcrumbs');
+
 
 add_action('nd_options_end_header_img_page_hook','nd_options_create_breadcrumbs');
 add_action('nd_options_end_header_img_post_hook','nd_options_create_breadcrumbs');

@@ -64,7 +64,7 @@ $nd_options_customizer_font_color_h = get_option( 'nd_options_customizer_font_co
 	<!--START css header transparent-->
 	<style type="text/css">
 
-		#nd_options_navigation_2_container > div { background: none !important; position: absolute; border-bottom-width: 0px !important; }
+		#nd_options_navigation_2_container > div { background: none !important; position: absolute; z-index: 99; border-bottom-width: 0px !important; }
 	   
 	</style>
 	<!--END css header transparent-->
@@ -154,7 +154,7 @@ jQuery(document).ready(function() {
 
 
 <!--START menu responsive-->
-<div class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_bg_green nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_9">
+<div class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_bg_green nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_999">
 
     <img alt="" width="25" class="nd_options_close_navigation_2_sidebar_content nd_options_cursor_pointer nd_options_right_20 nd_options_top_20 nd_options_position_absolute" src="<?php echo plugins_url() ; ?>/nd-shortcodes/addons/customizer/header/header-2/img/icon-close-white.svg">
 
