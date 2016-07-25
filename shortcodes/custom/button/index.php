@@ -152,7 +152,7 @@ function nd_options_button() {
          'type' => 'dropdown',
           "heading" => __( "Button Padding", "nd-shortcodes" ),
           'param_name' => 'nd_options_padding',
-          'value' => array('select'=>'','Padding 5px 10px'=>'5px 10px','Padding 5px'=>'5px','Padding 10px 20px'=>'10px 20px','Padding 10px'=>'10px'),
+          'value' => array('select'=>'','Padding 5px 10px'=>'5px 10px','Padding 5px'=>'5px','Padding 10px 20px'=>'10px 20px','Padding 10px'=>'10px','Padding 20px'=>'20px'),
           'description' => __( "Select padding for button 'TOP/BOTTOM' and 'LEFT/RIGHT'", "nd-shortcodes" )
          ),
         array(
