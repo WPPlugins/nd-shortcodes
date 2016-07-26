@@ -50,7 +50,7 @@ if ( $nd_options_meta_box_page_header_img != '' ) { ?>
 	<?php if ( get_post_meta( get_the_ID(), 'nd_options_meta_box_page_margin', true ) != 1 ) { echo '<div class="nd_options_section nd_options_height_50"></div>'; } ?>
 
 	<!--start nd_options_container-->
-	<div class="nd_options_container nd_options_clearfix">
+	<div class="nd_options_container nd_options_padding_0_15 nd_options_box_sizing_border_box nd_options_clearfix">
 
 	<?php if(have_posts()) :
 	    while(have_posts()) : the_post(); ?>

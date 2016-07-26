@@ -131,7 +131,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
 
             $nd_options_left_sidebar = '';
             $nd_options_right_sidebar = '';
-            $nd_options_content_class = 'nd_options_section';
+            $nd_options_content_class = 'nd_options_section nd_options_box_sizing_border_box nd_options_padding_15';
 
         }elseif ( $nd_options_meta_box_post_sidebar_position == 'nd_options_left_sidebar') {
 
