@@ -83,4 +83,28 @@ function nd_options_customizer_logo( $wp_customize ) {
 
 
 
+	//Logo Responsive
+	$wp_customize->add_setting( 'nd_options_customizer_header_2_logo_responsive', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control( 
+		new WP_Customize_Media_Control( 
+			$wp_customize, 
+			'nd_options_customizer_header_2_logo_responsive', 
+			array(
+			  'label' => __( 'Logo Responsive', 'nd-shortcodes' ),
+			  'section' => 'nd_options_customizer_logo_section',
+			  'mime_type' => 'image',
+			) 
+		) 
+	);
+
+
+
 }

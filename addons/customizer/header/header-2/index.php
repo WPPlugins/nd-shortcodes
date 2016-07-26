@@ -230,4 +230,53 @@ function nd_options_customizer_header_2( $wp_customize ) {
 
 
 
+
+	//Icon Responsive
+	$wp_customize->add_setting( 'nd_options_customizer_header_2_icon_responsive_menu', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control( 
+		new WP_Customize_Media_Control( 
+			$wp_customize, 
+			'nd_options_customizer_header_2_icon_responsive_menu', 
+			array(
+			  'label' => __( 'Icon Open Menu Responsive', 'nd-shortcodes' ),
+			  'section' => 'nd_options_customizer_header_2_section',
+			  'mime_type' => 'image',
+			) 
+		) 
+	);
+
+
+
+	//Bg menu responsive
+	$wp_customize->add_setting( 'nd_options_customizer_header_2_bg_responsive', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control(
+	  new WP_Customize_Color_Control(
+	    $wp_customize, // WP_Customize_Manager
+	    'nd_options_customizer_header_2_bg_responsive', // Setting id
+	    array( // Args, including any custom ones.
+	      'label' => __( 'Menu Responsive Bg Color' ),
+	      'description' => __('Select Background for menu responsive','nd-shortcodes'),
+	      'section' => 'nd_options_customizer_header_2_section',
+	    )
+	  )
+	);
+
+
+
 }

@@ -84,7 +84,7 @@ function nd_options_shortcode_typewriter($atts, $content = null)
 
 
       <!--START typed words-->
-      <div class="nd_options_section '.$nd_options_class.' nd_options_typewriter_'.$nd_options_id_component.' ">
+      <div class="nd_options_display_none_all_iphone nd_options_section '.$nd_options_class.' nd_options_typewriter_'.$nd_options_id_component.' ">
           
 
           <strong style="color:'.$nd_options_text_color.'; font-size:'.$nd_options_text_font_size.'px; " class="nd_options_first_font">'.$nd_options_text_fixed.' </strong>

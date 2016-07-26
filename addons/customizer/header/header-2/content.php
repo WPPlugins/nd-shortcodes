@@ -8,6 +8,24 @@ if ( $nd_options_customizer_header_2_logo == '' ) {
     $nd_options_customizer_header_2_logo = wp_get_attachment_url($nd_options_customizer_header_2_logo);
 }
 
+//logo responsive
+$nd_options_customizer_header_2_logo_responsive = get_option( 'nd_options_customizer_header_2_logo_responsive' );
+if ( $nd_options_customizer_header_2_logo_responsive == '' ) { 
+    $nd_options_customizer_header_2_logo_responsive = plugins_url().'/nd-shortcodes/addons/customizer/header/img/logo.png';  
+}else{
+    $nd_options_customizer_header_2_logo_responsive = wp_get_attachment_url($nd_options_customizer_header_2_logo_responsive);
+}
+
+
+//icon menu responsive
+$nd_options_customizer_header_2_icon_responsive_menu = get_option( 'nd_options_customizer_header_2_icon_responsive_menu' );
+if ( $nd_options_customizer_header_2_icon_responsive_menu == '' ) { 
+    $nd_options_customizer_header_2_icon_responsive_menu = plugins_url().'/nd-shortcodes/addons/customizer/header/img/icon-menu.svg';  
+}else{
+    $nd_options_customizer_header_2_icon_responsive_menu = wp_get_attachment_url($nd_options_customizer_header_2_icon_responsive_menu);
+}
+
+
 $nd_options_customizer_header_2_logo_width = get_option( 'nd_options_customizer_header_2_logo_width' );
 if ( $nd_options_customizer_header_2_logo_width == '' ) { $nd_options_customizer_header_2_logo_width = '170';  }
 
@@ -21,6 +39,9 @@ if ( $nd_options_customizer_header_2_margin == '' ) { $nd_options_customizer_hea
 
 $nd_options_customizer_header_2_bg = get_option( 'nd_options_customizer_header_2_bg' );
 if ( $nd_options_customizer_header_2_bg == '' ) { $nd_options_customizer_header_2_bg = '#ffffff';  }
+
+$nd_options_customizer_header_2_bg_responsive = get_option( 'nd_options_customizer_header_2_bg_responsive' );
+if ( $nd_options_customizer_header_2_bg_responsive == '' ) { $nd_options_customizer_header_2_bg_responsive = '#000';  }
 
 $nd_options_customizer_header_2_bg_transparent = get_option( 'nd_options_customizer_header_2_bg_transparent' );
 if ( $nd_options_customizer_header_2_bg_transparent == '' ) { $nd_options_customizer_header_2_bg_transparent = 0;  }
@@ -88,14 +109,14 @@ $nd_options_customizer_font_color_h = get_option( 'nd_options_customizer_font_co
 	.nd_options_navigation_2 div > ul li > ul.sub-menu li a { font-size: 14px; color: <?php echo $nd_options_customizer_font_color_h; ?>;  }
 	.nd_options_navigation_2 div > ul li > ul.sub-menu li > ul.sub-menu { margin-left: 150px; top: 0; padding-top: 0; padding-left: 20px; }
 	/*responsive*/
-	.nd_options_navigation_2_sidebar > ul { list-style: none; margin: 0px; padding: 0px; }
-	.nd_options_navigation_2_sidebar > ul > li { display: inline-block; }
-	.nd_options_navigation_2_sidebar li a { font-size: 16px; }
-	.nd_options_navigation_2_sidebar li > a { padding: 10px 0px; display: inline-block; font-size: 24px; text-transform: lowercase; }
-	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu { margin: 0px; padding: 0px; list-style: none; }
-	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu > li { padding: 10px 20px; text-align: left; }
-	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu li a { font-size: 14px; }
-	.nd_options_navigation_2_sidebar > ul li > ul.nd_options_sub_menu li > ul.nd_options_sub_menu {  }
+	.nd_options_navigation_2_sidebar div > ul { list-style: none; margin: 0px; padding: 0px; }
+	.nd_options_navigation_2_sidebar div > ul > li { display: inline-block; width: 100%; padding: 0px 0px 20px 0px; }
+	.nd_options_navigation_2_sidebar div li a { font-family: <?php echo $nd_options_font_family_h; ?>; }
+	.nd_options_navigation_2_sidebar div li > a { padding: 10px 0px; display: inline-block; font-size: 24px; font-family: <?php echo $nd_options_font_family_h; ?>; text-transform: lowercase; color: #fff; }
+	.nd_options_navigation_2_sidebar div li > a::first-letter { text-transform: uppercase; }
+	.nd_options_navigation_2_sidebar div > ul li > ul.sub-menu { margin: 0px; padding: 0px; list-style: none; }
+	.nd_options_navigation_2_sidebar div > ul li > ul.sub-menu > li { padding: 0px 20px; text-align: left; }
+	.nd_options_navigation_2_sidebar div > ul li > ul.sub-menu li a { font-size: 14px; }
 	/*top header*/
 	.nd_options_navigation_top_header_2 { font-size: 13px; line-height: 18px; }
 	.nd_options_navigation_top_header_2 > ul { list-style: none; margin: 0px; padding: 0px; }
@@ -154,7 +175,7 @@ jQuery(document).ready(function() {
 
 
 <!--START menu responsive-->
-<div class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_bg_green nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_999">
+<div style="background-color: <?php echo $nd_options_customizer_header_2_bg_responsive; ?> ;" class="nd_options_navigation_2_sidebar_content nd_options_padding_40 nd_options_box_sizing_border_box nd_options_overflow_hidden nd_options_overflow_y_auto nd_options_transition_all_08_ease nd_options_height_100_percentage nd_options_position_fixed nd_options_width_300 nd_options_right_300_negative nd_options_z_index_999">
 
     <img alt="" width="25" class="nd_options_close_navigation_2_sidebar_content nd_options_cursor_pointer nd_options_right_20 nd_options_top_20 nd_options_position_absolute" src="<?php echo plugins_url() ; ?>/nd-shortcodes/addons/customizer/header/header-2/img/icon-close-white.svg">
 
@@ -178,14 +199,14 @@ jQuery(document).ready(function() {
 	        <!--start nd_options_container-->
 	        <div class="nd_options_container nd_options_clearfix">
 
-	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_padding_botttom_10 nd_options_padding_top_10 nd_options_text_align_center_responsive">
-	            	<div class="nd_options_navigation_top_header_2">
+	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_padding_botttom_10 nd_options_padding_bottom_0_responsive nd_options_padding_top_10 nd_options_text_align_center_responsive">
+	            	<div class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
 	            		<?php echo do_shortcode($nd_options_customizer_top_header_2_left_content); ?>
 	            	</div>
 	            </div>
 
-	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_text_align_right nd_options_text_align_center_responsive nd_options_padding_botttom_10 nd_options_padding_top_10">
-	           		<div class="nd_options_navigation_top_header_2">
+	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_text_align_right nd_options_text_align_center_responsive nd_options_padding_top_0_responsive nd_options_padding_botttom_10 nd_options_padding_top_10">
+	           		<div class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
 	           			<?php echo do_shortcode($nd_options_customizer_top_header_2_right_content); ?>  
 	           		</div>
 	            </div>
@@ -243,20 +264,19 @@ jQuery(document).ready(function() {
 
 
             <!--RESPONSIVE-->
-			<div class="nd_options_width_50_percentage nd_options_text_align_center_all_iphone nd_options_width_100_percentage_all_iphone nd_options_float_left nd_options_display_none nd_options_display_block_responsive">
-			    <div style="height: <?php echo $nd_options_customizer_header_2_margin; ?>px;" class="nd_options_section"></div>
-			    <a href="<?php echo home_url(); ?>"><img alt="" class="nd_options_float_left" width="<?php echo $nd_options_customizer_header_2_logo_width; ?>" src="<?php echo $nd_options_customizer_header_2_logo; ?>"></a> 
-				<div style="height: <?php echo $nd_options_customizer_header_2_margin; ?>px;" class="nd_options_section"></div>
-			</div>
-			<div class="nd_options_width_50_percentage nd_options_width_100_percentage_all_iphone nd_options_float_left nd_options_display_none nd_options_display_block_responsive">
+			<div class="nd_options_section nd_options_text_align_center nd_options_display_none nd_options_display_block_responsive">
 			    <div class="nd_options_section nd_options_height_20"></div>
-			    <div class="nd_options_float_right nd_options_width_100_percentage nd_options_text_align_right nd_options_text_align_center_all_iphone">
-			       
-			        <a class="nd_options_open_navigation_2_sidebar_content" href="#">
-			            <img alt="" class="nd_options_margin_right_20" width="25" src="<?php echo plugins_url().'/nd-shortcodes/addons/customizer/header/img/icon-menu.svg'; ?>">
-			        </a>
+			    
+			    <a class="nd_options_display_inline_block" href="<?php echo home_url(); ?>"><img alt="" class="nd_options_float_left" width="<?php echo $nd_options_customizer_header_2_logo_width; ?>" src="<?php echo $nd_options_customizer_header_2_logo_responsive; ?>"></a> 
+				
+				<div class="nd_options_section nd_options_height_10"></div>
 
+				<div class="nd_options_section">
+			        <a class="nd_options_open_navigation_2_sidebar_content nd_options_open_navigation_2_sidebar_content" href="#">
+			            <img alt="" class="" width="25" src="<?php echo $nd_options_customizer_header_2_icon_responsive_menu; ?>">
+			        </a>
 			    </div>
+
 			    <div class="nd_options_section nd_options_height_20"></div>
 			</div>
 			<!--RESPONSIVE-->
