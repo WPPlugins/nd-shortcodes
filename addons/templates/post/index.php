@@ -46,7 +46,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
 
                         <div class="nd_options_section nd_options_padding_15 nd_options_box_sizing_border_box">
 
-                            <strong class="nd_options_color_white nd_options_font_size_60 nd_options_first_font"><?php echo $nd_options_meta_box_post_header_img_title; ?></strong>
+                            <strong class="nd_options_color_white nd_options_font_size_60 nd_options_font_size_40_all_iphone nd_options_line_height_40_all_iphone nd_options_first_font"><?php echo $nd_options_meta_box_post_header_img_title; ?></strong>
                             <div class="nd_options_section nd_options_height_20"></div>
 
 
@@ -137,13 +137,13 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
 
             $nd_options_left_sidebar = 'yes';
             $nd_options_right_sidebar = '';
-            $nd_options_content_class = 'nd_options_float_left nd_options_box_sizing_border_box nd_options_width_66_percentage nd_options_padding_15';
+            $nd_options_content_class = 'nd_options_float_left nd_options_box_sizing_border_box nd_options_width_66_percentage nd_options_width_100_percentage_responsive nd_options_padding_15';
 
         }else{
 
             $nd_options_left_sidebar = '';
             $nd_options_right_sidebar = 'yes';
-            $nd_options_content_class = 'nd_options_float_left nd_options_box_sizing_border_box nd_options_width_66_percentage nd_options_padding_15';
+            $nd_options_content_class = 'nd_options_float_left nd_options_box_sizing_border_box nd_options_width_66_percentage nd_options_width_100_percentage_responsive nd_options_padding_15';
 
         }
 
@@ -158,7 +158,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
         if ($nd_options_left_sidebar == 'yes') { ?>
 
 
-            <div class="nd_options_float_left nd_options_box_sizing_border_box nd_options_width_33_percentage nd_options_padding_15">
+            <div class="nd_options_float_left nd_options_box_sizing_border_box nd_options_width_33_percentage nd_options_width_100_percentage_responsive nd_options_padding_15">
                 
                 <div class="nd_options_section nd_options_sidebar"><?php dynamic_sidebar('nicdark_sidebar'); ?></div>
 
@@ -221,7 +221,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
         if ($nd_options_right_sidebar == 'yes') { ?>
 
 
-            <div class="nd_options_float_left nd_options_box_sizing_border_box nd_options_width_33_percentage nd_options_padding_15">
+            <div class="nd_options_float_left nd_options_box_sizing_border_box nd_options_width_33_percentage nd_options_width_100_percentage_responsive nd_options_padding_15">
                 
                 <div class="nd_options_section nd_options_sidebar"><?php dynamic_sidebar('nicdark_sidebar'); ?></div>
 

@@ -11,6 +11,7 @@ function nd_options_shortcode_counter($atts, $content = null)
     'nd_options_number' => '',
     'nd_options_number_color' => '',
     'nd_options_number_font_size' => '',
+    'nd_options_text_align' => '',
   ), $atts);
 
   $str = '';
@@ -19,7 +20,8 @@ function nd_options_shortcode_counter($atts, $content = null)
   $nd_options_class = $atts['nd_options_class'];
   $nd_options_number = $atts['nd_options_number'];
   $nd_options_number_color = $atts['nd_options_number_color'];
-  $nd_options_number_font_size = $atts['nd_options_number_font_size'];+
+  $nd_options_number_font_size = $atts['nd_options_number_font_size'];
+  $nd_options_text_align = $atts['nd_options_text_align'];
 
 
   wp_enqueue_script('nd_options_counter_plugin', plugins_url() . '/nd-shortcodes/shortcodes/custom/counter/js/counter.js');
@@ -63,7 +65,7 @@ function nd_options_shortcode_counter($atts, $content = null)
   $str .= '
 
 
-    <h1 style="color:'.$nd_options_number_color.'; font-size:'.$nd_options_number_font_size.'px; " href="#" class=" nd_options_font_weight_bolder nd_options_counter '.$nd_options_class.' " data-to="'.$nd_options_number.'" data-speed="1000">'.$nd_options_number.'</h1>
+    <h1 style="text-align:'.$nd_options_text_align.'; color:'.$nd_options_number_color.'; font-size:'.$nd_options_number_font_size.'px; " href="#" class=" nd_options_font_weight_bolder nd_options_counter '.$nd_options_class.' " data-to="'.$nd_options_number.'" data-speed="1000">'.$nd_options_number.'</h1>
 
 
   ';
@@ -114,6 +116,13 @@ function nd_options_counter() {
             "param_name" => "nd_options_number_font_size",
             "description" => __( "Insert the font size in px ( only numbers )", "nd-shortcodes" )
          ), 
+          array(
+         'type' => 'dropdown',
+          "heading" => __( "Text Align", "nd-shortcodes" ),
+          'param_name' => 'nd_options_text_align',
+          'value' => array( 'Select Align' => 'left', 'Align Left' => 'left' , 'Align Right' => 'right', 'Align Center' => 'center' ),
+          'description' => __( "Select the text align", "nd-shortcodes" )
+         ),
          array(
             "type" => "textfield",
             "class" => "",

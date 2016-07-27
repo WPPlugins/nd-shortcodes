@@ -298,14 +298,14 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 
 		        <div class="nd_options_section nd_options_padding_20_30 nd_options_box_sizing_border_box nd_options_border_top_1_solid_grey">
 
-				    <div class="nd_options_width_50_percentage nd_options_float_left">
+				    <div class="nd_options_width_50_percentage nd_options_width_100_percentage_all_iphone nd_options_float_left">
 				        <div class="nd_options_display_table nd_options_float_left">
 				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle nd_options_border_radius_100_percentage" width="25" src="'.get_avatar_url(get_the_author_meta('ID')).'">
 				            <p class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_15"><a href="'.$nd_options_permalink.'">'.get_the_author().'</a></p>
 				        </div>
 				    </div> 
 
-				    <div class="nd_options_width_50_percentage nd_options_float_left">
+				    <div class="nd_options_width_50_percentage nd_options_display_none_all_iphone nd_options_float_left">
 				        <div class="nd_options_display_table nd_options_float_left">
 				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle " width="23" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-comment-grey.svg">
 				            <p class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_15"><a href="'.$nd_options_permalink.'">'.get_comments_number().' '.__('Comments','nd-shortcodes').'</a></p>

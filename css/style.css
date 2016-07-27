@@ -647,6 +647,9 @@ body{ margin:0px; padding:0px; }
     .nd_options_padding_right_0_all_iphone { padding-right: 0px; }
     .nd_options_padding_left_0_all_iphone { padding-left: 0px; }
     .nd_options_padding_0_all_iphone { padding: 0px; }
+    .nd_options_padding_0_important_all_iphone { padding: 0px !important; }
+    .nd_options_padding_0_right_important_all_iphone { padding-right: 0px !important; }
+    .nd_options_padding_0_left_important_all_iphone { padding-left: 0px !important; }
     .nd_options_padding_40_all_iphone { padding: 40px; }
     .nd_options_font_size_40_all_iphone { font-size: 40px; }
     .nd_options_font_size_20_all_iphone { font-size: 20px; }
@@ -655,5 +658,4 @@ body{ margin:0px; padding:0px; }
     .nd_options_line_height_20_all_iphone { line-height: 20px; }
     .nd_options_position_relative_all_iphone { position: relative; }
     .nd_options_margin_top_20_all_iphone { margin-top: 20px; }
-
 }

@@ -10,6 +10,7 @@ function nd_options_icon_text( $nd_options_atts ) {
 	        'text' => '',
 	        'link' => '',
             'float' => '',
+            'class' => '',
     	), 
     $nd_options_atts );
 
@@ -74,7 +75,7 @@ function nd_options_icon_text( $nd_options_atts ) {
 
    	$nd_options_str .= '
 
-        <div class="nd_options_display_table nd_options_float_'.$nd_options_icon_text_float.'">
+        <div class=" '.$nd_options_icon_text['class'].' nd_options_display_table nd_options_float_'.$nd_options_icon_text_float.'">
             '.$nd_options_icon_text_icon.'
             '.$nd_options_icon_text_text.'    
         </div>
