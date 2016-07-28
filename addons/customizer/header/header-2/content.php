@@ -129,6 +129,9 @@ $nd_options_customizer_font_color_h = get_option( 'nd_options_customizer_font_co
 	.nd_options_navigation_top_header_2 > ul li > ul.nd_options_sub_menu > li { padding: 7px 15px; font-size: 13px; border-bottom: 1px solid #595959; background-color: #444444; }
 	.nd_options_navigation_top_header_2 > ul li > ul.nd_options_sub_menu > li:last-child { border-bottom: 0px solid #000; }
    
+	#nd_options_navigation_top_header_2_left div:last-child div a img { margin-right: 0px; }
+	#nd_options_navigation_top_header_2_right div:last-child div a img { margin-left: 0px; }
+
 </style>
 <!--END css-->
 
@@ -200,13 +203,13 @@ jQuery(document).ready(function() {
 	        <div class="nd_options_container nd_options_clearfix">
 
 	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_padding_botttom_10 nd_options_padding_bottom_0_responsive nd_options_padding_top_10 nd_options_text_align_center_responsive">
-	            	<div class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
+	            	<div id="nd_options_navigation_top_header_2_left" class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
 	            		<?php echo do_shortcode($nd_options_customizer_top_header_2_left_content); ?>
 	            	</div>
 	            </div>
 
 	            <div style="color: <?php echo $nd_options_customizer_top_header_2_text_color; ?> ;" class="nd_options_grid_6 nd_options_text_align_right nd_options_text_align_center_responsive nd_options_padding_top_0_responsive nd_options_padding_botttom_10 nd_options_padding_top_10">
-	           		<div class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
+	           		<div id="nd_options_navigation_top_header_2_right" class="nd_options_navigation_top_header_2 nd_options_display_inline_block_responsive">
 	           			<?php echo do_shortcode($nd_options_customizer_top_header_2_right_content); ?>  
 	           		</div>
 	            </div>

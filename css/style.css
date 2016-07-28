@@ -577,6 +577,10 @@ body{ margin:0px; padding:0px; }
 	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#99656460', endColorstr='#99656460',GradientType=0 );
 }
 
+
+/*disable automatic margin bottom for revslider component*/
+.wpb_revslider_element.wpb_content_element { margin-bottom: 0px !important; }
+
 /* 11 RESPONSIVE ------------------------------------------------------- */
 
 
@@ -621,6 +625,7 @@ body{ margin:0px; padding:0px; }
     .nd_options_width_100_percentage_responsive { width: 100%; }
     .nd_options_width_50_percentage_responsive { width: 50%; }
     .nd_options_text_align_center_responsive { text-align: center; }
+    .nd_options_text_align_center_responsive_important { text-align: center !important; }
     .nd_options_text_align_left_responsive { text-align: left; }
     .nd_options_margin_top_5_responsive { margin-top: 5px; }
     .nd_options_border_top_1_solid_greydark_responsive { border-top: 1px solid #595959; }

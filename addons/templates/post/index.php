@@ -55,7 +55,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
 
                                     <div class="nd_options_section nd_options_height_10"></div>
                                     <div class="nd_options_section nd_options_position_relative nd_options_padding_right_40 nd_options_box_sizing_border_box">
-                                        <img alt="" class="nd_options_position_absolute nd_options_border_radius_100_percentage" width="35" src="<?php echo get_avatar_url(get_the_author_meta('ID')); ?>">
+                                        <img alt="" class="nd_options_position_absolute nd_options_left_0 nd_options_border_radius_100_percentage" width="35" src="<?php echo get_avatar_url(get_the_author_meta('ID')); ?>">
                                         <div class="nd_options_section nd_options_padding_left_45 nd_options_box_sizing_border_box">
                                             <div class="nd_options_section nd_options_height_5"></div>
                                             <h3 class="nd_options_color_white"><?php echo get_the_author(); ?></h3>
@@ -69,7 +69,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
 
                                     <div class="nd_options_section nd_options_height_10"></div>
                                     <div class="nd_options_section nd_options_position_relative nd_options_padding_right_40 nd_options_box_sizing_border_box">
-                                        <img alt="" class="nd_options_position_absolute" width="30" src="<?php echo plugins_url(); ?>/nd-shortcodes/img/icons/icon-calendar-white.svg">
+                                        <img alt="" class="nd_options_position_absolute nd_options_left_0" width="30" src="<?php echo plugins_url(); ?>/nd-shortcodes/img/icons/icon-calendar-white.svg">
                                         <div class="nd_options_section nd_options_padding_left_45 nd_options_box_sizing_border_box">
                                             <div class="nd_options_section nd_options_height_5"></div>
                                             <h3 class="nd_options_color_white"><?php echo the_time('d F Y'); ?></h3>
@@ -83,7 +83,7 @@ if ( $nd_options_meta_box_post_header_img != '' ) { ?>
 
                                     <div class="nd_options_section nd_options_height_10"></div>
                                     <div class="nd_options_section nd_options_position_relative">
-                                        <img alt="" class="nd_options_position_absolute" width="30" src="<?php echo plugins_url(); ?>/nd-shortcodes/img/icons/icon-comment-white.svg">
+                                        <img alt="" class="nd_options_position_absolute nd_options_left_0" width="30" src="<?php echo plugins_url(); ?>/nd-shortcodes/img/icons/icon-comment-white.svg">
                                         <div class="nd_options_section nd_options_padding_left_45 nd_options_box_sizing_border_box">
                                             <div class="nd_options_section nd_options_height_5"></div>
                                             <h3 class="nd_options_color_white"><?php echo comments_number(); ?></h3>
