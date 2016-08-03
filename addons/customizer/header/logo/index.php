@@ -8,7 +8,7 @@ function nd_options_customizer_logo( $wp_customize ) {
 
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_logo_section' , array(
-	  'title' => 'Logo',
+	  'title' => __( 'Logo', 'nd-shortcodes' ),
 	  'priority'    => 10,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );
@@ -51,7 +51,7 @@ function nd_options_customizer_logo( $wp_customize ) {
 	$wp_customize->add_control( 'nd_options_customizer_header_2_logo_width', array(
 	  'type' => 'range',
 	  'section' => 'nd_options_customizer_logo_section',
-	  'label' => __( 'Logo Width' ),
+	  'label' => __( 'Logo Width', 'nd-shortcodes' ),
 	  'input_attrs' => array(
 	    'min' => 100,
 	    'max' => 400,
@@ -73,7 +73,7 @@ function nd_options_customizer_logo( $wp_customize ) {
 	$wp_customize->add_control( 'nd_options_customizer_header_2_logo_margin_top', array(
 	  'type' => 'range',
 	  'section' => 'nd_options_customizer_logo_section',
-	  'label' => __( 'Logo Margin Top' ),
+	  'label' => __( 'Logo Margin Top', 'nd-shortcodes' ),
 	  'input_attrs' => array(
 	    'min' => 0,
 	    'max' => 200,

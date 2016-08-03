@@ -7,7 +7,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 
 	//ADD section 1
 	$wp_customize->add_section( 'nd_options_customizer_forms_submit_section' , array(
-	  'title' => 'Submit Style',
+	  'title' => __( 'Submit Style','nd-shortcodes' ),
 	  'priority'    => 3,
 	  'panel' => 'nd_options_customizer_forms_panel',
 	) );
@@ -28,7 +28,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_submit_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Submit Background' ),
+	      'label' => __( 'Submit Background','nd-shortcodes' ),
 	      'description' => __('Select submit background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_submit_section',
 	    )
@@ -52,7 +52,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_submit_border_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Border Color' ),
+	      'label' => __( 'Border Color','nd-shortcodes' ),
 	      'description' => __('Select form submit border color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_submit_section',
 	    )
@@ -75,7 +75,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_submit_text_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Text Color' ),
+	      'label' => __( 'Text Color','nd-shortcodes' ),
 	      'description' => __('Select form submit text color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_submit_section',
 	    )
@@ -94,7 +94,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_forms_submit_border_width', array(
-	  'label' => __( 'Border Width' ),
+	  'label' => __( 'Border Width','nd-shortcodes' ),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_forms_submit_section',
 	  'choices' => array(
@@ -120,7 +120,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_forms_submit_border_radius', array(
-	  'label' => __( 'Border Radius' ),
+	  'label' => __( 'Border Radius','nd-shortcodes' ),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_forms_submit_section',
 	  'choices' => array(
@@ -145,7 +145,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_forms_submit_padding', array(
-	  'label' => __( 'Submit Padding' ),
+	  'label' => __( 'Submit Padding','nd-shortcodes' ),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_forms_submit_section',
 	  'choices' => array(

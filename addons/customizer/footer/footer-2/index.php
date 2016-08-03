@@ -7,7 +7,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_footer_2_section' , array(
-	  'title' => 'Footer 2',
+	  'title' => __( 'Footer 2', 'nd-shortcodes' ),
 	  'priority'    => 3,
 	  'panel' => 'nd_options_customizer_footer_panel',
 	) );
@@ -48,7 +48,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_footer_2_social_content', array(
-	  'label' => __( 'Social' ),
+	  'label' => __( 'Social','nd-shortcodes' ),
 	  'description' => __('Use this shortcode for display your social icon. Example: <strong>[nd_social social="" link=""]</strong>','nd-shortcodes'),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_footer_2_section',
@@ -70,7 +70,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_footer_2_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Background Color' ),
+	      'label' => __( 'Background Color','nd-shortcodes' ),
 	      'description' => __('Select Footer Background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_footer_2_section',
 	    )
@@ -94,7 +94,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_footer_2_text_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Text Color' ),
+	      'label' => __( 'Text Color','nd-shortcodes' ),
 	      'description' => __('Select Footer Text Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_footer_2_section',
 	    )
@@ -113,7 +113,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_footer_2_left_content', array(
-	  'label' => __( 'Text Copyright Left' ),
+	  'label' => __( 'Text Copyright Left','nd-shortcodes' ),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_footer_2_section',
 	) );
@@ -131,7 +131,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_footer_2_right_content', array(
-	  'label' => __( 'Text Copyright Right' ),
+	  'label' => __( 'Text Copyright Right','nd-shortcodes' ),
 	  'type' => 'textarea',
 	  'section' => 'nd_options_customizer_footer_2_section',
 	) );
@@ -153,7 +153,7 @@ function nd_options_customizer_footer_2( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_footer_2_border', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Border Copyright Color' ),
+	      'label' => __( 'Border Copyright Color','nd-shortcodes' ),
 	      'description' => __('Select Border Copyright Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_footer_2_section',
 	    )

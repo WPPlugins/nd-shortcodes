@@ -8,7 +8,7 @@ function nd_options_customizer_archives_archive( $wp_customize ) {
 
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_archives_archive_section' , array(
-	  'title' => 'Archives',
+	  'title' => __('Archives','nd-shortcodes'),
 	  'priority'    => 10,
 	  'panel' => 'nd_options_customizer_archives_panel',
 	) );
@@ -25,7 +25,7 @@ function nd_options_customizer_archives_archive( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_archives_archive_image_display', array(
-	  'label' => __( 'Disable Header Section' ),
+	  'label' => __('Disable Header Section','nd-shortcodes'),
 	  'type' => 'checkbox',
 	  'section' => 'nd_options_customizer_archives_archive_section',
 	) );
@@ -46,7 +46,7 @@ function nd_options_customizer_archives_archive( $wp_customize ) {
 			$wp_customize, 
 			'nd_options_customizer_archives_archive_image', 
 			array(
-			  'label' => __( 'Header Image', 'nd-shortcodes' ),
+			  'label' => __('Header Image','nd-shortcodes','nd-shortcodes'),
 			  'section' => 'nd_options_customizer_archives_archive_section',
 			  'mime_type' => 'image',
 			) 
@@ -66,7 +66,7 @@ function nd_options_customizer_archives_archive( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_archives_archive_image_position', array(
-	  'label' => __( 'Image Position' ),
+	  'label' => __('Image Position','nd-shortcodes'),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_archives_archive_section',
 	  'choices' => array(

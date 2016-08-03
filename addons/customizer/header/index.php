@@ -7,17 +7,17 @@ function nd_options_customizer_header( $wp_customize ) {
 
 	//ADD panel
 	$wp_customize->add_panel( 'nd_options_customizer_header_panel', array(
-	  'title' => __( 'Header' ),
+	  'title' => __( 'Header','nd-shortcodes' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Header Settings' ), // Include html tags such as <p>.
+	  'description' => __( 'Header Settings','nd-shortcodes' ), // Include html tags such as <p>.
 	  'priority' => 130, // Mixed with top-level-section hierarchy.
 	) );
 
 
 	//ADD section 1
 	$wp_customize->add_section( 'nd_options_customizer_header_layout_section' , array(
-	  'title' => 'Header Layout',
+	  'title' => __( 'Header Layout','nd-shortcodes' ),
 	  'priority'    => 30,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );
@@ -34,7 +34,7 @@ function nd_options_customizer_header( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_header_layout', array(
-	  'label' => __( 'Header Layout' ),
+	  'label' => __( 'Header Layout','nd-shortcodes' ),
 	  'type' => 'select',
 	  'description' => __('Select header Layout and manage each layout on its panel.','nd-shortcodes'),
 	  'section' => 'nd_options_customizer_header_layout_section',

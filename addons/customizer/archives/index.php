@@ -7,11 +7,11 @@ function nd_options_customizer_archives( $wp_customize ) {
 
 	//ADD panel
 	$wp_customize->add_panel( 'nd_options_customizer_archives_panel', array(
-	  'title' => __( 'Archives' ),
+	  'title' => __('Archives','nd-shortcodes'),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Archives Settigns' ), // Include html tags such as <p>.
-	  'priority' => 130, // Mixed with top-level-section hierarchy.
+	  'description' => __('Archives Settigns','nd-shortcodes'), // Include html tags such as <p>.
+	  'priority' => 150, // Mixed with top-level-section hierarchy.
 	) );
 
 }

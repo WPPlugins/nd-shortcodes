@@ -7,10 +7,10 @@ function nd_options_customizer_forms( $wp_customize ) {
 
 	//ADD panel
 	$wp_customize->add_panel( 'nd_options_customizer_forms_panel', array(
-	  'title' => __( 'Forms' ),
+	  'title' => __( 'Forms','nd-shortcodes' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Forms Settings' ), // Include html tags such as <p>.
+	  'description' => __( 'Forms Settings','nd-shortcodes' ), // Include html tags such as <p>.
 	  'priority' => 170, // Mixed with top-level-section hierarchy.
 	) );
 

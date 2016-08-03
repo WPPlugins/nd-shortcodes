@@ -2,13 +2,21 @@
 /*
 Plugin Name:       ND Shortcodes
 Description:       The plugin adds some useful components to the Visual Composer Plugin that can be integrated very easily with your own theme.
-Version:           3.4
+Version:           3.5
 Plugin URI:        http://www.cleanthemes.net/
 Author:            Nicdark
 Author URI:        http://www.cleanthemes.net/
 License:           GPLv2 or later
 */
 
+
+
+//translation
+function nd_options_load_textdomain()
+{
+  load_plugin_textdomain("nd-shortcodes", false, dirname(plugin_basename(__FILE__)) . '/languages');
+}
+add_action('plugins_loaded', 'nd_options_load_textdomain');
 
 
 
@@ -29,7 +37,7 @@ add_action( 'wp_enqueue_scripts', 'nd_options_scripts' );
 function nd_options_notices() {
     ?>
     <div class="notice notice-error is-dismissible">
-        <p>ND Shortcodes: For the proper functioning of the plugin is required the activation of <a target="_blank" href="http://codecanyon.net/item/visual-composer-page-builder-for-wordpress/242431?ref=nicdark">Visual Composer</a> plugin.</p>
+        <p><?php _e('ND Shortcodes: For the proper functioning of the plugin is required the activation of ','nd-shortcodes'); ?><a target="_blank" href="http://codecanyon.net/item/visual-composer-page-builder-for-wordpress/242431?ref=nicdark"><?php _e('Visual Composer','nd-shortcodes'); ?></a><?php _e(' plugin.','nd-shortcodes'); ?></p>
     </div>
     <?php
 }

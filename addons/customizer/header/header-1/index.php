@@ -8,7 +8,7 @@ function nd_options_customizer_header_1( $wp_customize ) {
 
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_header_1_section' , array(
-	  'title' => 'Header 1',
+	  'title' => __('Header 1','nd-shortcodes'),
 	  'priority'    => 40,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );
@@ -29,7 +29,7 @@ function nd_options_customizer_header_1( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_1_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Background Color' ),
+	      'label' => __( 'Background Color','nd-shortcodes' ),
 	      'description' => __('Select header Background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_1_section',
 	    )
@@ -53,7 +53,7 @@ function nd_options_customizer_header_1( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_1_menu_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Menu Color' ),
+	      'label' => __( 'Menu Color','nd-shortcodes' ),
 	      'description' => __('Select header Menu Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_1_section',
 	    )
@@ -77,7 +77,7 @@ function nd_options_customizer_header_1( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_1_tagline_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Tagline Color' ),
+	      'label' => __( 'Tagline Color','nd-shortcodes' ),
 	      'description' => __('Select header Tagline Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_1_section',
 	    )
@@ -102,7 +102,7 @@ function nd_options_customizer_header_1( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_header_1_divider_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Divider Color' ),
+	      'label' => __( 'Divider Color','nd-shortcodes' ),
 	      'description' => __('Select header divider Color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_header_1_section',
 	    )

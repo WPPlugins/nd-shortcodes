@@ -8,11 +8,11 @@ function nd_options_customizer_fonts( $wp_customize ) {
 
 	//ADD panel
 	$wp_customize->add_panel( 'nd_options_customizer_fonts_panel', array(
-	  'title' => __( 'Fonts' ),
+	  'title' => __('Fonts','nd-shortcodes'),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Fonts Settings' ), // Include html tags such as <p>.
-	  'priority' => 150, // Mixed with top-level-section hierarchy.
+	  'description' => __('Fonts Settings','nd-shortcodes'), // Include html tags such as <p>.
+	  'priority' => 160, // Mixed with top-level-section hierarchy.
 	) );
 
 
@@ -21,7 +21,7 @@ function nd_options_customizer_fonts( $wp_customize ) {
 
 	//ADD section 1
 	$wp_customize->add_section( 'nd_options_customizer_font_family_section' , array(
-	  'title' => 'Font Family',
+	  'title' => __('Font Family','nd-shortcodes'),
 	  'priority'    => 1,
 	  'panel' => 'nd_options_customizer_fonts_panel',
 	) );
@@ -37,7 +37,7 @@ function nd_options_customizer_fonts( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_font_family_h', array(
-	  'label' => __( 'Headings Font' ),
+	  'label' => __('Headings Font','nd-shortcodes'),
 	  'type' => 'select',
 	  'description' => __('Select font family for your Headings, you can also use this font by using the class <strong>.nd_options_first_font</strong> in your code. <a target="_blank" href="https://www.google.com/fonts">Click here</a> to see the fonts.','nd-shortcodes'),
 	  'section' => 'nd_options_customizer_font_family_section',
@@ -59,7 +59,7 @@ function nd_options_customizer_fonts( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_font_family_p', array(
-	  'label' => __( 'Paragraph Font' ),
+	  'label' => __('Paragraph Font','nd-shortcodes'),
 	  'type' => 'select',
 	  'description' => __('Select font family for your Paragraph, you can also use this font by using the class <strong>.nd_options_second_font</strong> in your code. <a target="_blank" href="https://www.google.com/fonts">Click here</a> to see the fonts.','nd-shortcodes'),
 	  'section' => 'nd_options_customizer_font_family_section',
@@ -81,7 +81,7 @@ function nd_options_customizer_fonts( $wp_customize ) {
 
 	//ADD section2
 	$wp_customize->add_section( 'nd_options_customizer_font_color_section' , array(
-	  'title' => 'Font Color',
+	  'title' => __('Font Color','nd-shortcodes'),
 	  'priority'    => 1,
 	  'panel' => 'nd_options_customizer_fonts_panel',
 	) );	
@@ -101,7 +101,7 @@ function nd_options_customizer_fonts( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_font_color_h', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Headings Color' ),
+	      'label' => __('Headings Color','nd-shortcodes'),
 	      'description' => __('Select font color for your Headings','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_font_color_section',
 	    )
@@ -123,7 +123,7 @@ function nd_options_customizer_fonts( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_font_color_p', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Paragraph Color' ),
+	      'label' => __('Paragraph Color','nd-shortcodes'),
 	      'description' => __('Select font color for your Paragraph','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_font_color_section',
 	    )

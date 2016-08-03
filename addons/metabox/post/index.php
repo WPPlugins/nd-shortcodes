@@ -4,7 +4,7 @@
 //START create metabox function
 add_action( 'add_meta_boxes', 'nd_options_metabox_posts' );
 function nd_options_metabox_posts() {
-    add_meta_box( 'nd-options-meta-box-post-id', 'ND Options Post', 'nd_options_metabox_post', 'post', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-post-id', __('ND Options Post','nd-shortcodes'), 'nd_options_metabox_post', 'post', 'normal', 'high' );
 }
 //END create metabox function
 
@@ -31,9 +31,9 @@ function nd_options_metabox_post()
 
 
     <!--******************************COLOR******************************-->
-    <p><strong>Color</strong></p>
+    <p><strong><?php _e('Color','nd-shortcodes'); ?></strong></p>
     <p><input id="nd_options_colorpicker" type="text" name="nd_options_meta_box_post_color" value="<?php echo $nd_options_meta_box_post_color; ?>" /></p>
-    <p class="description">This color will be used as the background of the button "read more" in the archive page.</p>
+    <p class="description"><?php _e('This color will be used as the background of the button "read more" in the archive page.','nd-shortcodes'); ?></p>
 
     <script type="text/javascript">
       //<![CDATA[
@@ -48,16 +48,16 @@ function nd_options_metabox_post()
 
 
    	<!--******************************TITLE******************************-->
-    <p><strong>Title</strong></p>
+    <p><strong><?php _e('Title','nd-shortcodes'); ?></strong></p>
    	<p><input id="nd_options_meta_box_post_title" type="checkbox" <?php if( $nd_options_meta_box_post_title == 1 ) { echo 'checked="checked"'; }  ?> name="nd_options_meta_box_post_title" value="0"/></p>
-   	<p class="description">Check if you want to hide the title page.</p>
+   	<p class="description"><?php _e('Check if you want to hide the title page.','nd-shortcodes'); ?></p>
 
 
 
    	<!--******************************MARGIN TOP/BOTTOM******************************-->
-    <p><strong>Margin Top / Bottom</strong></p>
+    <p><strong><?php _e('Margin Top / Bottom','nd-shortcodes'); ?></strong></p>
    	<p><input id="nd_options_meta_box_post_margin" type="checkbox" <?php if( $nd_options_meta_box_post_margin == 1 ) { echo 'checked="checked"'; }  ?> name="nd_options_meta_box_post_margin" value="0"/></p>
-   	<p class="description">Check if you want to remove the automatic page margin on top and bottom of the page.</p>
+   	<p class="description"><?php _e('Check if you want to remove the automatic page margin on top and bottom of the page.','nd-shortcodes'); ?></p>
 
     <?php    
 }
@@ -97,7 +97,7 @@ function nd_options_meta_box_post_save( $post_id )
 //START create metabox function
 add_action( 'add_meta_boxes', 'nd_options_metabox_posts_sidebar' );
 function nd_options_metabox_posts_sidebar() {
-    add_meta_box( 'nd-options-meta-box-post-sidebar-id', 'ND Options Sidebar', 'nd_options_metabox_post_sidebar', 'post', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-post-sidebar-id', __('ND Options Sidebar','nd-shortcodes'), 'nd_options_metabox_post_sidebar', 'post', 'normal', 'high' );
 }
 //END create metabox function
 
@@ -113,7 +113,7 @@ function nd_options_metabox_post_sidebar()
 
     ?>
 
-    <p><strong>Sidebar Position</strong></p>
+    <p><strong><?php _e('Sidebar Position','nd-shortcodes'); ?></strong></p>
     <p>
       <select name="nd_options_meta_box_post_sidebar_position" id="nd_options_meta_box_post_sidebar_position">
         
@@ -150,7 +150,7 @@ function nd_options_meta_box_post_sidebar_save( $post_id )
 
 add_action( 'add_meta_boxes', 'nd_options_metabox_posts_header_img' );
 function nd_options_metabox_posts_header_img() {
-    add_meta_box( 'nd-options-meta-box-post-header-img-id', 'ND Options Header Image', 'nd_options_metabox_post_header_img', 'post', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-post-header-img-id', __('ND Options Header Image','nd-shortcodes'), 'nd_options_metabox_post_header_img', 'post', 'normal', 'high' );
 }
 
 function nd_options_metabox_post_header_img()
@@ -170,15 +170,15 @@ function nd_options_metabox_post_header_img()
 
 
     <!--******************************IMAGE******************************-->
-    <p><strong>Header Image</strong></p>
+    <p><strong><?php _e('Header Image','nd-shortcodes'); ?></strong></p>
     <p><input class="regular-text" type="text" name="nd_options_meta_box_post_header_img" id="nd_options_meta_box_post_header_img" value="<?php echo $nd_options_meta_box_post_header_img; ?>" /></p>
     <p>
-      <input class="button nd_options_meta_box_post_header_img_button" type="button" name="nd_options_meta_box_post_header_img_button" id="nd_options_meta_box_post_header_img_button" value="Upload" />
+      <input class="button nd_options_meta_box_post_header_img_button" type="button" name="nd_options_meta_box_post_header_img_button" id="nd_options_meta_box_post_header_img_button" value="<?php _e('Upload','nd-shortcodes'); ?>" />
     </p>
 
 
     <!--******************************POSITION******************************-->
-    <p><strong>Image Position</strong></p>
+    <p><strong><?php _e('Image Position','nd-shortcodes'); ?></strong></p>
     <p>
       <select name="nd_options_meta_box_post_header_img_position" id="nd_options_meta_box_post_header_img_position">
         
@@ -191,9 +191,9 @@ function nd_options_metabox_post_header_img()
 
 
     <!--******************************TITLE******************************-->
-    <p><strong>Title</strong></p>
+    <p><strong><?php _e('Title','nd-shortcodes'); ?></strong></p>
     <p><input type="text" name="nd_options_meta_box_post_header_img_title" id="nd_options_meta_box_post_header_img_title" value="<?php echo $nd_options_meta_box_post_header_img_title; ?>" /></p>
-    <p class="description">Insert the title/slogan over the image</p>
+    <p class="description"><?php _e('Insert the title/slogan over the image','nd-shortcodes'); ?></p>
 
 
 
@@ -283,7 +283,7 @@ function nd_options_meta_box_post_header_img_save( $post_id )
 //START create metabox function
 add_action( 'add_meta_boxes', 'nd_options_metabox_posts_quote' );
 function nd_options_metabox_posts_quote() {
-    add_meta_box( 'nd-options-meta-box-post-quote-id', 'Post Format QUOTE', 'nd_options_metabox_post_quote', 'post', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-post-quote-id', __('Post Format QUOTE','nd-shortcodes'), 'nd_options_metabox_post_quote', 'post', 'normal', 'high' );
 }
 //END create metabox function
 
@@ -300,13 +300,13 @@ function nd_options_metabox_post_quote()
 
     ?>
 
-    <p><strong>Quote Text</strong></p>
+    <p><strong><?php _e('Quote Text','nd-shortcodes'); ?></strong></p>
     <p><input type="text" name="nd_options_meta_box_post_quote" id="nd_options_meta_box_post_quote" value="<?php echo $nd_options_meta_box_post_quote; ?>" /></p>
-    <p class="description">Insert the text quote, you can see it in the preview of your post.</p>
+    <p class="description"><?php _e('Insert the text quote, you can see it in the preview of your post.','nd-shortcodes'); ?></p>
 
-    <p><strong>Quote Author</strong></p>
+    <p><strong><?php _e('Quote Author','nd-shortcodes'); ?></strong></p>
     <p><input type="text" name="nd_options_meta_box_post_quote_author" id="nd_options_meta_box_post_quote_author" value="<?php echo $nd_options_meta_box_post_quote_author; ?>" /></p>
-    <p class="description">Insert the quote author.</p>
+    <p class="description"><?php _e('Insert the quote author.','nd-shortcodes'); ?></p>
 
     <?php   
 }
@@ -338,7 +338,7 @@ function nd_options_meta_box_post_quote_save( $post_id )
 //START create metabox function
 add_action( 'add_meta_boxes', 'nd_options_metabox_posts_link' );
 function nd_options_metabox_posts_link() {
-    add_meta_box( 'nd-options-meta-box-post-link-id', 'Post Format LINK', 'nd_options_metabox_post_link', 'post', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-post-link-id', __('Post Format LINK','nd-shortcodes'), 'nd_options_metabox_post_link', 'post', 'normal', 'high' );
 }
 //END create metabox function
 
@@ -355,13 +355,13 @@ function nd_options_metabox_post_link()
 
     ?>
 
-    <p><strong>Title Link</strong></p>
+    <p><strong><?php _e('Title Link','nd-shortcodes'); ?></strong></p>
     <p><input type="text" name="nd_options_meta_box_post_link_title" id="nd_options_meta_box_post_link_title" value="<?php echo $nd_options_meta_box_post_link_title; ?>" /></p>
-    <p class="description">Insert the title link, you can see it in the preview of your post.</p>
+    <p class="description"><?php _e('Insert the title link, you can see it in the preview of your post.','nd-shortcodes'); ?></p>
 
-    <p><strong>Link Url</strong></p>
+    <p><strong><?php _e('Link Url','nd-shortcodes'); ?></strong></p>
     <p><input type="text" name="nd_options_meta_box_post_link_url" id="nd_options_meta_box_post_link_url" value="<?php echo $nd_options_meta_box_post_link_url; ?>" /></p>
-    <p class="description">Insert the link url ( http://www.cleanthemes.net ).</p>
+    <p class="description"><?php _e('Insert the link url ( http://www.cleanthemes.net ).','nd-shortcodes'); ?></p>
 
     <?php   
 }
@@ -394,7 +394,7 @@ function nd_options_meta_box_post_link_save( $post_id )
 //START create metabox function
 add_action( 'add_meta_boxes', 'nd_options_metabox_posts_media' );
 function nd_options_metabox_posts_media() {
-    add_meta_box( 'nd-options-meta-box-post-media-id', 'Post Format VIDEO, GALLERY, AUDIO', 'nd_options_metabox_post_media', 'post', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-post-media-id', __('Post Format VIDEO, GALLERY, AUDIO','nd-shortcodes'), 'nd_options_metabox_post_media', 'post', 'normal', 'high' );
 }
 //END create metabox function
 
@@ -410,9 +410,9 @@ function nd_options_metabox_post_media()
 
     ?>
 
-    <p><strong>Iframe / Shortcode</strong></p>
+    <p><strong><?php _e('Iframe / Shortcode','nd-shortcodes'); ?></strong></p>
     <p><textarea rows="4" cols="50" name="nd_options_meta_box_post_media_code" id="nd_options_meta_box_post_media_code" /><?php echo $nd_options_meta_box_post_media_code; ?></textarea></p>
-    <p class="description">Insert the iframe/shortcode , you can see it in the preview of your post.</p>
+    <p class="description"><?php _e('Insert the iframe/shortcode , you can see it in the preview of your post.','nd-shortcodes'); ?></p>
 
     <?php   
 }

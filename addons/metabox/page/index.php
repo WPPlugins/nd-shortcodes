@@ -4,7 +4,7 @@
 //START create metabox function
 add_action( 'add_meta_boxes', 'nd_options_metabox_pages' );
 function nd_options_metabox_pages() {
-    add_meta_box( 'nd-options-meta-box-page-id', 'ND Options Page', 'nd_options_metabox_page', 'page', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-page-id', __('ND Options Page','nd-shortcodes'), 'nd_options_metabox_page', 'page', 'normal', 'high' );
 }
 //END create metabox function
 
@@ -31,9 +31,9 @@ function nd_options_metabox_page()
 
 
     <!--******************************COLOR******************************-->
-    <p><strong>Color</strong></p>
+    <p><strong><?php _e('Color','nd-shortcodes'); ?></strong></p>
     <p><input id="nd_options_colorpicker" type="text" name="nd_options_meta_box_page_color" id="nd_options_meta_box_page_color" value="<?php echo $nd_options_meta_box_page_color; ?>" /></p>
-    <p class="description">This color will be used as the background of the button "read more" in the archive page.</p>
+    <p class="description"><?php _e('This color will be used as the background of the button "read more" in the archive page.','nd-shortcodes'); ?></p>
 
     <script type="text/javascript">
       //<![CDATA[
@@ -48,16 +48,16 @@ function nd_options_metabox_page()
 
 
    	<!--******************************TITLE******************************-->
-    <p><strong>Title</strong></p>
+    <p><strong><?php _e('Title','nd-shortcodes'); ?></strong></p>
    	<p><input id="nd_options_meta_box_page_title" type="checkbox" <?php if( $nd_options_meta_box_page_title == 1 ) { echo 'checked="checked"'; }  ?> name="nd_options_meta_box_page_title" value="0"/></p>
-   	<p class="description">Check if you want to hide the title page.</p>
+   	<p class="description"><?php _e('Check if you want to hide the title page.','nd-shortcodes'); ?></p>
 
 
 
    	<!--******************************MARGIN TOP/BOTTOM******************************-->
-    <p><strong>Margin Top / Bottom</strong></p>
+    <p><strong><?php _e('Margin Top / Bottom','nd-shortcodes'); ?></strong></p>
    	<p><input id="nd_options_meta_box_page_margin" type="checkbox" <?php if( $nd_options_meta_box_page_margin == 1 ) { echo 'checked="checked"'; }  ?> name="nd_options_meta_box_page_margin" value="0"/></p>
-   	<p class="description">Check if you want to remove the automatic page margin on top and bottom of the page.</p>
+   	<p class="description"><?php _e('Check if you want to remove the automatic page margin on top and bottom of the page.','nd-shortcodes'); ?></p>
 
     <?php    
 }
@@ -97,7 +97,7 @@ function nd_options_meta_box_page_save( $post_id )
 
 add_action( 'add_meta_boxes', 'nd_options_metabox_pages_header_img' );
 function nd_options_metabox_pages_header_img() {
-    add_meta_box( 'nd-options-meta-box-page-header-img-id', 'ND Options Header Image', 'nd_options_metabox_page_header_img', 'page', 'normal', 'high' );
+    add_meta_box( 'nd-options-meta-box-page-header-img-id', __('ND Options Header Image','nd-shortcodes'), 'nd_options_metabox_page_header_img', 'page', 'normal', 'high' );
 }
 
 function nd_options_metabox_page_header_img()
@@ -115,15 +115,15 @@ function nd_options_metabox_page_header_img()
     ?>
 
     <!--******************************IMAGE******************************-->
-    <p><strong>Header Image</strong></p>
+    <p><strong><?php _e('Header Image','nd-shortcodes'); ?></strong></p>
     <p><input class="regular-text" type="text" name="nd_options_meta_box_page_header_img" id="nd_options_meta_box_page_header_img" value="<?php echo $nd_options_meta_box_page_header_img; ?>" /></p>
     <p>
-      <input class="button nd_options_meta_box_page_header_img_button" type="button" name="nd_options_meta_box_page_header_img_button" id="nd_options_meta_box_page_header_img_button" value="Upload" />
+      <input class="button nd_options_meta_box_page_header_img_button" type="button" name="nd_options_meta_box_page_header_img_button" id="nd_options_meta_box_page_header_img_button" value="<?php _e('Upload','nd-shortcodes'); ?>" />
     </p>
 
 
     <!--******************************POSITION******************************-->
-    <p><strong>Image Position</strong></p>
+    <p><strong><?php _e('Image Position','nd-shortcodes'); ?></strong></p>
     <p>
       <select name="nd_options_meta_box_page_header_img_position" id="nd_options_meta_box_page_header_img_position">
         
@@ -136,9 +136,9 @@ function nd_options_metabox_page_header_img()
 
 
     <!--******************************TITLE******************************-->
-    <p><strong>Title</strong></p>
+    <p><strong><?php _e('Title','nd-shortcodes'); ?></strong></p>
     <p><input id="nd_options_meta_box_page_header_img_title" type="text" name="nd_options_meta_box_page_header_img_title" id="nd_options_meta_box_page_header_img_title" value="<?php echo $nd_options_meta_box_page_header_img_title; ?>" /></p>
-    <p class="description">Insert the title/slogan over the image</p>
+    <p class="description"><?php _e('Insert the title/slogan over the image','nd-shortcodes'); ?></p>
 
 
 

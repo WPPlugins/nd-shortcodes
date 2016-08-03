@@ -8,7 +8,7 @@ function nd_options_customizer_search( $wp_customize ) {
 
 	//ADD section
 	$wp_customize->add_section( 'nd_options_customizer_search_section' , array(
-	  'title' => 'Search',
+	  'title' => __( 'Search', 'nd-shortcodes'),
 	  'priority'    => 20,
 	  'panel' => 'nd_options_customizer_header_panel',
 	) );

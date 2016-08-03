@@ -7,7 +7,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 
 	//ADD section 1
 	$wp_customize->add_section( 'nd_options_customizer_forms_errors_section' , array(
-	  'title' => 'Errors Style',
+	  'title' => __('Errors Style','nd-shortcodes'),
 	  'priority'    => 4,
 	  'panel' => 'nd_options_customizer_forms_panel',
 	) );
@@ -28,7 +28,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_errors_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Errors Background' ),
+	      'label' => __('Errors Background','nd-shortcodes'),
 	      'description' => __('Select errors background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_errors_section',
 	    )
@@ -51,7 +51,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_ok_bg', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'OK Alert Background' ),
+	      'label' => __( 'OK Alert Background','nd-shortcodes' ),
 	      'description' => __('Select ok alert background','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_errors_section',
 	    )
@@ -75,7 +75,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_errors_border_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Border Color' ),
+	      'label' => __( 'Border Color','nd-shortcodes' ),
 	      'description' => __('Select border color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_errors_section',
 	    )
@@ -98,7 +98,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	    $wp_customize, // WP_Customize_Manager
 	    'nd_options_customizer_forms_errors_text_color', // Setting id
 	    array( // Args, including any custom ones.
-	      'label' => __( 'Text Color' ),
+	      'label' => __( 'Text Color','nd-shortcodes' ),
 	      'description' => __('Select form text color','nd-shortcodes'),
 	      'section' => 'nd_options_customizer_forms_errors_section',
 	    )
@@ -117,7 +117,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_forms_errors_border_width', array(
-	  'label' => __( 'Border Width' ),
+	  'label' => __( 'Border Width','nd-shortcodes' ),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_forms_errors_section',
 	  'choices' => array(
@@ -143,7 +143,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_forms_errors_border_radius', array(
-	  'label' => __( 'Border Radius' ),
+	  'label' => __( 'Border Radius','nd-shortcodes' ),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_forms_errors_section',
 	  'choices' => array(
@@ -168,7 +168,7 @@ function nd_options_customizer_form_errors( $wp_customize ) {
 	  'sanitize_js_callback' => '', // Basically to_json.
 	) );
 	$wp_customize->add_control( 'nd_options_customizer_forms_errors_padding', array(
-	  'label' => __( 'Errors Padding' ),
+	  'label' => __( 'Errors Padding','nd-shortcodes' ),
 	  'type' => 'select',
 	  'section' => 'nd_options_customizer_forms_errors_section',
 	  'choices' => array(
