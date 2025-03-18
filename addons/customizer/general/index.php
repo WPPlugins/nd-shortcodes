@@ -10,7 +10,7 @@ function nd_options_customizer_general( $wp_customize ) {
 	  'title' => __( 'General','nd-shortcodes' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'General Settings','nd-shortcodes' ), // Include html tags such as <p>.
+	  'description' => __( 'General Settings','nd-shortcodes' ), // html tags such as <p>.
 	  'priority' => 129, // Mixed with top-level-section hierarchy.
 	) );
 
@@ -19,7 +19,7 @@ function nd_options_customizer_general( $wp_customize ) {
 
 
 
-//include all options
+// all options
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "*/index.php" ) as $file ){
-  include_once $file;
+  include_once realpath($file);
 }

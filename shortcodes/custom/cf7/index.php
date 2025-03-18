@@ -16,6 +16,8 @@ function nd_options_shortcode_cf7($atts, $content = null)
     'nd_options_fields_full_width' => '',
   ), $atts);
 
+  wp_enqueue_style( 'nd_options_cf7_style', esc_url( plugins_url( 'css/cf7.css', __FILE__ ) ) );
+
   $str = '';
 
   //get variables
@@ -29,14 +31,110 @@ function nd_options_shortcode_cf7($atts, $content = null)
 
 
 
-  //default value for avoid error include
+  //default value for avoid error 
   if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
 
-  //include the layout selected
-  include 'layout/'.$nd_options_layout.'.php';
+  // the layout selected
+  $nd_options_layout = sanitize_key($nd_options_layout);
+  $nd_options_layout_selected = dirname( __FILE__ ).'/layout/'.$nd_options_layout.'.php';
+  include realpath($nd_options_layout_selected);
 
 
-   return apply_filters('uds_shortcode_out_filter', $str);
+  //check datas
+  $nd_options_allowed_html = [
+    'div'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ 'lang' => [],
+ 'dir' => [],
+ 'aria-hidden' => [],
+],
+'h6'      => [  
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ ],       
+'h1'      => [  
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+],
+'strong'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [], 
+ ],     
+'p'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ 'role' => [],
+ 'aria-live' => [],
+ 'aria-atomic' => [],
+],
+'ul'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+],
+'li'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+],
+'form'      => [  
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ 'action' => [],
+ 'method' => [],
+ 'aria-label' => [],
+ 'novalidate' => [],
+ 'data-status' => [],
+],
+'input'      => [  
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ 'type' => [],
+ 'name' => [],
+ 'value' => [],
+ 'size' => [],
+ 'autocomplete' => [],
+ 'aria-required' => [],
+ 'aria-invalid' => [],
+],
+'label'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+],
+'br'      => [ 
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+],
+'span'      => [  
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ 'data-name' => [],
+],
+'textarea'      => [
+ 'id' => [],
+ 'class' => [],
+ 'style' => [],
+ 'cols' => [],
+ 'rows' => [],
+ 'aria-invalid' => [],
+ 'name' => [],
+],
+  ];
+
+  $str = wp_kses( $str, $nd_options_allowed_html );
+  return apply_filters('uds_shortcode_out_filter', $str);
+  
 }
 //END CF7
 
@@ -89,13 +187,13 @@ function nd_options_cf7() {
 
 
    vc_map( array(
-      "name" => __( "Cf7", "nd-shortcodes" ),
+      "name" => __( "Contact Form 7", "nd-shortcodes" ),
       "base" => "nd_options_cf7",
       'description' => __( 'Add single cf7', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/cf7.jpg",
+      "icon" => esc_url(plugins_url('cf7.jpg', __FILE__ )),
       "class" => "",
-      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
       "params" => array(
 
         array(

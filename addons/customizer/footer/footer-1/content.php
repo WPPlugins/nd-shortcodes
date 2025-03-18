@@ -8,11 +8,11 @@ $nd_options_customizer_footer_1_text_color = get_option( 'nd_options_customizer_
 if ( $nd_options_customizer_footer_1_text_color == '' ) { $nd_options_customizer_footer_1_text_color = '#a3a3a3';  }
 
 $nd_options_customizer_footer_1_content = get_option( 'nd_options_customizer_footer_1_content' );
-if ( $nd_options_customizer_footer_1_content == '' ) { $nd_options_customizer_footer_1_content = 'Copyright 2016 CleanThemes.net';  }
+if ( $nd_options_customizer_footer_1_content == '' ) { $nd_options_customizer_footer_1_content = 'Copyright 2016 nicdark.com';  }
 
 ?>
 
-<div style="background-color: <?php echo $nd_options_customizer_footer_1_bg; ?>" class="nd_options_section nd_options_text_align_center">
+<div id="nd_options_footer_1" style="background-color: <?php echo esc_attr($nd_options_customizer_footer_1_bg); ?>" class="nd_options_section nd_options_text_align_center">
     
     <!--start container-->
     <div class="nd_options_container nd_options_clearfix">
@@ -21,7 +21,7 @@ if ( $nd_options_customizer_footer_1_content == '' ) { $nd_options_customizer_fo
 
         	<div class="nd_options_section nd_options_height_10"></div>
                
-        	<p style="color: <?php echo $nd_options_customizer_footer_1_text_color; ?>"><?php echo $nd_options_customizer_footer_1_content; ?></p>
+        	<p style="color: <?php echo esc_attr($nd_options_customizer_footer_1_text_color); ?>"><?php echo esc_html($nd_options_customizer_footer_1_content); ?></p>
 
         	<div class="nd_options_section nd_options_height_10"></div>
 

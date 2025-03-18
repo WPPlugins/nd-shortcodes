@@ -11,27 +11,58 @@ $nd_options_customizer_footer_2_text_color = get_option( 'nd_options_customizer_
 if ( $nd_options_customizer_footer_2_text_color == '' ) { $nd_options_customizer_footer_2_text_color = '#a3a3a3';  }
 
 $nd_options_customizer_footer_2_left_content = get_option( 'nd_options_customizer_footer_2_left_content' );
-if ( $nd_options_customizer_footer_2_left_content == '' ) { $nd_options_customizer_footer_2_left_content = '© Copyright 2016 CleanThemes.net';  }
+if ( $nd_options_customizer_footer_2_left_content == '' ) { $nd_options_customizer_footer_2_left_content = '© Copyright 2016 nicdark.com';  }
 
 $nd_options_customizer_footer_2_right_content = get_option( 'nd_options_customizer_footer_2_right_content' );
-if ( $nd_options_customizer_footer_2_right_content == '' ) { $nd_options_customizer_footer_2_right_content = 'Wonderful Education WP Theme';  }
+if ( $nd_options_customizer_footer_2_right_content == '' ) { $nd_options_customizer_footer_2_right_content = 'Wonderful NicDark WP Theme';  }
 
 $nd_options_customizer_footer_2_logo = get_option( 'nd_options_customizer_footer_2_logo' );
 if ( $nd_options_customizer_footer_2_logo == '' ) { 
-    $nd_options_customizer_footer_2_logo = plugins_url().'/nd-shortcodes/addons/customizer/footer/img/logo.png';  
+    $nd_options_customizer_footer_2_logo = esc_url(plugins_url('logo.png', __FILE__ ));
 }else{
     $nd_options_customizer_footer_2_logo = wp_get_attachment_url($nd_options_customizer_footer_2_logo);
 }
 
 $nd_options_customizer_footer_2_social_content = get_option( 'nd_options_customizer_footer_2_social_content' );
+$nd_options_customizer_footer_2_social_content = str_replace("&#039;","'",$nd_options_customizer_footer_2_social_content);
 if ( $nd_options_customizer_footer_2_social_content == '' ) { $nd_options_customizer_footer_2_social_content = '';  }
+
+$nd_options_allowed_html_shortcodes = [
+    'a' => [ 
+        'target' => [],
+        'href' => [],
+        'style' => [],
+        'class' => [],
+    ],
+    'img' => [ 
+        'alt' => [],
+        'width' => [], 
+        'height' => [], 
+        'class' => [],
+        'src' => [],
+    ],
+    'div' => [
+        'style' => [],
+        'class' => [],
+        'id' => [],
+    ],      
+    'p' => [ 
+        'class' => [],
+        'style' => [],
+    ],
+    'h6' => [ 
+        'class' => [],
+        'style' => [],
+    ],   
+    'style' => [],
+];
 
 ?>
 
 
 
 <!--START footer-->
-<div style="background-color: <?php echo $nd_options_customizer_footer_2_bg; ?>" class="nd_options_section">
+<div id="nd_options_footer_2" style="background-color: <?php echo esc_attr($nd_options_customizer_footer_2_bg); ?>" class="nd_options_section">
 
     <div class="nd_options_section nd_options_height_50"></div>
 
@@ -42,14 +73,19 @@ if ( $nd_options_customizer_footer_2_social_content == '' ) { $nd_options_custom
         <div class="grid nd_options_grid_12 nd_options_text_align_center">
             
             <div class="nd_options_section">
-                <a href="<?php echo home_url(); ?>"><img alt="" width="200" class="" src="<?php echo $nd_options_customizer_footer_2_logo; ?>"></a>
+                <a href="<?php echo esc_url(home_url()); ?>"><img alt="" width="200" class="" src="<?php echo esc_attr($nd_options_customizer_footer_2_logo); ?>"></a>
             </div>
             
             <div class="nd_options_section nd_options_height_20"></div>
             
-            <div style="color: <?php echo $nd_options_customizer_footer_2_text_color; ?>" class="nd_options_display_inline_block">
+            <div style="color: <?php echo esc_attr($nd_options_customizer_footer_2_text_color); ?>" class="nd_options_display_inline_block">
                 
-               <?php echo do_shortcode($nd_options_customizer_footer_2_social_content); ?>
+                <?php 
+
+                    $nd_options_output_shortcode = do_shortcode($nd_options_customizer_footer_2_social_content); 
+                    echo wp_kses( $nd_options_output_shortcode, $nd_options_allowed_html_shortcodes );
+
+                ?>
 
             </div>
 
@@ -65,18 +101,18 @@ if ( $nd_options_customizer_footer_2_social_content == '' ) { $nd_options_custom
 
 
 <!--START copyright-->
-<div style="background-color: <?php echo $nd_options_customizer_footer_2_bg; ?>" class="nd_options_section">
+<div id="nd_options_footer_2_copyright" style="background-color: <?php echo esc_attr($nd_options_customizer_footer_2_bg); ?>" class="nd_options_section">
 
     <!--start nd_options_container-->
-        <div style="border-top: 1px solid <?php echo $nd_options_customizer_footer_2_border; ?> " class="nd_options_container nd_options_clearfix">
+        <div style="border-top: 1px solid <?php echo esc_attr($nd_options_customizer_footer_2_border); ?> " class="nd_options_container nd_options_clearfix">
     
         
         <div class="grid nd_options_grid_6 nd_options_text_align_center_responsive">
-            <p class="nd_options_font_size_14" style="color: <?php echo $nd_options_customizer_footer_2_text_color; ?>"><?php echo $nd_options_customizer_footer_2_left_content; ?></p>
+            <p class="nd_options_font_size_14" style="color: <?php echo esc_attr($nd_options_customizer_footer_2_text_color); ?>"><?php echo esc_html($nd_options_customizer_footer_2_left_content); ?></p>
         </div>
 
         <div class="grid nd_options_grid_6 nd_options_text_align_right nd_options_text_align_center_responsive">
-            <p class="nd_options_font_size_14" style="color: <?php echo $nd_options_customizer_footer_2_text_color; ?>"><?php echo $nd_options_customizer_footer_2_right_content; ?></p>    
+            <p class="nd_options_font_size_14" style="color: <?php echo esc_attr($nd_options_customizer_footer_2_text_color); ?>"><?php echo esc_html($nd_options_customizer_footer_2_right_content); ?></p>    
         </div>
 
    

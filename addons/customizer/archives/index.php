@@ -7,11 +7,11 @@ function nd_options_customizer_archives( $wp_customize ) {
 
 	//ADD panel
 	$wp_customize->add_panel( 'nd_options_customizer_archives_panel', array(
-	  'title' => __('Archives','nd-shortcodes'),
+	  'title' => __('Archives Template','nd-shortcodes'),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __('Archives Settigns','nd-shortcodes'), // Include html tags such as <p>.
-	  'priority' => 150, // Mixed with top-level-section hierarchy.
+	  'description' => __('Archives Settigns','nd-shortcodes'), // html tags such as <p>.
+	  'priority' => 230, // Mixed with top-level-section hierarchy.
 	) );
 
 }
@@ -19,9 +19,9 @@ function nd_options_customizer_archives( $wp_customize ) {
 
 
 
-//include all options
+// all options
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "*/index.php" ) as $file ){
-  include_once $file;
+  include_once realpath($file);
 }
 
 

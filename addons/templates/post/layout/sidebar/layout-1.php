@@ -44,9 +44,9 @@ $nd_options_customizer_forms_submit_bg = get_option( 'nd_options_customizer_form
     .nd_options_sidebar .widget.widget_calendar table caption { font-size: 20px; font-weight: bolder; background-color: #f9f9f9; padding: 20px; border: 1px solid #f1f1f1; border-bottom: 0px; }
 
     /*color calendar*/
-    .nd_options_sidebar .widget.widget_calendar table thead { color: <?php echo $nd_options_customizer_font_color_h;  ?>; }
-    .nd_options_sidebar .widget.widget_calendar table tbody td a { background-color: <?php echo $nd_options_customizer_forms_submit_bg; ?>; }
-    .nd_options_sidebar .widget.widget_calendar table caption { color: <?php echo $nd_options_customizer_font_color_h;  ?>; font-family: '<?php echo $nd_options_font_family_h; ?>', sans-serif; }
+    .nd_options_sidebar .widget.widget_calendar table thead { color: <?php echo esc_attr($nd_options_customizer_font_color_h);  ?>; }
+    .nd_options_sidebar .widget.widget_calendar table tbody td a { background-color: <?php echo esc_attr($nd_options_customizer_forms_submit_bg); ?>; }
+    .nd_options_sidebar .widget.widget_calendar table caption { color: <?php echo esc_attr($nd_options_customizer_font_color_h);  ?>; font-family: '<?php echo esc_attr($nd_options_font_family_h); ?>', sans-serif; }
 
     /*menu*/
     .nd_options_sidebar .widget div ul { margin: 0px; padding: 0px; list-style: none; }

@@ -20,9 +20,10 @@ function nd_options_shortcode_spacer($atts, $content = null)
   $nd_options_bg = $atts['nd_options_bg'];
 
   
-  $str .= '<div style="background-color:'.$nd_options_bg.'; height: '.$nd_options_height.'px;" class="nicdark_section"></div>';
+  $str .= '<div style="background-color:'.$nd_options_bg.'; height: '.$nd_options_height.'px;" class="nicdark_section '.$nd_options_class.' "></div>';
 
-   return apply_filters('uds_shortcode_out_filter', $str);
+    $nd_options_str_shortcode = wp_kses_post( $str );
+    return apply_filters('uds_shortcode_out_filter', $nd_options_str_shortcode);
 }
 //END
 
@@ -39,9 +40,9 @@ function nd_options_spacer() {
       "base" => "nd_options_spacer",
       'description' => __( 'Add Spacer', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/spacer.jpg",
+      "icon" => esc_url(plugins_url('spacer.jpg', __FILE__ )),
       "class" => "",
-      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
       "params" => array(
           
 

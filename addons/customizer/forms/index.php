@@ -10,7 +10,7 @@ function nd_options_customizer_forms( $wp_customize ) {
 	  'title' => __( 'Forms','nd-shortcodes' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Forms Settings','nd-shortcodes' ), // Include html tags such as <p>.
+	  'description' => __( 'Forms Settings','nd-shortcodes' ), //  html tags such as <p>.
 	  'priority' => 170, // Mixed with top-level-section hierarchy.
 	) );
 
@@ -21,9 +21,9 @@ function nd_options_customizer_forms( $wp_customize ) {
 
 
 
-//include all options
+// all options
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "*/index.php" ) as $file ){
-  include_once $file;
+  include_once realpath($file);
 }
 
 

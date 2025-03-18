@@ -10,7 +10,7 @@ function nd_options_customizer_footer( $wp_customize ) {
 	  'title' => __('Footer','nd-shortcodes'),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __('Footer Settings','nd-shortcodes'), // Include html tags such as <p>.
+	  'description' => __('Footer Settings','nd-shortcodes'), //  html tags such as <p>.
 	  'priority' => 140, // Mixed with top-level-section hierarchy.
 	) );
 
@@ -41,6 +41,10 @@ function nd_options_customizer_footer( $wp_customize ) {
 	  'choices' => array(
 	        'footer-1' => 'Footer 1',
 	        'footer-2' => 'Footer 2',
+	        'footer-3' => 'Footer 3',
+	        'footer-4' => 'Footer 4',
+	        'footer-5' => 'Footer 5',
+	        'footer-6' => 'Footer 6',
 	    ),
 	) );
 
@@ -50,9 +54,9 @@ function nd_options_customizer_footer( $wp_customize ) {
 
 
 
-//include all options
+// all options
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "*/index.php" ) as $file ){
-  include_once $file;
+  include_once realpath($file);
 }
 
 
@@ -63,6 +67,8 @@ function nicdark_footers() {
 
 	$nd_options_customizer_footer_layout = get_option( 'nd_options_customizer_footer_layout' );
 	if ( $nd_options_customizer_footer_layout == '' ) { $nd_options_customizer_footer_layout = 'footer-1';  }
-	include $nd_options_customizer_footer_layout.'/content.php';	
+	
+	$nd_options_layout_selected = dirname( __FILE__ ).'/'.$nd_options_customizer_footer_layout.'/content.php';
+  	include realpath($nd_options_layout_selected);	
 
 }

@@ -14,6 +14,37 @@ function nd_options_customizer_archives_archive( $wp_customize ) {
 	) );
 
 
+
+
+	//archive layout
+	$wp_customize->add_setting( 'nd_options_customizer_archives_archive_layout', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control( 'nd_options_customizer_archives_archive_layout', array(
+	  'label' => __('Archive Layout','nd-shortcodes'),
+	  'type' => 'select',
+	  'section' => 'nd_options_customizer_archives_archive_section',
+	  'choices' => array(
+	        'layout-1' => 'Layout 1',
+	        'layout-2' => 'Layout 2',
+	        'layout-3' => 'Layout 3',
+	        'layout-4' => 'Layout 4',
+	        'layout-5' => 'Layout 5',
+	        'layout-6' => 'Layout 6',
+	        'layout-7' => 'Layout 7',
+	        'layout-8' => 'Layout 8',
+	        'layout-9' => 'Layout 9',
+	    ),
+	) );
+
+
+
 	//Disable Header
 	$wp_customize->add_setting( 'nd_options_customizer_archives_archive_image_display', array(
 	  'type' => 'option', // or 'option'

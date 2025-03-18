@@ -33,18 +33,27 @@ function nd_options_shortcode_typewriter($atts, $content = null)
   $nd_options_text_underline_color = $atts['nd_options_text_underline_color'];
 
   
-  wp_enqueue_script('nd_options_typed_plugin', plugins_url() . '/nd-shortcodes/shortcodes/custom/typewriter/js/typewriter.js'); 
-  
-  
-  $str .='
-  
-  
+  wp_enqueue_script( 'nd_options_typed_plugin', esc_url( plugins_url( 'js/typewriter.js', __FILE__ ) ) );
+  wp_enqueue_style( 'nd_options_typewriter_style', esc_url( plugins_url( 'css/typewriter.css', __FILE__ ) ) );
 
 
-  <script type="text/javascript">
-    //<![CDATA[
+
+  $nd_options_style = '
+
+  .nd_options_typewriter_'.$nd_options_id_component.' .typed-cursor{ 
+
+      font-size: '.$nd_options_text_font_size.'px;
+      color: '.$nd_options_text_color.';
     
-    jQuery(document).ready(function() {
+    }
+
+  ';
+  wp_add_inline_style('nd_options_typewriter_style',$nd_options_style);
+
+
+  $nd_options_script = '
+
+  jQuery(document).ready(function() {
 
       //typed
       jQuery(".nd_options_typed_'.$nd_options_id_component.'").typed({
@@ -58,24 +67,12 @@ function nd_options_shortcode_typewriter($atts, $content = null)
    
     });
 
-    //]]>
-  </script>
-
+  ';
+  wp_add_inline_script('nd_options_typed_plugin',$nd_options_script);
   
 
-
-  <style type="text/css">
-
-    .nd_options_typewriter_'.$nd_options_id_component.' .typed-cursor{ 
-
-      font-size: '.$nd_options_text_font_size.'px;
-      color: '.$nd_options_text_color.';
-    
-    }
-
-  </style>
-
-  ';
+  
+  $str .='';
 
 
 
@@ -107,7 +104,8 @@ function nd_options_shortcode_typewriter($atts, $content = null)
 
   ';
 
-   return apply_filters('uds_shortcode_out_filter', $str);
+  $nd_options_str_shortcode = wp_kses_post( $str );
+   return apply_filters('uds_shortcode_out_filter', $nd_options_str_shortcode);
 }
 //END
 
@@ -124,9 +122,9 @@ function nd_options_typewriter() {
       "base" => "nd_options_typewriter",
       'description' => __( 'Add Text Typewriter', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/typewriter.jpg",
+      "icon" => esc_url(plugins_url('typewriter.jpg', __FILE__ )),
       "class" => "",
-      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
       "params" => array(
           
 

@@ -129,6 +129,7 @@ function nd_options_customizer_form_fields( $wp_customize ) {
 	        '2px' => 'Border Radius 2px',
 	        '3px' => 'Border Radius 3px',
 	        '4px' => 'Border Radius 4px',
+	        '30px' => 'Border Radius 30px',
 	    ),
 	) );
 
@@ -171,6 +172,7 @@ function nd_options_customizer_form_fields( $wp_customize ) {
 	        '10px' => 'Padding 10px',
 	        '10px 20px' => 'Padding 10px (top/bottom) 20px (left/right)',
 	        '15px' => 'Padding 15px',
+	        '15px 20px' => 'Padding 15px (top/bottom) 20px (left/right)',
 	        '20px' => 'Padding 20px',
 	    ),
 	) );
@@ -212,17 +214,18 @@ function nd_options_add_forms_style_rules() {
     	.nd_options_customizer_forms input[type="file"],
     	.nd_options_customizer_forms input[type="password"],
     	.nd_options_customizer_forms select,
-    	.nd_options_customizer_forms textarea
+    	.nd_options_customizer_forms textarea,
+    	.StripeElement
 
     	{ 
-    		background-color: <?php echo $nd_options_customizer_forms_bg; ?>; 
-    		border-width: <?php echo $nd_options_customizer_forms_border_width; ?>;
-    		border-color: <?php echo $nd_options_customizer_forms_border_color; ?>;
-    		border-radius: <?php echo $nd_options_customizer_forms_border_radius; ?>;
+    		background-color: <?php echo esc_attr($nd_options_customizer_forms_bg); ?>; 
+    		border-width: <?php echo esc_attr($nd_options_customizer_forms_border_width); ?>;
+    		border-color: <?php echo esc_attr($nd_options_customizer_forms_border_color); ?>;
+    		border-radius: <?php echo esc_attr($nd_options_customizer_forms_border_radius); ?>;
     		border-style: solid;
-    		padding: <?php echo $nd_options_customizer_forms_padding; ?>;
+    		padding: <?php echo esc_attr($nd_options_customizer_forms_padding); ?>;
     		-webkit-appearance: none;
-    		color: <?php echo $nd_options_customizer_forms_text_color; ?>;
+    		color: <?php echo esc_attr($nd_options_customizer_forms_text_color); ?> !important;
 
     		<?php 
 
@@ -243,7 +246,7 @@ function nd_options_add_forms_style_rules() {
     	.nd_options_customizer_forms input[type="password"]::-webkit-input-placeholder ,
     	.nd_options_customizer_forms input[type="number"]::-webkit-input-placeholder,
     	.nd_options_customizer_forms textarea::-webkit-input-placeholder  {
-    		color: <?php echo $nd_options_customizer_forms_text_color; ?>;	
+    		color: <?php echo esc_attr($nd_options_customizer_forms_text_color); ?> !important;	
     	}
 
 
@@ -252,7 +255,7 @@ function nd_options_add_forms_style_rules() {
     	}
 
     	.nd_options_customizer_forms select option {
-    		padding: <?php echo $nd_options_customizer_forms_padding; ?>;	
+    		padding: <?php echo esc_attr($nd_options_customizer_forms_padding); ?>;	
     	}
 
        

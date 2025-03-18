@@ -4,9 +4,8 @@
 //START if checkbox field full width
   if ( $nd_options_fields_full_width == 1 ) {
 
-    $str .= '
 
-    <style>
+    $nd_options_style = '
 
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' input[type="text"],
     #nd_options_shortcode_cf7_'.$atts['nd_options_cf7'].' input[type="email"],
@@ -37,9 +36,11 @@
 
     }
 
-    </style>
+    ';
+    wp_add_inline_style('nd_options_cf7_style',$nd_options_style);
 
-  ';
+
+    $str .= '';
 
   }
   //END if checkbox field full width

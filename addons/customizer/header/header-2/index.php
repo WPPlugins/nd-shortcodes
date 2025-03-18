@@ -230,6 +230,24 @@ function nd_options_customizer_header_2( $wp_customize ) {
 
 
 
+	//Disable Top Header In Responsive Mode
+	$wp_customize->add_setting( 'nd_options_customizer_top_header_2_display_responsive', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control( 'nd_options_customizer_top_header_2_display_responsive', array(
+	  'label' => __( 'Disable Top Header In Responsive Mode','nd-shortcodes' ),
+	  'type' => 'checkbox',
+	  'section' => 'nd_options_customizer_header_2_section',
+	) );
+
+
+
 
 	//Icon Responsive
 	$wp_customize->add_setting( 'nd_options_customizer_header_2_icon_responsive_menu', array(
@@ -276,6 +294,23 @@ function nd_options_customizer_header_2( $wp_customize ) {
 	    )
 	  )
 	);
+
+
+	//Sticky Navigation
+	$wp_customize->add_setting( 'nd_options_customizer_header_2_sticky', array(
+	  'type' => 'option', // or 'option'
+	  'capability' => 'edit_theme_options',
+	  'theme_supports' => '', // Rarely needed.
+	  'default' => '',
+	  'transport' => 'refresh', // or postMessage
+	  'sanitize_callback' => '',
+	  'sanitize_js_callback' => '', // Basically to_json.
+	) );
+	$wp_customize->add_control( 'nd_options_customizer_header_2_sticky', array(
+	  'label' => __( 'Enable Sticky Menu','nd-shortcodes' ),
+	  'type' => 'checkbox',
+	  'section' => 'nd_options_customizer_header_2_section',
+	) );
 
 
 

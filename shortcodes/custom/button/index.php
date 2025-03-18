@@ -21,6 +21,9 @@ function nd_options_shortcode_button($atts, $content = null)
     'nd_options_border_radius' => '',
     'nd_options_border_color' => '',
     'nd_options_border_width' => '',
+    'nd_options_font_weight' => '',
+    'nd_options_letter_spacing' => '',
+    'nd_options_align' => '',
   ), $atts);
 
   $str = '';
@@ -38,6 +41,23 @@ function nd_options_shortcode_button($atts, $content = null)
   $nd_options_font_size = $atts['nd_options_font_size'];
   $nd_options_border_radius = $atts['nd_options_border_radius'];
   $nd_options_image_width = $atts['nd_options_image_width'];
+  $nd_options_font_weight = $atts['nd_options_font_weight'];
+  $nd_options_letter_spacing = $atts['nd_options_letter_spacing'];
+  
+
+  //align
+  $nd_options_align = $atts['nd_options_align']; 
+  if ( $nd_options_align == '' ) { $nd_options_align = 'left'; }
+  if ( $nd_options_align == 'center' ) {
+    $nd_options_align_top = '<div class="nd_options_section nd_options_text_align_center">'; 
+    $nd_options_align_bottom = '</div>'; 
+    $nd_options_align_class = '';  
+  }else{
+    $nd_options_align_top = ''; 
+    $nd_options_align_bottom = ''; 
+    $nd_options_align_class = 'nd_options_float_'.$nd_options_align;   
+  }
+
 
   //nd_options_image
   $nd_options_image_src = wp_get_attachment_image_src($atts['nd_options_image'],'large');
@@ -50,14 +70,27 @@ function nd_options_shortcode_button($atts, $content = null)
   $nd_options_link_target = $nd_options_link['target'];
   $nd_options_link_rel = $nd_options_link['rel'];
 
+
+  //target attr
+  if ( $nd_options_link_target == '' ) {
+    $nd_options_link_target_output = '';
+  }else{
+    $nd_options_link_target_output = 'target="'.$nd_options_link_target.'"';
+  }
+
   
-  //default value for avoid error include
+  //default value for avoid error 
   if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
 
-  //include the layout selected
-  include 'layout/'.$nd_options_layout.'.php';
+  // the layout selected
+  $nd_options_layout = sanitize_key($nd_options_layout);
+  $nd_options_layout_selected = dirname( __FILE__ ).'/layout/'.$nd_options_layout.'.php';
+  include realpath($nd_options_layout_selected);
 
-   return apply_filters('uds_shortcode_out_filter', $str);
+
+  $nd_options_str_shortcode = wp_kses_post( $str );
+  return apply_filters('uds_shortcode_out_filter', $nd_options_str_shortcode);
+  
 }
 //END PRICE
 
@@ -100,9 +133,9 @@ function nd_options_button() {
       "base" => "nd_options_button",
       'description' => __( 'Add Button', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/button.jpg",
+      "icon" => esc_url(plugins_url('button.jpg', __FILE__ )),
       "class" => "",
-      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
       "params" => array(
 
         array(
@@ -152,8 +185,23 @@ function nd_options_button() {
          'type' => 'dropdown',
           "heading" => __( "Button Padding", "nd-shortcodes" ),
           'param_name' => 'nd_options_padding',
-          'value' => array('select'=>'','Padding 5px 10px'=>'5px 10px','Padding 5px'=>'5px','Padding 10px 20px'=>'10px 20px','Padding 10px'=>'10px','Padding 20px'=>'20px'),
+          'value' => array('select'=>'','Padding 5px 10px'=>'5px 10px','Padding 5px'=>'5px','Padding 8px 12px'=>'8px 12px','Padding 10px 20px'=>'10px 20px','Padding 10px'=>'10px','Padding 15px 20px'=>'15px 20px','Padding 15px 25px'=>'15px 25px','Padding 15px 35px'=>'15px 35px','Padding 20px'=>'20px'),
           'description' => __( "Select padding for button 'TOP/BOTTOM' and 'LEFT/RIGHT'", "nd-shortcodes" )
+         ),
+        array(
+         'type' => 'dropdown',
+          "heading" => __( "Button Align", "nd-shortcodes" ),
+          'param_name' => 'nd_options_align',
+          'value' => array('select'=>'','Left'=>'left','Right'=>'right','Center'=>'center'),
+          'description' => __( "Select align for button", "nd-shortcodes" )
+         ),
+        array(
+         'type' => 'dropdown',
+          "heading" => __( "Font Weight", "nd-shortcodes" ),
+          'param_name' => 'nd_options_font_weight',
+          'value' => array('select'=>'','Normal'=>'nd_options_font_weight_normal','Bold'=>'nd_options_font_weight_bold','Light'=>'nd_options_font_weight_lighter'),
+          'description' => __( "Select font weight for button text", "nd-shortcodes" ),
+          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1' ) )
          ),
         array(
          'type' => 'dropdown',
@@ -176,6 +224,14 @@ function nd_options_button() {
             "heading" => __( "Font Size", "nd-shortcodes" ),
             "param_name" => "nd_options_font_size",
             "description" => __( "Insert the font size in px ( only numbers )", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1' ) )
+         ),
+        array(
+            "type" => "textfield",
+            "class" => "",
+            "heading" => __( "Letter Spacing", "nd-shortcodes" ),
+            "param_name" => "nd_options_letter_spacing",
+            "description" => __( "Insert the letter spacing in px ( only numbers )", "nd-shortcodes" ),
             'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1' ) )
          ),
         array(

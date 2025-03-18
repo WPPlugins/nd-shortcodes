@@ -3,14 +3,8 @@
 
 wp_enqueue_script('masonry');
 
-
-$str .= '
-
-
-	<script type="text/javascript">
-    //<![CDATA[
-    
-    jQuery(document).ready(function() {
+$nd_options_script = '
+jQuery(document).ready(function() {
 
       //START masonry
       jQuery(function ($) {
@@ -29,11 +23,11 @@ $str .= '
 
     });
 
-    //]]>
-  </script>
-
-
 ';
+wp_add_inline_script('nd_options_post_grid_plugin',$nd_options_script);
+
+
+$str .= '';
 
 
 $str .= '<!--START MASONRY--><div class="nd_options_section nd_options_masonry_content '.$nd_options_class.' ">';
@@ -76,7 +70,7 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 
 	 				<div class="nd_options_display_inline_block">
                         <div class="nd_options_display_table nd_options_float_left">
-                            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle" width="30" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-quote-alpha.svg">
+                            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle" width="30" height="30" src="'.esc_url(plugins_url('icons/icon-quote-alpha.svg', __FILE__ )).'">
                             <p class="nd_options_color_white nd_options_display_table_cell nd_options_vertical_align_middle">
                             	'.$nd_options_meta_box_post_quote_author.'	
                             </p>
@@ -95,9 +89,9 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 
 
 		$nd_options_meta_box_post_link_title = get_post_meta( $nd_options_id, 'nd_options_meta_box_post_link_title', true );
-		if ( $nd_options_meta_box_post_link_title == '' ) { $nd_options_meta_box_post_link_title = 'www.cleanthemes.net'; }
+		if ( $nd_options_meta_box_post_link_title == '' ) { $nd_options_meta_box_post_link_title = 'www.nicdark.com'; }
 		$nd_options_meta_box_post_link_url = get_post_meta( $nd_options_id, 'nd_options_meta_box_post_link_url', true );
-		if ( $nd_options_meta_box_post_link_url == '' ) { $nd_options_meta_box_post_link_url = 'http://www.cleanthemes.net'; }
+		if ( $nd_options_meta_box_post_link_url == '' ) { $nd_options_meta_box_post_link_url = 'http://www.nicdark.com'; }
 
 		$str .= '
 
@@ -107,7 +101,7 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 	 			<div style="background-color: '.$nd_options_meta_box_page_color.';" class="nd_options_section nd_options_text_align_center nd_options_padding_50 nd_options_box_sizing_border_box">
 	 				
 	 				<div class="nd_options_display_inline_block">
-	                    <img alt="" class="nd_options_margin_right_10" width="20" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-link-white.svg">
+	                    <img alt="" class="nd_options_margin_right_10" width="20" height="20" src="'.esc_url(plugins_url('icons/icon-link-white.svg', __FILE__ )).'">
 	                    <h2 class="nd_options_color_white nd_options_line_height_35 nd_options_display_inline_block">
 	                    	<span class="nd_options_padding_botttom_5">
 	                    		<a class="nd_options_color_white nd_options_first_font" href="'.$nd_options_meta_box_post_link_url.'">
@@ -156,9 +150,9 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 				        </h2>
 				        <div class="nd_options_section nd_options_height_10"></div> 
 				        <div class="nd_options_display_table nd_options_float_left">
-				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle" width="20" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-calendar-white.svg">
+				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle" width="20" height="20" src="'.esc_url(plugins_url('icons/icon-calendar-white.svg', __FILE__ )).'">
 				            <p class=" nd_options_color_white nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_13">'.get_the_time('F').' '.get_the_time('j').'</p>
-				            <img alt="" class="nd_options_margin_right_10 nd_options_margin_left_20 nd_options_display_table_cell nd_options_vertical_align_middle" width="20" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-comment-white.svg">
+				            <img alt="" class="nd_options_margin_right_10 nd_options_margin_left_20 nd_options_display_table_cell nd_options_vertical_align_middle" width="20" height="20" src="'.esc_url(plugins_url('icons/icon-comment-white.svg', __FILE__ )).'">
 				            <p class="nd_options_color_white nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_13">'.get_comments_number().' '.__('Comments','nd-shortcodes').'</p>
 				        </div>
 
@@ -223,14 +217,14 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 
 					    <div class="nd_options_width_50_percentage nd_options_float_left">
 					        <div class="nd_options_display_table nd_options_float_left">
-					            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle nd_options_border_radius_100_percentage" width="25" src="'.get_avatar_url(get_the_author_meta('ID')).'">
+					            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle nd_options_border_radius_100_percentage" width="25" height="25" src="'.get_avatar_url(get_the_author_meta('ID')).'">
 					            <p class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_15"><a href="'.$nd_options_permalink.'">'.get_the_author().'</a></p>
 					        </div>
 					    </div> 
 
 					    <div class="nd_options_width_50_percentage nd_options_float_left">
 					        <div class="nd_options_display_table nd_options_float_left">
-					            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle " width="23" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-comment-grey.svg">
+					            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle " width="23" height="23" src="'.esc_url(plugins_url('icons/icon-comment-grey.svg', __FILE__ )).'">
 					            <p class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_15"><a href="'.$nd_options_permalink.'">'.get_comments_number().' '.__('Comments','nd-shortcodes').'</a></p>
 					        </div>
 					    </div> 
@@ -300,14 +294,14 @@ while ( $the_query->have_posts() ) : $the_query->the_post();
 
 				    <div class="nd_options_width_50_percentage nd_options_width_100_percentage_all_iphone nd_options_float_left">
 				        <div class="nd_options_display_table nd_options_float_left">
-				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle nd_options_border_radius_100_percentage" width="25" src="'.get_avatar_url(get_the_author_meta('ID')).'">
+				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle nd_options_border_radius_100_percentage" width="25" height="25" src="'.get_avatar_url(get_the_author_meta('ID')).'">
 				            <p class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_15"><a href="'.$nd_options_permalink.'">'.get_the_author().'</a></p>
 				        </div>
 				    </div> 
 
 				    <div class="nd_options_width_50_percentage nd_options_display_none_all_iphone nd_options_float_left">
 				        <div class="nd_options_display_table nd_options_float_left">
-				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle " width="23" src="'.plugins_url().'/nd-shortcodes/img/icons/icon-comment-grey.svg">
+				            <img alt="" class="nd_options_margin_right_10 nd_options_display_table_cell nd_options_vertical_align_middle " width="23" height="23" src="'.esc_url(plugins_url('icons/icon-comment-grey.svg', __FILE__ )).'">
 				            <p class="nd_options_display_table_cell nd_options_vertical_align_middle nd_options_font_size_15"><a href="'.$nd_options_permalink.'">'.get_comments_number().' '.__('Comments','nd-shortcodes').'</a></p>
 				        </div>
 				    </div> 

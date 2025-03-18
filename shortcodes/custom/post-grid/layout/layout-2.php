@@ -3,14 +3,8 @@
 
 wp_enqueue_script('masonry');
 
-
-$str .= '
-
-
-	<script type="text/javascript">
-    //<![CDATA[
-    
-    jQuery(document).ready(function() {
+$nd_options_script = '
+jQuery(document).ready(function() {
 
       //START masonry
       jQuery(function ($) {
@@ -29,11 +23,11 @@ $str .= '
 
     });
 
-    //]]>
-  </script>
-
-
 ';
+wp_add_inline_script('nd_options_post_grid_plugin',$nd_options_script);
+
+
+$str .= '';
 
 
 $str .= '<div class="nd_options_section nd_options_masonry_content '.$nd_options_class.' ">';

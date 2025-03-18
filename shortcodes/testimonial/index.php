@@ -8,6 +8,7 @@ function nd_options_shortcode_testimonial($atts, $content = null)
   $atts = shortcode_atts(
   array(
     'nd_options_class' => '',
+    'nd_options_layout' => '',
     'nd_options_color' => '',
     'nd_options_testimonial' => '',
     'nd_options_image' => '',
@@ -19,6 +20,7 @@ function nd_options_shortcode_testimonial($atts, $content = null)
 
   //get variables
   $nd_options_class = $atts['nd_options_class'];
+  $nd_options_layout = $atts['nd_options_layout'];
   $nd_options_color = $atts['nd_options_color'];
   $nd_options_testimonial = $atts['nd_options_testimonial'];
   $nd_options_name = $atts['nd_options_name'];
@@ -26,37 +28,51 @@ function nd_options_shortcode_testimonial($atts, $content = null)
 
   //nd_options_image
   $nd_options_image_src = wp_get_attachment_image_src($atts['nd_options_image'],'thumbnail');
-      
+
+
+
+  //default value for avoid error 
+  if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
+
+  //the layout selected
+  $nd_options_layout = sanitize_key($nd_options_layout);
+  $nd_options_layout_selected = dirname( __FILE__ ).'/layout/'.$nd_options_layout.'.php';
+  include realpath($nd_options_layout_selected);
+
+
+  //check datas
+  $nd_options_allowed_html = [
+    'div'      => [  
+      'id' => [],
+      'class' => [],
+      'style' => [],
+    ],
+    'p'      => [
+      'id' => [],
+      'class' => [],
+      'style' => [],
+    ],
+    'h4'      => [
+      'id' => [],
+      'class' => [],
+      'style' => [],
+    ],
+    'img'      => [
+      'id' => [],
+      'class' => [],
+      'style' => [],
+      'src' => [],
+      'width' => [],
+      'height' => [],
+      'alt' => [],
+    ],
+  ];
+
+  $str = wp_kses( $str, $nd_options_allowed_html );
+ 
   
-  $str .= '
+  return apply_filters('uds_shortcode_out_filter', $str);
 
-  <!--START TESTIMONIAL-->
-  <div class="nd_options_section '.$nd_options_class.'">
-                                            
-    <div style="background-color:'.$nd_options_color.';" class="nd_options_section nd_options_padding_40 nd_options_border_radius_3 nd_options_text_align_center">
-      <p class="nd_options_color_white nd_options_margin_0_important">'.$nd_options_testimonial.'</p>
-    </div> 
-    <div class="nd_options_section ">
-      <div style="border-top-color:'.$nd_options_color.';" class="nd_options_margin_auto nd_options_height_0 nd_options_width_0 nd_options_border_style_solid nd_options_border_color_transparent nd_options_border_width_15 nd_options_border_bottom_width_0"></div> 
-    </div>
-    <div class="nd_options_section nd_options_height_20 "></div>
-
-
-    <div class="nd_options_section nd_options_text_align_center">
-      <img width="80" class="nd_options_border_radius_100_percentage" src="'.$nd_options_image_src[0].'"> 
-      <div class="nd_options_section nd_options_height_20 "></div>
-      <h4 class="nd_options_margin_0_important">'.$nd_options_name.'</h4>
-      <div class="nd_options_section nd_options_height_10 "></div>
-      <p class="nd_options_margin_0_important">'.$nd_options_role.'</p>
-    </div>  
-
-
-  </div>
-  <!--END TESTIMONIAL-->
-
-   ';
-
-   return apply_filters('uds_shortcode_out_filter', $str);
 }
 //END TESTIMONIAL
 
@@ -67,18 +83,51 @@ function nd_options_shortcode_testimonial($atts, $content = null)
 //vc
 add_action( 'vc_before_init', 'nd_options_testimonial' );
 function nd_options_testimonial() {
+
+
+  //START get all layout
+  $nd_options_layouts = array();
+
+  //php function to descover all name files in directory
+  $nd_options_directory = plugin_dir_path( __FILE__ ) .'layout/';
+  $nd_options_layouts = scandir($nd_options_directory);
+
+
+  //cicle for delete hidden file that not are php files
+  $i = 0;
+  foreach ($nd_options_layouts as $value) {
+    
+    //remove all files that aren't php
+    if ( strpos( $nd_options_layouts[$i] , ".php" ) != true ){
+      unset($nd_options_layouts[$i]);
+    }else{
+      $nd_options_layout_name = str_replace(".php","",$nd_options_layouts[$i]);
+      $nd_options_layouts[$i] = $nd_options_layout_name;
+    } 
+    $i++; 
+
+  }
+  //END get all layout
+
+
    vc_map( array(
       "name" => __( "Testimonial", "nd-shortcodes" ),
       "base" => "nd_options_testimonial",
       'description' => __( 'Add single Testimonial', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/thumb/testimonial.jpg",
+      "icon" => esc_url(plugins_url('testimonial.jpg', __FILE__ )),
       "class" => "",
       "category" => __( "ND Shortcodes", "nd-shortcodes"),
       "params" => array(
 
 
-
+          array(
+           'type' => 'dropdown',
+            'heading' => __( 'Layout', 'nd-shortcodes' ),
+            'param_name' => 'nd_options_layout',
+            'value' => $nd_options_layouts,
+            'description' => __( "Choose the layout", "nd-shortcodes" )
+         ),
           array(
             "type" => "textarea",
             "class" => "",

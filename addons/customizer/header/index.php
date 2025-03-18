@@ -10,7 +10,7 @@ function nd_options_customizer_header( $wp_customize ) {
 	  'title' => __( 'Header','nd-shortcodes' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Header Settings','nd-shortcodes' ), // Include html tags such as <p>.
+	  'description' => __( 'Header Settings','nd-shortcodes' ), //  html tags such as <p>.
 	  'priority' => 130, // Mixed with top-level-section hierarchy.
 	) );
 
@@ -41,6 +41,10 @@ function nd_options_customizer_header( $wp_customize ) {
 	  'choices' => array(
 	        'header-1' => 'header 1',
 	        'header-2' => 'header 2',
+	        'header-3' => 'header 3',
+	        'header-4' => 'header 4',
+	        'header-5' => 'header 5',
+	        'header-6' => 'header 6',
 	    ),
 	) );
 
@@ -50,9 +54,9 @@ function nd_options_customizer_header( $wp_customize ) {
 
 
 
-//include all options
+// all options
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "*/index.php" ) as $file ){
-  include_once $file;
+  include_once realpath($file);
 }
 
 
@@ -63,7 +67,24 @@ function nicdark_headers() {
 
 	$nd_options_customizer_header_layout = get_option( 'nd_options_customizer_header_layout' );
 	if ( $nd_options_customizer_header_layout == '' ) { $nd_options_customizer_header_layout = 'header-1';  }
-	include $nd_options_customizer_header_layout.'/content.php';	
+	
+	$nd_options_layout_selected = dirname( __FILE__ ).'/'.$nd_options_customizer_header_layout.'/content.php';
+  	include realpath($nd_options_layout_selected);	
+
+	//hook
+	do_action("nicdark_header_after_navigation"); 
 
 }
 
+
+//put style.css on head
+function nd_options_customizer_header_style(){
+
+	$nd_options_customizer_header_layout = get_option( 'nd_options_customizer_header_layout' );
+	if ( $nd_options_customizer_header_layout == '' ) { $nd_options_customizer_header_layout = 'header-1';  }
+	
+	$nd_options_layout_selected = dirname( __FILE__ ).'/'.$nd_options_customizer_header_layout.'/style.php';
+  	include realpath($nd_options_layout_selected);	
+
+}
+add_action('wp_head','nd_options_customizer_header_style');

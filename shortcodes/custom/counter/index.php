@@ -8,8 +8,11 @@ function nd_options_shortcode_counter($atts, $content = null)
   $atts = shortcode_atts(
   array(
     'nd_options_class' => '',
+    'nd_options_layout' => '',
     'nd_options_number' => '',
+    'nd_options_padding' => '',
     'nd_options_number_color' => '',
+    'nd_options_bg_color' => '',
     'nd_options_number_font_size' => '',
     'nd_options_text_align' => '',
   ), $atts);
@@ -18,24 +21,19 @@ function nd_options_shortcode_counter($atts, $content = null)
 
   //get variables
   $nd_options_class = $atts['nd_options_class'];
+  $nd_options_layout = $atts['nd_options_layout'];
   $nd_options_number = $atts['nd_options_number'];
+  $nd_options_padding = $atts['nd_options_padding'];
   $nd_options_number_color = $atts['nd_options_number_color'];
   $nd_options_number_font_size = $atts['nd_options_number_font_size'];
   $nd_options_text_align = $atts['nd_options_text_align'];
+  $nd_options_bg_color = $atts['nd_options_bg_color'];
 
+  wp_enqueue_script( 'nd_options_counter_plugin', esc_url( plugins_url( 'js/counter.js', __FILE__ ) ) );
 
-  wp_enqueue_script('nd_options_counter_plugin', plugins_url() . '/nd-shortcodes/shortcodes/custom/counter/js/counter.js');
+  $nd_options_script = '
 
-
-  $str .='
-  
-  
-
-
-  <script type="text/javascript">
-    //<![CDATA[
-    
-    jQuery(document).ready(function() {
+  jQuery(document).ready(function() {
 
       //START counter
       jQuery(function ($) {
@@ -52,25 +50,25 @@ function nd_options_shortcode_counter($atts, $content = null)
       });
       //END counter
 
-    });
-
-    //]]>
-  </script>
+    });  
 
   ';
 
+  wp_add_inline_script('nd_options_counter_plugin',$nd_options_script);
 
+  $str .='';
+
+  //default value for avoid error 
+  if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
+
+  // the layout selected
+  $nd_options_layout = sanitize_key($nd_options_layout);
+  $nd_options_layout_selected = dirname( __FILE__ ).'/layout/'.$nd_options_layout.'.php';
+  include realpath($nd_options_layout_selected);
+
+  $nd_options_str_shortcode = wp_kses_post( $str );
+  return apply_filters('uds_shortcode_out_filter', $nd_options_str_shortcode);
   
-  
-  $str .= '
-
-
-    <h1 style="text-align:'.$nd_options_text_align.'; color:'.$nd_options_number_color.'; font-size:'.$nd_options_number_font_size.'px; " href="#" class=" nd_options_font_weight_bolder nd_options_counter '.$nd_options_class.' " data-to="'.$nd_options_number.'" data-speed="1000">'.$nd_options_number.'</h1>
-
-
-  ';
-
-   return apply_filters('uds_shortcode_out_filter', $str);
 }
 //END
 
@@ -82,18 +80,52 @@ function nd_options_shortcode_counter($atts, $content = null)
 add_action( 'vc_before_init', 'nd_options_counter' );
 function nd_options_counter() {
 
+
+
+  //START get all layout
+  $nd_options_layouts = array();
+
+  //php function to descover all name files in directory
+  $nd_options_directory = plugin_dir_path( __FILE__ ) .'layout/';
+  $nd_options_layouts = scandir($nd_options_directory);
+
+
+  //cicle for delete hidden file that not are php files
+  $i = 0;
+  foreach ($nd_options_layouts as $value) {
+    
+    //remove all files that aren't php
+    if ( strpos( $nd_options_layouts[$i] , ".php" ) != true ){
+      unset($nd_options_layouts[$i]);
+    }else{
+      $nd_options_layout_name = str_replace(".php","",$nd_options_layouts[$i]);
+      $nd_options_layouts[$i] = $nd_options_layout_name;
+    } 
+    $i++; 
+
+  }
+  //END get all layout
+
+
+
    vc_map( array(
       "name" => __( "Counter", "nd-shortcodes" ),
       "base" => "nd_options_counter",
       'description' => __( 'Add Counter', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/counter.jpg",
+      "icon" => esc_url(plugins_url('counter.jpg', __FILE__ )),
       "class" => "",
-      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
       "params" => array(
    
 
-          
+          array(
+           'type' => 'dropdown',
+            'heading' => "Layout",
+            'param_name' => 'nd_options_layout',
+            'value' => $nd_options_layouts,
+            'description' => __( "Choose the layout", "nd-shortcodes" )
+         ), 
           array(
             "type" => "textfield",
             "class" => "",
@@ -108,6 +140,23 @@ function nd_options_counter() {
             "param_name" => "nd_options_number_color",
             "value" => '#727475',
             "description" => __( "Choose color for the number", "nd-shortcodes" )
+         ),
+          array(
+            "type" => "colorpicker",
+            "class" => "",
+            "heading" => __( "Bg Color", "nd-shortcodes" ),
+            "param_name" => "nd_options_bg_color",
+            "value" => '#000',
+            "description" => __( "Choose color for the background", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-2' ) )
+         ),
+          array(
+         'type' => 'dropdown',
+          "heading" => __( "Number Padding", "nd-shortcodes" ),
+          'param_name' => 'nd_options_padding',
+          'value' => array('select'=>'','Padding 5px 10px'=>'5px 10px','Padding 5px'=>'5px','Padding 10px 20px'=>'10px 20px','Padding 10px'=>'10px','Padding 20px'=>'20px'),
+          'description' => __( "Select padding for number 'TOP/BOTTOM' and 'LEFT/RIGHT'", "nd-shortcodes" ),
+          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-2' ) )
          ),
           array(
             "type" => "textfield",

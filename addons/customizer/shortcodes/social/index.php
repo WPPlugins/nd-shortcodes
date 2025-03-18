@@ -18,7 +18,8 @@ function nd_options_social( $nd_options_atts ) {
     //image
     if ( $nd_options_social['image'] == '' ) { 
 
-    	$nd_options_social_image = plugins_url().'/nd-shortcodes/addons/customizer/shortcodes/social/img/'.$nd_options_social['social'].'.svg';	
+        $nd_options_image_path = 'img/'.$nd_options_social['social'].'.svg';
+    	$nd_options_social_image = esc_url(plugins_url($nd_options_image_path, __FILE__ ));
 
     }else {
 
@@ -27,9 +28,10 @@ function nd_options_social( $nd_options_atts ) {
     }
 
 
-   	$nd_options_str .= '<a target="_blank" href="'.$nd_options_social['link'].'"><img alt="" width="40" class="nd_options_margin_5" src="'.$nd_options_social_image.'"></a>';
+   	$nd_options_str .= '<a target="_blank" href="'.$nd_options_social['link'].'"><img alt="" width="40" height="40" class="nd_options_margin_5" src="'.$nd_options_social_image.'"></a>';
 
-
-    return $nd_options_str;
+    $nd_options_str_secure = wp_kses_post( $nd_options_str );
+    return $nd_options_str_secure;
+    
 }
 add_shortcode( 'nd_social', 'nd_options_social' );

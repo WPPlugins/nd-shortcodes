@@ -65,5 +65,6 @@ function nd_options_customizer_search( $wp_customize ) {
 }
 
 
-//include output file
-include "content.php";
+// output file
+$nd_options_layout_selected = dirname( __FILE__ ).'/content.php';
+include realpath($nd_options_layout_selected);

@@ -129,6 +129,12 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	        '2px' => 'Border Radius 2px',
 	        '3px' => 'Border Radius 3px',
 	        '4px' => 'Border Radius 4px',
+	        '5px' => 'Border Radius 5px',
+	        '10px' => 'Border Radius 10px',
+	        '15px' => 'Border Radius 15px',
+	        '20px' => 'Border Radius 20px',
+	        '25px' => 'Border Radius 25px',
+	        '30px' => 'Border Radius 30px',
 	    ),
 	) );
 
@@ -153,6 +159,7 @@ function nd_options_customizer_form_submit( $wp_customize ) {
 	        '10px' => 'Padding 10px',
 	        '10px 20px' => 'Padding 10px (top/bottom) 20px (left/right)',
 	        '15px' => 'Padding 15px',
+	        '15px 20px' => 'Padding 15px (top/bottom) 20px (left/right)',
 	        '20px' => 'Padding 20px',
 	    ),
 	) );
@@ -190,18 +197,20 @@ function nd_options_add_forms_submit_style_rules() {
     <style type="text/css">
 
     	/*START FORMS STYLES*/
-    	.nd_options_customizer_forms input[type="submit"]
+    	.nd_options_customizer_forms input[type="submit"],
+    	.nd_options_customizer_forms button[type="submit"],
+    	.give-btn.give-btn-modal
     	{ 
-    		background-color: <?php echo $nd_options_customizer_forms_submit_bg; ?>; 
-    		border-width: <?php echo $nd_options_customizer_forms_submit_border_width; ?>;
-    		border-color: <?php echo $nd_options_customizer_forms_submit_border_color; ?>;
-    		border-radius: <?php echo $nd_options_customizer_forms_submit_border_radius; ?>;
+    		background-color: <?php echo esc_attr($nd_options_customizer_forms_submit_bg); ?>; 
+    		border-width: <?php echo esc_attr($nd_options_customizer_forms_submit_border_width); ?>;
+    		border-color: <?php echo esc_attr($nd_options_customizer_forms_submit_border_color); ?>;
+    		border-radius: <?php echo esc_attr($nd_options_customizer_forms_submit_border_radius); ?>;
     		border-style: solid;
-    		padding: <?php echo $nd_options_customizer_forms_submit_padding; ?>;
+    		padding: <?php echo esc_attr($nd_options_customizer_forms_submit_padding); ?>;
     		-webkit-appearance: none;
-    		color: <?php echo $nd_options_customizer_forms_submit_text_color; ?>;
+    		color: <?php echo esc_attr($nd_options_customizer_forms_submit_text_color); ?>;
     		cursor: pointer;
-    		font-family: '<?php echo $nd_options_font_family_h; ?>', sans-serif;
+    		font-family: '<?php echo esc_attr($nd_options_font_family_h); ?>', sans-serif;
 
     	}
 

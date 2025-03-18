@@ -51,7 +51,9 @@ function nd_options_shortcode_service($atts, $content = null)
 
    ';
 
-   return apply_filters('uds_shortcode_out_filter', $str);
+   $nd_options_str_shortcode = wp_kses_post( $str );
+   return apply_filters('uds_shortcode_out_filter', $nd_options_str_shortcode);
+   
 }
 //END SERVICE
 
@@ -67,7 +69,7 @@ function nd_options_service() {
       "base" => "nd_options_service",
       'description' => __( 'Add single Service', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/thumb/service.jpg",
+      "icon" => esc_url(plugins_url('service.jpg', __FILE__ )),
       "class" => "",
       "category" => __( "ND Shortcodes", "nd-shortcodes"),
       "params" => array(

@@ -11,7 +11,7 @@ function nd_options_customizer_exampleregister( $wp_customize ) {
 	  'title' => __( 'Example Panel' ),
 	  'capability' => 'edit_theme_options',
 	  'theme_supports' => '',
-	  'description' => __( 'Description Example Panel 1' ), // Include html tags such as <p>.
+	  'description' => __( 'Description Example Panel 1' ), //  html tags such as <p>.
 	  'priority' => 160, // Mixed with top-level-section hierarchy.
 	) );
 

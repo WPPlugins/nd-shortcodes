@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name:       ND Shortcodes
-Description:       The plugin adds some useful components to the Visual Composer Plugin that can be integrated very easily with your own theme.
-Version:           3.5
-Plugin URI:        http://www.cleanthemes.net/
+Description:       The plugin adds some useful components to your page builder ( Elementor or WP Bakery Page Builder ). All components are full responsive and retina ready.
+Version:           7.8
+Plugin URI:        https://nicdark.com
 Author:            Nicdark
-Author URI:        http://www.cleanthemes.net/
+Author URI:        https://nicdark.com
 License:           GPLv2 or later
 */
 
@@ -24,7 +24,9 @@ add_action('plugins_loaded', 'nd_options_load_textdomain');
 function nd_options_scripts() {
   
   //basic css plugin
-  wp_enqueue_style( 'nd_options_style', plugins_url() . '/nd-shortcodes/css/style.css', array(), false, false );
+  wp_enqueue_style( 'nd_options_style', esc_url( plugins_url( 'css/style.css', __FILE__ ) ) );
+
+  wp_enqueue_script('jquery');
   
 }
 add_action( 'wp_enqueue_scripts', 'nd_options_scripts' );
@@ -32,54 +34,52 @@ add_action( 'wp_enqueue_scripts', 'nd_options_scripts' );
 
 
 
-
-//START notices
-function nd_options_notices() {
-    ?>
-    <div class="notice notice-error is-dismissible">
-        <p><?php _e('ND Shortcodes: For the proper functioning of the plugin is required the activation of ','nd-shortcodes'); ?><a target="_blank" href="http://codecanyon.net/item/visual-composer-page-builder-for-wordpress/242431?ref=nicdark"><?php _e('Visual Composer','nd-shortcodes'); ?></a><?php _e(' plugin.','nd-shortcodes'); ?></p>
-    </div>
-    <?php
-}
-
-//END notices
-
-
-
 //START check if visual Composer is present
 if( function_exists('vc_map')){
 
-  //include all shortcodes
+  // all shortcodes
   foreach ( glob ( plugin_dir_path( __FILE__ ) . "shortcodes/*/index.php" ) as $file ){
-    include_once $file;
+    include_once realpath($file);
   }
   
-
-}else{
-
-  add_action( 'admin_notices', 'nd_options_notices' );
 
 }
 //END check if visual Composer is present
 
 
 
-//include all addons
+// all addons
 foreach ( glob ( plugin_dir_path( __FILE__ ) . "addons/*/index.php" ) as $file ){
-  include_once $file;
+  include_once realpath($file);
 }
-
-
-//enable svg media uploader
-function nd_options_enable_svg_media_upload( $nd_options_mimes = array() ) {
-  $nd_options_mimes['svg']  = 'image/svg+xml';
-  $nd_options_mimes['svgz'] = 'image/svg+xml';
-  return $nd_options_mimes;
-}
-add_filter( 'upload_mimes', 'nd_options_enable_svg_media_upload' );
 
 
 //enable shortcode in the widget text
 add_filter('widget_text', 'do_shortcode');
 
+
+//update theme options
+function nd_options_theme_setup_update(){
+    update_option( 'nicdark_theme_author', 0 );
+}
+add_action( 'after_switch_theme' , 'nd_options_theme_setup_update');
+
+
+//function for get plugin version
+function nd_options_get_plugin_version(){
+
+    $nd_options_plugin_data = get_plugin_data( __FILE__ );
+    $nd_options_plugin_version = $nd_options_plugin_data['Version'];
+
+    return $nd_options_plugin_version;
+
+}
+
+
+// settings
+if ( get_option('nicdark_theme_author') == 1 ){
+  require_once dirname( __FILE__ ) . '/inc/settings/index.php'; 
+  $nd_options_dmode = get_option('nd_options_developer_enable');
+  if ( $nd_options_dmode != 1 ) { ini_set('display_errors', 0); error_reporting(0); }
+}
 

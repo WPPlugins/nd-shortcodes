@@ -44,18 +44,28 @@ function nd_options_shortcode_services($atts, $content = null)
   $nd_options_link_target = $nd_options_link['target'];
   $nd_options_link_rel = $nd_options_link['rel'];
 
+  //target attr
+  if ( $nd_options_link_target == '' ) {
+    $nd_options_link_target_output = '';
+  }else{
+    $nd_options_link_target_output = 'target="'.$nd_options_link_target.'"';
+  }
+
   //nd_options_image
   $nd_options_image_src = wp_get_attachment_image_src($atts['nd_options_image'],'large');
 
 
-  //default value for avoid error include
+  //default value for avoid error 
   if ($nd_options_layout == '') { $nd_options_layout = "layout-1"; }
 
-  //include the layout selected
-  include 'layout/'.$nd_options_layout.'.php';
+  // the layout selected
+  $nd_options_layout = sanitize_key($nd_options_layout);
+  $nd_options_layout_selected = dirname( __FILE__ ).'/layout/'.$nd_options_layout.'.php';
+  include realpath($nd_options_layout_selected);
 
   //return the code
-  return apply_filters('uds_shortcode_out_filter', $str);
+  $nd_options_str_shortcode = wp_kses_post( $str );
+  return apply_filters('uds_shortcode_out_filter', $nd_options_str_shortcode);
 
 }
 //END
@@ -100,9 +110,9 @@ function nd_options_services() {
       "base" => "nd_options_services",
       'description' => __( 'Add Service', 'nd-shortcodes' ),
       'show_settings_on_create' => true,
-      "icon" => plugins_url() . "/nd-shortcodes/shortcodes/custom/thumb/service.jpg",
+      "icon" => esc_url(plugins_url('service.jpg', __FILE__ )),
       "class" => "",
-      "category" => __( "ND Shortcodes", "nd-shortcodes"),
+      "category" => __( "NDS - Orange Coll.", "nd-shortcodes"),
       "params" => array(
    
 
@@ -118,7 +128,7 @@ function nd_options_services() {
             'heading' => __( 'Image', 'nd-shortcodes' ),
             'param_name' => 'nd_options_image',
             'description' => __( 'Select image from media library.', 'nd-shortcodes' ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-5' ) )
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-5','layout-6','layout-7' ) )
          ),
          array(
             "type" => "textfield",
@@ -150,7 +160,8 @@ function nd_options_services() {
             "heading" => __( "Title Color", "nd-shortcodes" ),
             "param_name" => "nd_options_title_color",
             "value" => '#727475',
-            "description" => __( "Choose title color", "nd-shortcodes" )
+            "description" => __( "Choose title color", "nd-shortcodes" ),
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-5','layout-6' ) )
          ),
          array(
             "type" => "textarea",
@@ -158,7 +169,7 @@ function nd_options_services() {
             "heading" => __( "Description", "nd-shortcodes" ),
             "param_name" => "nd_options_description",
             "description" => __( "Insert the description", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4' ) )
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-6','layout-7' ) )
          ),
          array(
             "type" => "colorpicker",
@@ -167,14 +178,14 @@ function nd_options_services() {
             "param_name" => "nd_options_description_color",
             "value" => '#a3a3a3',
             "description" => __( "Choose description color", "nd-shortcodes" ),
-            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4' ) )
+            'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-4','layout-6' ) )
          ),
          array(
          'type' => 'vc_link',
           'heading' => "Link",
           'param_name' => 'nd_options_link',
           'description' => __( "Insert service link", "nd-shortcodes" ),
-          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3' ) )
+          'dependency' => array( 'element' => 'nd_options_layout', 'value' => array( 'layout-1','layout-2','layout-3','layout-6' ) )
          ),
          array(
             "type" => "colorpicker",
